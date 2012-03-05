@@ -66,7 +66,7 @@ Calabash iOS tests use the iOS built in accessibility features (VoiceOver) to fi
 
 You have have calabash-ios do this for you:
 
-krukow:~/tmp/sample$ calabash-ios sim acc
+    krukow:~/tmp/sample$ calabash-ios sim acc
 
 Verify that accessibility is enabled: Start iOS Simulator.
 In simulator go to Settings > General > Accessibility it should be on.
