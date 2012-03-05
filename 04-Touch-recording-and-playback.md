@@ -1,6 +1,3 @@
-Touch recording and playback
-=================================
-
 Calabash iOS supports synthesizing complex touch events. This works by
 recording a sequence of touch events as you perform them on a
 simulator or device. The recorded sequence can then be played back as
