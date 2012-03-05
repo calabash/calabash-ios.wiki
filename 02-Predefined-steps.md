@@ -1,6 +1,3 @@
-Predefined steps in Calabash iOS
-=================================
-
 Predefined steps give you a fast and easy way to start testing your
 app without having to do any programming. But please remember that
 Calabash is not limited to the steps defined in this document. You can
