@@ -48,4 +48,4 @@ On 15/03/2012, at 16.28, Jonny Gibson wrote:
 
 You can use the normal `set_text` function, but your query must be a textfield or textarea.
 
-set_text "webView css:'input.login'", "ruk"
+    set_text "webView css:'input.login'", "ruk"
