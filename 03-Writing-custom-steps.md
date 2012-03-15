@@ -1,10 +1,10 @@
-We've already looked at the [Predefined steps](02-Predefined-steps) which let's you interact with your application without doing any actual programming.
+We've already looked at the [Predefined steps](02-Predefined-steps) which lets you interact with your application without doing any actual test-code programming.
 
-*Custom steps* let you define your own steps like `Then I login as "Rune"`. When you want to use a custom step you have to specify an implementation of what that step is supposed to do. This is done by writing a little bit of Ruby code.
+*Custom steps* let you define your own steps like `Then I login as "Rune"`. When you want to use a custom step you have to specify an implementation defining what that step is supposed to do. This is done by writing a little bit of Ruby code.
 
 In [Cucumber](http://cukes.info) [*step definition*](https://github.com/cucumber/cucumber/wiki/Step-Definitions) consist of two things: a regular expression (to matching the step text) and a block of Ruby code. 
 
-If you are not familiar with Cucumber and step definitions, you must find the information using the links: [Cucumber](http://cukes.info) [*step definition*](https://github.com/cucumber/cucumber/wiki/Step-Definitions).
+If you are not familiar with Cucumber and step definitions, you must find the appropriate information using the links: [Cucumber](http://cukes.info) [*step definition*](https://github.com/cucumber/cucumber/wiki/Step-Definitions).
 
 # Macro steps
 
