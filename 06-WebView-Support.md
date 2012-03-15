@@ -42,3 +42,10 @@ On 15/03/2012, at 16.28, Jonny Gibson wrote:
 
     irb(main):044:0> touch("webView css:'a'")
     => [{"rect"=>{"left"=>48, "top"=>355, "width"=>24.890625, "bottom"=>374, "right"=>72.890625, "height"=>19}, "nodeName"=>"A", "id"=>"", "center"=>{"X"=>60.44531, "Y"=>384.5}, "nodeType"=>"ELEMENT_NODE", "webView"=>"<UIWebView: 0x7b702f0; frame = (0 0; 320 411); autoresize = W+H; layer = <CALayer: 0x6e35eb0>>", "class"=>"", "nodeValue"=>nil, "html"=>"<a href=\"http://www.googl.com\">link</a>"}]
+
+
+# Entering text
+
+You can use the normal `set_text` function, but your query must be a textfield or textarea.
+
+set_text "webView css:'input.login'", "ruk"
