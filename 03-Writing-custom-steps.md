@@ -23,14 +23,18 @@ Steps can take parameters:
     USERS = {"Rune" => {:pass => "mypass", :user => "ruk"}}
 
     Then /^I log in as "([^\"]*)"$/ do |user|
-        macro 'I enter "#{USERS[user][:user]}" into the "Login" text field'
-        macro 'I enter "#{USERS[user][:pass]}" into the "Password" text field'
-        macro 'I touch the "login" button'
+        macro %Q[I enter "#{USERS[user][:user]}" into the "Login" text field]
+        macro %Q[I enter "#{USERS[user][:pass]}" into the "Password" text field]
+        macro %Q[I touch the "login" button]
     end
 
-Two things to note: you can write any Ruby code! In this case I define a global map USERS which has a key for each user, and :user and :pass entries for that user. The can be used inside the step definition.
+Three things to note:
 
-The other important thing here is that step definitions can be parameterized. You can write regular expressions inside parentheses (...) - those are called groups. In our example we write a regular expresion that must start with `I log in as ` then there must be a quote `"`. Then any text which doesn't contain quotes: the regular expression is written in parentheses as: `[^\"]*` meaning zero or more characters that are not `"` (for example `Rune` will match). After that there must be an end quote `"`. 
+1. You can write any Ruby code! In this case I define a global map USERS which has a key for each user, and :user and :pass entries for that user. The can be used inside the step definition.
+
+2. You can use Ruby's string escape syntax `%Q[...]` to write a string ... where you can use both single quote ('), double quote (") and interpolation (e.g., asdf#{variable}dsa).
+
+3. Step definitions can be parameterized. You can write regular expressions inside parentheses (...) - those are called groups. In our example we write a regular expresion that must start with `I log in as ` then there must be a quote `"`. Then any text which doesn't contain quotes: the regular expression is written in parentheses as: `[^\"]*` meaning zero or more characters that are not `"` (for example `Rune` will match). After that there must be an end quote `"`. 
 
 # Advanced custom steps using the Calabash Ruby API
 TBD
