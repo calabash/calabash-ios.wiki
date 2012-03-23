@@ -22,6 +22,8 @@ You can also use xpath by writing, e.g., xpath:'//div[@class]'
 
     query("webView css:'*'")
 
+*Note* query will only return DOM nodes that are visible on the screeen! (They should be visible and their center should be within the webview viewport).
+
 # Touching
 
 As usual, anything you can query, you can touch (but the element must be visible to be found).
@@ -32,7 +34,6 @@ Here is a session where I interact with the webview in the sample app from githu
 
     query "webView css:'a'"
     => [{"rect"=>{"left"=>48, "top"=>355, "width"=>24.890625, "bottom"=>374, "right"=>72.890625, "height"=>19}, "nodeName"=>"A", "id"=>"", "center"=>{"X"=>60.44531, "Y"=>384.5}, "nodeType"=>"ELEMENT_NODE", "webView"=>"<UIWebView: 0x7b702f0; frame = (0 0; 320 411); autoresize = W+H; layer = <CALayer: 0x6e35eb0>>", "class"=>"", "nodeValue"=>nil, "html"=>"<a href=\"http://www.googl.com\">link</a>"}]
-On 15/03/2012, at 16.28, Jonny Gibson wrote:
 
     irb(main):042:0> result=query("webView css:'a'").first
     => {"rect"=>{"left"=>48, "top"=>355, "width"=>24.890625, "bottom"=>374, "right"=>72.890625, "height"=>19}, "nodeName"=>"A", "id"=>"", "center"=>{"X"=>60.44531, "Y"=>384.5}, "nodeType"=>"ELEMENT_NODE", "webView"=>"<UIWebView: 0x7b702f0; frame = (0 0; 320 411); autoresize = W+H; layer = <CALayer: 0x6e35eb0>>", "class"=>"", "nodeValue"=>nil, "html"=>"<a href=\"http://www.googl.com\">link</a>"}
