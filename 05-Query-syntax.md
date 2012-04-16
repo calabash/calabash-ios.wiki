@@ -62,7 +62,7 @@ which returns the first UILabel found. In general you can filter on any selector
 The query syntax doesn't support what UIScript calls View Interaction (which is touching etc on views).
 The reason is that this is implemented elsewhere in Calabash and we found it useful to have the query part separated out.
 
-Calabash supports some filters that are not presentin UIScript. Particularly we support filtering by NSPredicates. For example searching for a string prefix:
+Calabash supports some filters that are not present in UIScript. Particularly we support filtering by NSPredicates. For example searching for a string prefix:
 
     query "label {text LIKE 'Cell 1*'}"
 
