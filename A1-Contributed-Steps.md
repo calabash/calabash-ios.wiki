@@ -30,3 +30,11 @@ Brad Taylor
         screenshot_and_raise "Expected check button unchecked" if sel == '1'
       end
     end
+
+##Views
+[Jens Kohl](https://github.com/jk): _Personal I use this step a lot while prototyping my scenarios. But consider writing a more specific step definition, when you've grown a feeling for what your scenarios should look like._
+
+    Then /^I (?:press|touch) (?:the) (\d+)(?:st|nd|rd|th) "([^\"]+)" view$/ do |index, class_name|
+      touch("view:'#{class_name}' index:#{index}")
+      sleep(STEP_PAUSE)
+    end
