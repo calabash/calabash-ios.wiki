@@ -33,7 +33,12 @@ this means find all the UILabel objects inside UITableViewCell objects accessibl
 
 Queries match on subclasses so if you have a custom table cell which inherits from UITableView cell then your custom object will be found by the query.
 
-If you want to find a class that isn't prefixed by 'UI' then you can use the form `view:'full_classname'`. For example: query "view:'MKMapView'".
+If you want to find a class that isn't prefixed by 'UI' then you can use the form 
+
+    view:'full_classname' 
+
+For example: 
+    query("view:'MKMapView'")
 
 Usually "tableViewCell label" means find a label *inside* a table view cell. But you can actually change the traversal direction. Here is an advanced example:
 
