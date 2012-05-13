@@ -13,17 +13,17 @@ What this means is that strings that contain single quotes must be escaped in a 
 
 Example:
 
-irb(main):001:0> txt = "karl's"
-=> "karl's"
-
-irb(main):002:0> txt = escape_quotes("karl's")
-=> "karl\\'s"
-
-irb(main):003:0> query("view marked:'#{txt}'")
-=> ["<UIRoundedRectButton: 0x7e95840; frame = (100 287; 72 37); opaque = NO; autoresize = RM+BM; layer = <CALayer: 0x7e95700>>"]
-
-irb(main):004:0> touch("view marked:'#{txt}'")
-=> ["<UIRoundedRectButton: 0x7e95840; frame = (100 287; 72 37); opaque = NO; autoresize = RM+BM; layer = <CALayer: 0x7e95700>>"]
+    irb(main):001:0> txt = "karl's"
+    => "karl's"
+    
+    irb(main):002:0> txt = escape_quotes("karl's")
+    => "karl\\'s"
+    
+    irb(main):003:0> query("view marked:'#{txt}'")
+    => ["<UIRoundedRectButton: 0x7e95840; frame = (100 287; 72 37); opaque = NO; autoresize = RM+BM; layer = <CALayer: 0x7e95700>>"]
+    
+    irb(main):004:0> touch("view marked:'#{txt}'")
+    => ["<UIRoundedRectButton: 0x7e95840; frame = (100 287; 72 37); opaque = NO; autoresize = RM+BM; layer <CALayer: 0x7e95700>>"]
 
 
 More..
