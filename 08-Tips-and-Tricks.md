@@ -1,3 +1,5 @@
+This page contains different tips and info that may be relevant to building better tests with Calabash iOS.
+
 Handling quotes
 =====================
 
