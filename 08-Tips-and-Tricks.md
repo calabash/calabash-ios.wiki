@@ -1,6 +1,5 @@
-
 Handling quotes
-================
+=====================
 
 The [query language](https://github.com/calabash/calabash-ios/wiki/05-Query-syntax) that Calabash uses single quotes `'` to delimit strings. This has an unfortunate interaction with the Ruby API.
 
@@ -23,3 +22,7 @@ irb(main):003:0> query("view marked:'#{txt}'")
 
 irb(main):004:0> touch("view marked:'#{txt}'")
 => ["<UIRoundedRectButton: 0x7e95840; frame = (100 287; 72 37); opaque = NO; autoresize = RM+BM; layer = <CALayer: 0x7e95700>>"]
+
+
+More..
+=====================
