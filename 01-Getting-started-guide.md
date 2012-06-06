@@ -61,6 +61,8 @@ This generated a features skeleton dir for your tests:
     ├── step_definitions
     └── support
 
+This step also copies the scripts for interactive exploration and test into your working directory (see below).
+
 ##Enabling accessibility on iOS Simulator
 Calabash iOS tests use the iOS built in accessibility features (VoiceOver) to find elements in your user interfaces. While not strictly necessary, to use Calabash iOS efficiently you should enable accessibility in the iOS Simulator (or VoiceOver if you are using physical devices).
 
