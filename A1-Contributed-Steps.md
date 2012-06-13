@@ -39,7 +39,7 @@ Brad Taylor
       sleep(STEP_PAUSE)
     end
 
-##Views
+##Date Pickers
 [Joshua Moody, Esben Rasmussen](https://groups.google.com/d/topic/calabash-ios/Phmle5i2JvA/discussion): 
 
 [https://gist.github.com/e952bf49099279e3c212](https://gist.github.com/e952bf49099279e3c212)
