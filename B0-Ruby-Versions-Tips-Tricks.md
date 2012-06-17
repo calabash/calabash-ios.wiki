@@ -19,3 +19,11 @@ To start using 1.9.3-p194 run
     ruby 1.9.3p194 (2012-04-20 revision 35410) [x86_64-darwin11.4.0]
 
 and you're good to go!  (`rbenv install` shows you all supported versions)
+
+#Really slow gem installs?
+For some reason I had added a bad repo to my gem sources. Running:
+
+    gem source -r http://gems.rubyonrails.org
+    http://gems.rubyonrails.org removed from sources
+
+Made it fast again!
