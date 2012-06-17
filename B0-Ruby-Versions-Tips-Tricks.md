@@ -12,4 +12,10 @@ Now run the following command:
     Downloading http://pyyaml.org/download/libyaml/yaml-0.1.4.tar.gz...
     ...
 
+To start using 1.9.3-p194 run
+
+    krukow:~$ rbenv global 1.9.3-p194 
+    krukow:~$ ruby -v
+    ruby 1.9.3p194 (2012-04-20 revision 35410) [x86_64-darwin11.4.0]
+
 and you're good to go!  (`rbenv install` shows you all supported versions)
