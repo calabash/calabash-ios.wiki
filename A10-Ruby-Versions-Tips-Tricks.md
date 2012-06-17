@@ -1,0 +1,15 @@
+While MacOS comes with Ruby 1.8 preinstalled my preferred way of running Ruby is via the [rbenv](https://github.com/sstephenson/rbenv) project which is a neat way of managing several installations af ruby at the same time. There is a nice plugin for rbenv called [ruby-build](https://github.com/sstephenson/ruby-build) which make installing new Ruby versions very easy.
+
+To install and use a newer version of Ruby, e.g., version 1.9.3-p194 which I'm currently using do the following:
+
+1. Install rbenv as described here: [https://github.com/sstephenson/rbenv#section_2](https://github.com/sstephenson/rbenv#section_2)
+
+2. Install the ruby-build plugin as described here: [https://github.com/sstephenson/ruby-build](https://github.com/sstephenson/ruby-build)
+
+3. Run
+   
+    krukow:~$ rbenv install 1.9.3-p194
+    Downloading http://pyyaml.org/download/libyaml/yaml-0.1.4.tar.gz...
+    ...
+
+and you're good to go!
