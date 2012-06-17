@@ -6,10 +6,10 @@ To install and use a newer version of Ruby, e.g., version 1.9.3-p194 which I'm c
 
 2. Install the ruby-build plugin as described here: [https://github.com/sstephenson/ruby-build](https://github.com/sstephenson/ruby-build)
 
-3. Run
-   
+Now run the following command:
+
     krukow:~$ rbenv install 1.9.3-p194
     Downloading http://pyyaml.org/download/libyaml/yaml-0.1.4.tar.gz...
     ...
 
-and you're good to go!
+and you're good to go!  (`rbenv install` shows you all supported versions)
