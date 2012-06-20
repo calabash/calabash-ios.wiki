@@ -239,7 +239,7 @@ The filter: `index:1` means that it is the second tab-bar button that should be 
 In general UI views are found using accesibility labels. To use those in the simulator they must be enabled.
 
 * Press the "home-screen" button in the iOS Simulator
-* Scroll left and open the Settings app insied iOS Simulator
+* Scroll left and open the Settings app inside iOS Simulator
 * Select `General` > `Accessibility` > `Accessibility Inspector` : On.
 * Re-run the sample app from XCode.
 
