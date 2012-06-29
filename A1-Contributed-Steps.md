@@ -46,4 +46,5 @@ Brad Taylor
 
 ##Sliders
 [Joshua Moody](https://gist.github.com/3018479)
+
 [https://gist.github.com/3018479](https://gist.github.com/3018479)
