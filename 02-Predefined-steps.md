@@ -6,8 +6,7 @@ Calabash iOS is able to synthesize most touch events and find most
 views. Ideally, the features that describe your app are written with
 custom steps that use language of your business domain.
 
-This document gives examples, not the full step definitions. It is a "human readable" description of the step definitions found
-in the file `calabash_steps.rb` `(calabash-cucumber\lib\calabash-cucumber\calabash_steps.rb)`.
+This document gives examples, not the full step definitions. It is a "human readable" description of the step definitions found in the file `calabash_steps.rb` (`calabash-cucumber/features/step_definitions/calabash_steps.rb`).
 
 You can easily generalize the examples. For example, `Then I touch the "login" button` can have any string in quotes, not just "login".
 
