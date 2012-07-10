@@ -6,7 +6,7 @@ You must first have successfully completed the installation guide at
 Familiarity with the [Cucumber tool](http://cukes.info) is helpful, 
 but shouldn't be absolutely necessary.
 
-Exploring the sample application (or your app).
+Exploring the your app (or the sample project).
 -----------------------------------------------
 
 From Xcode, start your app with the -cal scheme in iOS simulator.  Alternatively if you
@@ -14,17 +14,17 @@ want to start with the sample app, make sure you clone the git repository
 
 [calabash/calabash-ios-example](https://github.com/calabash/calabash-ios-example)
  
-and open the LPSimpleExample Xcode project.
+and follow the installation instructions (fast track) at [https://github.com/calabash/calabash-ios](https://github.com/calabash/calabash-ios).
 
 ### Run it
-Select the -cal scheme and do CMD-R to run. 
+In Xcode, select the -cal scheme and do CMD-R to run. 
 Look at the log output and verify that you see:
 
     LPSimpleExample[11298:13703] HTTPServer: Started HTTP server on port 37265
 
 If that message is there, you're good to go.
 
-### Writing tests.
+### Start testing.
 
 Test are run using [Cucumber](http://cukes.info/) and written in a
 special and particularly readable language: Gherkin.
@@ -78,51 +78,26 @@ the section "Setting accessibility labels" below.
 
 ##Running your tests
 Now try running the feature my_first.feature with cucumber 
-(default is DEVICE=iphone so you don't actually have to say that).
+(default is OS=ios5 and DEVICE=iphone so you don't actually have to say that).
 
     krukow:~/tmp/sample$ OS=ios5 cucumber 
+    ...
     Feature: Running a test
       As an iOS developer
       I want to have a sample feature file
       So I can begin testing quickly
+    
+      Scenario: Example steps 
+      Given I am on the Welcome Screen                 # features/step_definitions/my_first_steps.rb:1
+        Then I swipe left                                # calabash-cucumber-0.9.74/features/step_definitions/calabash_steps.rb:179
+        And I wait until I don't see "Please swipe left" # calabash-cucumber-0.9.74/features/step_definitions/calabash_steps.rb:117
+        And take picture                                 # calabash-cucumber-0.9.74/features/step_definitions/calabash_steps.rb:174
+      Saved screenshot: screenshot_10.png
 
-      Scenario: Example steps    # features/my_first.feature:6    
-      -------------------------------------
-      Auto detected APP_BUNDLE_PATH:
-
-      APP_BUNDLE_PATH=/Users/krukow/Library/Developer/Xcode/DerivedData/sample-crhuosfdahhfvobnrumhlsmcvxua/Build/Products/Calabash-iphonesimulator/sample.app
-
-      Please verify!
-      If this is wrong please set it as APP_BUNDLE_PATH in features/support/launch.rb
-      -------------------------------------
-      Ping http://localhost:37265/...
-
-        Given the app is running # calabash-cucumber-0.9.23/lib/calabash-cucumber/calabash_steps.rb:6
-        Then take picture        # calabash-cucumber-0.9.23/lib/calabash-cucumber/calabash_steps.rb:176
-          Saved screenshot: screenshot_8.png
-
-      1 scenario (1 passed)
-      2 steps (2 passed)
-      0m2.215s
-      krukow:~/tmp/test$ open screenshot_8.png
-
-If everything went well it should have started the iOS simulator with your app and taken a screenshot (saved as screenshot_8.png). Obviously we'd want to do more than just screenshotting.
+If everything went well it should have started the iOS simulator with your app, run the sample test and taken a screenshot (saved as screenshot_10.png). Obviously we'd want to do more than just screenshotting.
 We'll get to that next!
 
-If something went wrong it is most likely because your XCode is building your app in a non-expected location. The default location is `~/Library/Developer/Xcode/DerivedData/??/Build/Products/Calabash-iphonesimulator/??.app`. If you are building to another location you need to open 
-the file `features/support/launch.rb` and comment-in `APP_BUNDLE_PATH` and set it the path where Xcode placed your built .app folder.
-
-### Resetting app data between scenarios
-
-Often you'd want to reset app data between scenarios. This is a new feature from version 0.9.48. To be backwards compatible, however, it is not enabled by default, and is opt in. To enable use
-
-     RESET_BETWEEN_SCENARIOS=1 OS=ios5 cucumber
-
-### Running without automatic launch
-
-Sometimes when developing tests it is preferable to not have calabash launch simulator (and instead launch it manually and keep it running between tests).  You can set the environment variable `NO_LAUNCH=1` when running to do this:
-
-    krukow:~/tmp/sample$ OS=ios5 NO_LAUNCH=1 cucumber
+If something went wrong it is most likely because your XCode is building your app in a non-expected location. The default location is `~/Library/Developer/Xcode/DerivedData/??-xyz/Build/Products/Debug-iphonesimulator/??-cal.app`. Where ?? is your app name and xyz is a random set of characters. If you are building to another location you need to open the file `features/support/launch.rb` and comment-in `APP_BUNDLE_PATH` and set it the path where Xcode placed your built .app folder. (Alternatively specify the environment variable APP_BUNDLE_PATH).
 
 ## Using the predefined steps
 
