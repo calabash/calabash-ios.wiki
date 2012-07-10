@@ -148,85 +148,79 @@ Soon you'll want to define your own steps. This is documented in detail here:
 
 But before you do that. Please read:
 
-### Explore interactively!
+## Explore interactively!
 
-A nice way to use calabash is to explore it interactively.
+A nice way to use calabash is to explore it interactively. To start-up a console, you can run the command: `calabash-ios console` (which is a wrapper for the scripts: `irb_ios4.sh` or
+`irb_ios5.sh` which was copied when you ran `calabash gen`).
 
-### Explore interactively!
-
-A nice way to use calabash is to explore it interactively.
-The easy way is to just run one of the irb scripts: `irb_ios4.sh` or
-`irb_ios5.sh`. When you ran `calabash gen` it should have copied those
-shell scripts into your project folder.
-
-Try starting your app using the -cal scheme from Xcode and then run the script irb_ios5.sh.
+Try starting your app using the -cal scheme from Xcode and then run `calabash-ios console`.
 This will give you a Calabash console (it is just a Ruby irb with calabash loaded).
 
 From this console you can explore your application interactively.
 
 You can query, touch, scroll, etc from the irb session. You'll see how below.
-This also serves as an introduction for the APIs that are available when writing custom 
-steps as described in [03-Writing-custom-steps](03-Writing-custom-steps).
+By the way. This information below also serves as an introduction for the APIs that are available when writing custom steps as described in [03-Writing-custom-steps](03-Writing-custom-steps).
 
 ### Query
-If you're running the iOS5 iPhone simulator run `irb_ios5.sh` otherwise: `irb_ios4.sh`.
-(if you're running iPad edit the appropriate script and change `iphone` to `ipad`).
+Notice that the sample app has two buttons. Now try this from the console:
 
-Notice that the sample app has a button: "Login".
-Now try this from the irb:
-
-    ruby-1.9.2-p290 :003 > query("button")
+    irb(main):001:0> query("button")
 
 You should see something like this:
 
-    => ["<UIRoundedRectButton: 0x6567e00; frame = (109 215; 73 37); opaque = NO; autoresize = RM+BM; layer = <CALayer: 0x6567ef0>>"]
+    => [{"class"=>"UIRoundedRectButton", "frame"=>{"y"=>287, "width"=>72, "x"=>100, "height"=>37}, "UIType"=>"UIControl", "description"=>"<UIRoundedRectButton: 0x7d463d0; frame = (100 287; 72 37); opaque = NO; autoresize = RM+BM; layer = <CALayer: 0x7d46ae0>>"}, {"class"=>"UIRoundedRectButton", "frame"=>{"y"=>215, "width"=>73, "x"=>109, "height"=>37}, "UIType"=>"UIControl", "description"=>"<UIRoundedRectButton: 0x7d3a760; frame = (109 215; 73 37); opaque = NO; autoresize = RM+BM; layer = <CALayer: 0x7d3a8a0>>"}]
+
+This is actually an array with two objects that are descriptions of the two buttons. For example, the class of the first button is "UIRoundedRectButton". We can dive into this information using Ruby programming:
+
+    irb(main):006:0> result = query("button")
+    ...
+    irb(main):007:0> btn1 = result[0]
+    ...
+    irb(main):008:0> class1 = btn1["class"]
+    => "UIRoundedRectButton"
 
 The `query` function takes a string query as an argument. They query argument is similar to a css selector, for example we can do:
 
-    ruby-1.9.2-p290 :009 > query("button label")
-     => ["<UIButtonLabel: 0x6624f40; frame = (16 9; 40 19); text = 'Login'; clipsToBounds = YES; opaque = NO; userInteractionEnabled = NO; layer = <CALayer: 0x6645ec0>>"]
+    irb(main):012:0> query("button index:0 label")
+    => [{"class"=>"UIButtonLabel", "frame"=>{"y"=>9, "width"=>38, "x"=>17, "height"=>19}, "UIType"=>"UIView", "description"=>"<UIButtonLabel: 0x7d41120; frame = (17 9; 38 19); text = 'other'; clipsToBounds = YES; opaque = NO; userInteractionEnabled = NO; layer = <CALayer: 0x7d40510>>"}]
 
-It may also take parameters that are mapped to Objective-C selectors on the found object.
+This means "find the first button, and then inside of that find all labels".
 
-    ruby-1.9.2-p290 :010 > query("button label", :text)
-    => ["Login"]
+Query may also take parameters that are mapped to Objective-C selectors on the found object.
 
-The full syntax for query is beyond the scope of the Getting started guide.
-It is documented in the wiki at [Query syntax](05-Query-syntax).
+    irb(main):014:0> query("button index:0 label", :text)
+    => ["other"]
+
+Query is very powerful, but the full syntax and power of query is beyond the scope of the Getting started guide. It is documented in the wiki at [Query syntax](05-Query-syntax).
 
 ### Touch
 
 Anything that can be found using query can also be touched.
 Try this while you watch the iOS Simulator:
 
-    ruby-1.9.2-p290 :011 > touch("button")
+    irb(main):017:0>  touch("button index:0")
 
 Notice that the button is touched (turns blue), although this button doesn't do anything.
 
 You can also touch the tab bars:
 
-    ruby-1.9.2-p290 :016 > touch("tabBarButton index:1")
+    rb(main):08:0>  touch("tabBarButton index:1")
 
 The filter: `index:1` means that it is the second tab-bar button that should be touched.
 
-### Setting accessibility labels
+### Setting accessibility ids and labels
 
-In general UI views are found using accesibility labels. To use those in the simulator they must be enabled.
+In general UI views are found using accessibility ids or labels. Go to the "First" tab in simulator, and then in your console session try this:
 
-* Press the "home-screen" button in the iOS Simulator
-* Scroll left and open the Settings app inside iOS Simulator
-* Select `General` > `Accessibility` > `Accessibility Inspector` : On.
-* Re-run the sample app from XCode.
+    irb(main):020:0> query("view marked:'switch'")
+    => [{"class"=>"UISwitch", "frame"=>{"y"=>148, "width"=>79, "x"=>106, "height"=>27}, "UIType"=>"UIControl", "description"=>"<UISwitch: 0x7d3ffb0; frame = (106 148; 79 27); opaque = NO; autoresize = RM+BM; layer = <CALayer: 0x7d40050>>"}]
 
-In your irb session try this:
-
-    ruby-1.9.2-p290 :025 > query("view marked:'switch'")
-
-This command finds a view with accessibility label 'switch' (not that we use single quotes to delimit the accessibility label.
+This command finds a view with accessibility id or label 'switch' (not that we use single quotes to delimit the accessibility label.
 
 In general, many views automatically have accessibility labels that "make sense". For example the tab bar buttons have accessibility labels:
 
-    ruby-1.9.2-p290 :029 > touch("tabBarButton marked:'second'")
+    irb(main):021:0> touch("tabBarButton marked:'Second'")
+    => ["<UITabBarButton: 0x7d34fa0; frame = (82 1; 76 48); opaque = NO; layer = <CALayer: 0x7d37900>>"]
 
 To explicitly control accessibility labels on your views use:
 `isAccessibilityElement = YES, and accessibilityLabel = @"somelbl";` This can be done in interface builder or programmatically:
@@ -236,6 +230,13 @@ To explicitly control accessibility labels on your views use:
             self.uiswitch.isAccessibilityElement = YES;
             self.uiswitch.accessibilityLabel = @"switch";
         }
+
+## A Note about Ids
+
+On iOS5+, the recommended approach is to use `accessibilityIdentifier`. This is preferred because accessibility labels should be localized.
+
+See [http://developer.apple.com/library/ios/#documentation/uikit/reference/UIAccessibilityIdentification_Protocol/Introduction/Introduction.html](http://developer.apple.com/library/ios/#documentation/uikit/reference/UIAccessibilityIdentification_Protocol/Introduction/Introduction.html)
+
 
 ## Next steps
 
