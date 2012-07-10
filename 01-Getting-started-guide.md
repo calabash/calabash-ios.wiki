@@ -24,7 +24,7 @@ Look at the log output and verify that you see:
 
 If that message is there, you're good to go.
 
-### Start testing.
+### Setup testing.
 
 Test are run using [Cucumber](http://cukes.info/) and written in a
 special and particularly readable language: Gherkin.
@@ -88,7 +88,7 @@ Now try running the feature my_first.feature with cucumber
       So I can begin testing quickly
     
       Scenario: Example steps 
-      Given I am on the Welcome Screen                 # features/step_definitions/my_first_steps.rb:1
+        Given I am on the Welcome Screen                 # features/step_definitions/my_first_steps.rb:1
         Then I swipe left                                # calabash-cucumber-0.9.74/features/step_definitions/calabash_steps.rb:179
         And I wait until I don't see "Please swipe left" # calabash-cucumber-0.9.74/features/step_definitions/calabash_steps.rb:117
         And take picture                                 # calabash-cucumber-0.9.74/features/step_definitions/calabash_steps.rb:174
@@ -108,49 +108,49 @@ Take a look at the file `features/my_first.feature`:
       As an iOS developer
       I want to have a sample feature file
       So I can begin testing quickly
-
+    
     Scenario: Example steps
-      Given the app is running
-        Then take picture
+      Given I am on the Welcome Screen
+      Then I swipe left
+      And I wait until I don't see "Please swipe left"
+      And take picture
 
-This feature has a single scenario (Example steps) which should correspond to a use case.
-Right now it just takes a screenshot using the predefined step `take picture`.
-Let's change it to touch the tab bar button `Second` using the predefined step `I touch "..."`.
+This feature has a single scenario (Example steps) which should correspond to a use case. It probably doesn't make any sense for your application or the sample app. But you can try one of the predefined steps to touch a view on screen. In the sample app, let's try and touch the tab bar button `Second` using the predefined step `I touch "..."`:
 
-    krukow:~/tmp/sample$ cat features/my_first.feature 
     Feature: Running a test
       As an iOS developer
       I want to have a sample feature file
       So I can begin testing quickly
-
+    
     Scenario: Example steps
-      Given the app is running
-        Then I touch "Second"
-        And take picture
+      Given I am on the Welcome Screen
+      And I touch "Second"
 
 and run
 
-    krukow:~/tmp/sample$ OS=ios5 NO_LAUNCH=1 cucumber features/my_first.feature 
-    Feature: Running a test
-      As an iOS developer
-      I want to have a sample feature file
-      So I can begin testing quickly
-
-      Scenario: Example steps    # features/my_first.feature:6
-        Given the app is running # calabash-cucumber-0.9.23/lib/calabash-cucumber/calabash_steps.rb:6
-        Then I touch "Second"    # calabash-cucumber-0.9.23/lib/calabash-cucumber/calabash_steps.rb:17
-        And take picture         # calabash-cucumber-0.9.23/lib/calabash-cucumber/calabash_steps.rb:176
-          Saved screenshot: screenshot_9.png
-
+    krukow:~/tmp/sample$ cucumber
+    ...
+    Given I am on the Welcome Screen # features/step_definitions/my_first_steps.rb:1
+    And I touch "Second"             # calabash-cucumber-0.9.74/features/step_definitions/calabash_steps.rb:15
+    
     1 scenario (1 passed)
-    3 steps (3 passed)
-    0m1.153s
-
+    2 steps (2 passed)
+    0m4.585s
 
 You can continue in this fashion using the predefined steps defined in Calabash.
 They are documented here:
 
 [Predefined steps](02-Predefined-steps)
+
+Soon you'll want to define your own steps. This is documented in detail here:
+
+[Writing custom steps](03-Writing-custom-steps)
+
+But before you do that. Please read:
+
+### Explore interactively!
+
+A nice way to use calabash is to explore it interactively.
 
 ### Explore interactively!
 
