@@ -6,6 +6,22 @@ In [Cucumber](http://cukes.info) a [*step definition*](https://github.com/cucumb
 
 If you are not familiar with Cucumber and step definitions, you must find the appropriate information using the links: [Cucumber](http://cukes.info) [*step definition*](https://github.com/cucumber/cucumber/wiki/Step-Definitions).
 
+# Custom step definitions
+
+To write custom steps you must create a file in the directory `features/step_definitions`. If you ran the command `calabash-ios gen` then that should have generated a file you can use:
+
+    krukow:~/github/calabash-ios-example$ ls features/step_definitions/
+    calabash_steps.rb	my_first_steps.rb
+
+Take a look at the file `my_first_steps.rb`:
+
+    Given /^I am on the Welcome Screen$/ do
+        element_exists("view")
+        sleep(STEP_PAUSE)
+    end
+
+This is an example step definition matching the step "Given I am on the Welcome Screen". The block of Ruby code contained in `do ... end` is the code that is executed when cucumber encounters "Given I am on the Welcome Screen". You can put any Ruby code in here. Let's do a simple example...
+
 # Macro steps
 
 The simplest way of writing custom steps is to combine one or more existing steps. You do this using the macro function. 
