@@ -40,8 +40,9 @@ The recommended procedure for updating is the following.
     Updating installed gems
     ...
 
-2. Server framework. From your project directory (which should already contain `calabash.framework`). Run the command:
+2. Server framework. From your project directory (which should already contain `calabash.framework`). 
 
+Run the command:
 
     krukow:~/github/talk$ calabash-ios download
     ----------Info----------
