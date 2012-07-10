@@ -47,6 +47,6 @@ Here is a session where I interact with the webview in the sample app from githu
 
 # Entering text
 
-You can use the normal `set_text` function, but your query must be a textfield or textarea.
+Using the functions `keyboard_enter_char` and `keyboard_enter_text` (documented [here](03.5-Calabash-iOS-Ruby-API)) is preferred. But you can also use the `set_text` function to set the text using JavaScript (your query must be a textfield or textarea).
 
     set_text "webView css:'input.login'", "ruk"
