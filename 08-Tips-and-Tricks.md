@@ -38,7 +38,3 @@ Example:
     
     irb(main):004:0> touch("view marked:'#{txt}'")
     => ["<UIRoundedRectButton: 0x7e95840; frame = (100 287; 72 37); opaque = NO; autoresize = RM+BM; layer <CALayer: 0x7e95700>>"]
-
-
-More..
-=====================
