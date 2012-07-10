@@ -1,5 +1,19 @@
 This page contains different tips and info that may be relevant to building better tests with Calabash iOS.
 
+
+### Resetting app data between scenarios
+
+Often you'd want to reset app data between scenarios. This is a new feature from version 0.9.48. To be backwards compatible, however, it is not enabled by default, and is opt in. To enable use environment variable `RESET_BETWEEN_SCENARIOS=1`
+
+     RESET_BETWEEN_SCENARIOS=1 OS=ios5 cucumber
+
+### Running without automatic launch
+
+Sometimes when developing tests it is preferable to not have calabash launch simulator (and instead launch it manually and keep it running between tests).  You can set the environment variable `NO_LAUNCH=1` when running to do this:
+
+    krukow:~/tmp/sample$ OS=ios5 NO_LAUNCH=1 cucumber
+
+
 Handling quotes
 =====================
 
