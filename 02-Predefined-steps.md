@@ -11,7 +11,7 @@ This document gives examples, not the full step definitions. It is a "human read
 You can easily generalize the examples. For example, `Then I touch the "login" button` can have any string in quotes, not just "login".
 
 Also note that most steps find views by their accessibility
-labels. This means that for the tests to work, you must enable
+labels or ids. This means that for the tests to work, you must enable
 accessibility on the simulator or phone you are testing on.
 
 
@@ -241,3 +241,9 @@ Seeing maps and user location
 
     Then I should see a map
     Then I should see the user location
+
+## Next Steps
+
+The next level of using Calabash and Cucumber is to write your own steps:
+
+[03-Writing-custom-steps](03-Writing-custom-steps)
