@@ -56,4 +56,4 @@ Three things to note:
 
 Now you are ready to fully exploit the Calabash iOS Ruby API:
 
-[03.5-Calabash-iOS-Ruby-API]](03.5-Calabash-iOS-Ruby-API)
+[03.5-Calabash-iOS-Ruby-API](03.5-Calabash-iOS-Ruby-API)
