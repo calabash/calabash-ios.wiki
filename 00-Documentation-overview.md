@@ -4,6 +4,8 @@ Installation instructions are at the main Github page:
 
 [https://github.com/calabash/calabash-ios](https://github.com/calabash/calabash-ios)
 
+The list of all pages is here: [https://github.com/calabash/calabash-ios/wiki](https://github.com/calabash/calabash-ios/wiki).
+
 * [Getting started](01-Getting-started-guide). A quick guide to getting
   started with Calabash iOS.
 
