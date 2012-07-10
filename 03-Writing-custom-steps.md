@@ -8,7 +8,7 @@ If you are not familiar with Cucumber and step definitions, you must find the ap
 
 # Custom step definitions
 
-To write custom steps you must create a file in the directory `features/step_definitions`. If you ran the command `calabash-ios gen` then that should have generated a file you can use:
+To write custom steps you must create a file named `..._steps.rb` in the directory `features/step_definitions`. If you ran the command `calabash-ios gen` then that should have generated a file you can use:
 
     krukow:~/github/calabash-ios-example$ ls features/step_definitions/
     calabash_steps.rb	my_first_steps.rb
