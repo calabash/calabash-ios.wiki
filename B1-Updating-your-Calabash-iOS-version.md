@@ -57,3 +57,9 @@ Run the command:
     ...
     Download done: calabash.framework. Unzipping...
     ---------------------------
+
+3. Clean, rebuild, check. 
+
+To test the update, clean/build your project, run in simulator and run the `curl` command again to see server version.
+
+Now iOS simulator *may cache* the old framework. If it does, clean the build folder (in Xcode, go to the Product menu, hold down alt key and select: Clean Build Folder...), and clear content and settings in simulator, then run again.  
