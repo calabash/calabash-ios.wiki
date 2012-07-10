@@ -36,5 +36,8 @@ Three things to note:
 
 3. Step definitions can be parameterized. You can write regular expressions inside parentheses (...) - those are called groups. In our example we write a regular expresion that must start with `I log in as ` then there must be a quote `"`. Then any text which doesn't contain quotes: the regular expression is written in parentheses as: `[^\"]*` meaning zero or more characters that are not `"` (for example `Rune` will match). After that there must be an end quote `"`. 
 
-# Advanced custom steps using the Calabash Ruby API
-TBD
+# Next: Advanced custom steps using the Calabash iOS Ruby API
+
+Now you are ready to fully exploit the Calabash iOS Ruby API:
+
+[03.5-Calabash-iOS-Ruby-API]](03.5-Calabash-iOS-Ruby-API)
