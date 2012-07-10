@@ -32,7 +32,9 @@ It is not always required that the server and client versions are exactly the sa
 # Updating Calabash iOS
 The recommended procedure for updating is the following.
 
-1. Client library. Run the command
+* Client library. 
+
+Run the command
 
     sudo gem update calabash-cucumber
     krukow:~$ sudo gem update calabash-cucumber
@@ -40,7 +42,7 @@ The recommended procedure for updating is the following.
     Updating installed gems
     ...
 
-2. Server framework. From your project directory (which should already contain `calabash.framework`). 
+* Server framework. From your project directory (which should already contain `calabash.framework`). 
 
 Run the command:
 
@@ -58,7 +60,7 @@ Run the command:
     Download done: calabash.framework. Unzipping...
     ---------------------------
 
-3. Clean, rebuild, check. 
+* Clean, rebuild, check. 
 
 To test the update, clean/build your project, run in simulator and run the `curl` command again to see server version.
 
