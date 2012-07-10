@@ -10,7 +10,7 @@ Installation instructions are at the main Github page:
 * [Predefined steps](02-Predefined-steps). Describes the cucumber steps that are predefined by Calabash.
 This includes steps like `Then I touch "login"` etc.
 
-* [Custom steps](03-Writing-custom-steps). A short guide to writing custom step definitions with Calabash.
+* [Custom steps](03-Writing-custom-steps). A guide to writing custom step definitions with Calabash. This includes information about the Ruby API (functions like touch, query etc).
 
 * [Event playback and recording](04-Touch-recording-and-playback). Describes how to use synthesize complex gestures as part of your tests.
 
@@ -22,3 +22,11 @@ This includes steps like `Then I touch "login"` etc.
 * [UIWebView Support](06-WebView-Support). Describes Calabash's support for interacting with UIWebViews embedded in your app.
 
 * [Testing on physical iDevices](07-Testing-on-physical-iDevices). Describes how you can test on physical iDevices instead of the iOS Simulator.
+
+* [Tips and Tricks](08-Tips-and-Tricks). Contains misc tips and info that may be relevant to building better tests with Calabash iOS
+
+There are a number of appendices which are relevant and user contributed information.
+
+* [A1 User contributed steps](A1-Contributed-Steps). User contributed custom step examples.
+
+* [B1 Ruby versions tips](B0-Ruby-Versions-Tips-Tricks). Information about updating Ruby.
