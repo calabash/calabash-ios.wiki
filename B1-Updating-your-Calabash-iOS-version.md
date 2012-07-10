@@ -3,7 +3,6 @@ Calabash iOS consists of two parts: The Ruby client library and the Objective-C 
 # Checking your current Calabash iOS
 You can check your current client library version by doing
 
-    gem list calabash-cucumber
     krukow:~$ gem list calabash-cucumber
     
     *** LOCAL GEMS ***
@@ -40,3 +39,19 @@ The recommended procedure for updating is the following.
     Password:
     Updating installed gems
     ...
+
+2. Server framework. From your project directory (which should already contain `calabash.framework`). Run the command:
+
+    krukow:~/github/talk$ calabash-ios download
+    ----------Info----------
+    Found calabash.framework in /Users/krukow/github/talk.
+    Shall I delete it and download the latest matching version?
+    Please answer yes (y) or no (n)
+    y
+    
+    ----------Info----------
+    Did not find calabash.framework. I'll download it...'
+    http://cloud.github.com/downloads/calabash/calabash-ios/calabash.framework-0.9.74.zip
+    ...
+    Download done: calabash.framework. Unzipping...
+    ---------------------------
