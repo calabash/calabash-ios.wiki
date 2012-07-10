@@ -36,7 +36,6 @@ The recommended procedure for updating is the following.
 
 Run the command
 
-    sudo gem update calabash-cucumber
     krukow:~$ sudo gem update calabash-cucumber
     Password:
     Updating installed gems
