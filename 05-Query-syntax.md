@@ -78,5 +78,13 @@ In general you use a NSPredicate by writing a filter: `{selector OP comp}`, wher
 
 The full syntax for NSPredicate is documented at Apple: [NSPredicate](https://developer.apple.com/library/ios/#DOCUMENTATION/Cocoa/Reference/Foundation/Classes/NSPredicate_Class/Reference/NSPredicate.html)   
 
+## WebView Support
+
+Query can look into web views. This is described in a separate document:
+
+[WebView Support](https://github.com/calabash/calabash-ios/wiki/06-WebView-Support)
+
+
+
 
  
