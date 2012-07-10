@@ -14,6 +14,8 @@ This includes steps like `Then I touch "login"` etc.
 
 * [Custom steps](03-Writing-custom-steps). A guide to writing custom step definitions with Calabash. This includes information about the Ruby API (functions like touch, query etc).
 
+* [Calabash iOS Ruby API](03.5-Calabash-iOS-Ruby-API). More complete documentation for the Ruby API that is used when writing custom steps.
+
 * [Event playback and recording](04-Touch-recording-and-playback). Describes how to use synthesize complex gestures as part of your tests.
 
 * [Interpolate, pan/dragdrop](04.5-Interpolate-and-pan-dragdrop). Describes the advanced interpolate command for manipulating gestures. This can be used for example to do parameterized panning or drag-drop.
