@@ -47,6 +47,8 @@ Usually "tableViewCell label" means find a label *inside* a table view cell. But
 
 This query finds a label 'Tears in Heaven' and then proceeds to find the tableViewCell that contains this label (i.e., moving in the parent instead of descendant direction). From the tableViewCell we move down and find the tableViewCellReorderControl.
 
+Valid directions are `descendant`, `parent` and `child`. Both `descendant` and `child` looks for subviews inside a view. The difference is that `descendant` keep searching down in the sub-view's subviews, whereas `child` only looks down one level.
+
 ## Filtering
 
 You can also filter the results of a query. The simplest way is to used the special filter 'marked'. This filters by accessibility label:
