@@ -37,7 +37,7 @@ Buttons by accessibility label
 
     Then I touch the "login" button
 
-or by number/index (not number starts with 1 not 0)
+or by number/index (note number starts with 1 not 0)
 
     Then I touch button number 1
 
