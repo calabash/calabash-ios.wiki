@@ -1,5 +1,10 @@
 User contributed custom steps.
 
+##TableView actions
+[Moncef Belyamani](http://www.moncefbelyamani.com):
+
+[Swipe to delete all cells in a Table View](http://www.moncefbelyamani.com/a-calabash-custom-step-to-swipe-to-delete-all-cells-in-a-table-view/)
+
 ##Keyboard
 Bruno Scheele
 
