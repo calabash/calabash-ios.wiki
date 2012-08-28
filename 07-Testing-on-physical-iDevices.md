@@ -6,11 +6,8 @@ Calabash iOS supports running tests on physical devices. Executing a test on a p
 
 3) Wifi must be enabled on the device. Write down its IP-address. Make sure you don't have any firewall or anti-virus software blocking communication between iDevice and Mac.
 
-4) Make sure accessibility/voiceover is enabled on device. (You can do this in the Settings app).
-
-5) Finally, you must run cucumber with the DEVICE_ENDPOINT environment variable set to the ip of the device. Also, running cucumber with NO_LAUNCH=1 disables launch of simulator.
+4) Finally, you must run cucumber with the DEVICE_ENDPOINT environment variable set to the ip of the device. Also, running cucumber with NO_LAUNCH=1 disables launch of simulator.
 
 Example
 
-    DEVICE=iphone OS=ios5 DEVICE_ENDPOINT=http://192.168.1.37:37265 cucumber 
-
+    NO_LAUNCH=1 DEVICE=iphone OS=ios5 DEVICE_ENDPOINT=http://192.168.1.37:37265 cucumber 
