@@ -53,3 +53,6 @@ Brad Taylor
 [Joshua Moody](https://gist.github.com/3018479)
 
 [https://gist.github.com/3018479](https://gist.github.com/3018479)
+
+#Facebook safari login
+[https://gist.github.com/3742748](https://gist.github.com/3742748)
