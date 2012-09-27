@@ -70,12 +70,9 @@ This is a slightly advanced feature that requires that you can use the
 Calabash iOS console. Start your app in simulator and move it to the
 state just before you want to start recording (it is also possible to
 record on device, but this example uses simulator for simplicity). Now
-start the Calabash console using the OS and DEVICE that you are
-recording on:
+start the Calabash console:
 
-    krukow:~/apps$ OS=ios5 DEVICE=iphone ./irb_ios5.sh
-
-(Note that you must record your touch events for both iOS4 and iOS5 - this is because unfortunately touch events are represented differently on each os).
+    krukow:~/apps$ calabash-ios console
 
 Now use the command `record_begin`
 
@@ -100,6 +97,24 @@ You can test that the recording does what it should by running
 This will playback the events you just recorded at the same coordinates you recorded them. If you're unhappy with the results just try again.
 
 If you're happy, exit the console and move the generated file to the "features" folder.
+
+iOS 4.x Support
+------------------------
+Note that you must record separate touch events for iOS4 - this is because unfortunately touch events are represented differently on iOS 4.x than on 5.x and 6.x. To do this you must specify the environment variable OS to be ios4 in the calabash console:
+
+
+    krukow:~/apps$ OS=ios4 calabash-ios console
+
+This must be specified both when recording and when playing back.
+
+Special iPad Support
+------------------------
+You have the option of making special recordings on iPad. You can do this by specifying DEVICE=ipad (default is DEVICE=iphone). You don't have to do this (you can use iphone recordings on the iPad but sometimes you need to have a recording with the same name, e.g., swipe, which is different on iPad and iPhone).
+
+    krukow:~/apps$ DEVICE=ipad calabash-ios console
+
+This must be specified both when recording and when playing back.
+
 
 Playback
 --------
