@@ -47,7 +47,7 @@ Brad Taylor
 ##Date Pickers
 [Joshua Moody, Esben Rasmussen](https://groups.google.com/d/topic/calabash-ios/Phmle5i2JvA/discussion): 
 
-[https://gist.github.com/e952bf49099279e3c212](https://gist.github.com/e952bf49099279e3c212)
+[https://gist.github.com/4103369](https://gist.github.com/4103369)
 
 ##Sliders
 [Joshua Moody](https://gist.github.com/3018479)
