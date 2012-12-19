@@ -47,10 +47,8 @@ do this in the installation phase).
     features subdirectory created. 
     Try executing 
 
-    DEVICE=iphone OS=ios5 cucumber
+    cucumber
 
-     (replace ios5 with ios4 if running iOS 4.x simulator.
-    Replace iphone with ipad if running iPad simulator.).
     ---------------------------
 
 This generated a features skeleton dir for your tests:
@@ -63,44 +61,41 @@ This generated a features skeleton dir for your tests:
 
 This step also copies the scripts for interactive exploration and test into your working directory (see below).
 
-##Enabling accessibility on iOS Simulator
-Calabash iOS tests use the iOS built in accessibility features (VoiceOver) to find elements in your user interfaces. While not strictly necessary, to use Calabash iOS efficiently you should enable accessibility in the iOS Simulator (or VoiceOver if you are using physical devices).
-
-You have have calabash-ios do this for you:
-
-    krukow:~/tmp/sample$ calabash-ios sim acc
-
-Verify that accessibility is enabled: Start iOS Simulator.
-In simulator go to Settings > General > Accessibility it should be on.
-
-For more information about using accessibility, see 
-the section "Setting accessibility labels" below.
-
 ##Running your tests
-Now try running the feature my_first.feature with cucumber 
-(default is OS=ios5 and DEVICE=iphone so you don't actually have to say that).
 
-    krukow:~/tmp/sample$ OS=ios5 cucumber 
-    ...
+Now try running the feature my_first.feature with cucumber.
+
+    krukow:~/tmp/sample$ cucumber 
     Feature: Running a test
       As an iOS developer
       I want to have a sample feature file
       So I can begin testing quickly
     
       Scenario: Example steps 
-        Given I am on the Welcome Screen                 # features/step_definitions/my_first_steps.rb:1
-        Then I swipe left                                # calabash-cucumber-0.9.74/features/step_definitions/calabash_steps.rb:179
-        And I wait until I don't see "Please swipe left" # calabash-cucumber-0.9.74/features/step_definitions/calabash_steps.rb:117
-        And take picture                                 # calabash-cucumber-0.9.74/features/step_definitions/calabash_steps.rb:174
-      Saved screenshot: screenshot_10.png
 
-If everything went well it should have started the iOS simulator with your app, run the sample test and taken a screenshot (saved as screenshot_10.png). Obviously we'd want to do more than just screenshotting.
+    ... #different output here
+    Given I am on the Welcome Screen                 # features/step_definitions/my_first_steps.rb:1
+    Then I swipe left                                # calabash-cucumber-0.9.127.pre1/features/step_definitions/calabash_steps.rb:190
+    And I wait until I don't see "Please swipe left" # calabash-cucumber-0.9.127.pre1/features/step_definitions/calabash_steps.rb:128
+    And take picture                                 # calabash-cucumber-0.9.127.pre1/features/step_definitions/calabash_steps.rb:185
+
+    1 scenario (1 passed)
+    4 steps (4 passed)
+    0m15.097s
+
+If everything went well it should have started the iOS simulator with your app, run the sample test and taken a screenshot (saved as screenshot_0.png). Obviously we'd want to do more than just screenshotting.
 We'll get to that next!
 
-If something went wrong it is most likely because your XCode is building your app in a non-expected location. The default location is `~/Library/Developer/Xcode/DerivedData/??-xyz/Build/Products/Debug-iphonesimulator/??-cal.app`. Where ?? is your app name and xyz is a random set of characters. If you are building to another location you need to open the file `features/support/launch.rb` and comment-in `APP_BUNDLE_PATH` and set it the path where Xcode placed your built .app folder. (Alternatively specify the environment variable APP_BUNDLE_PATH).
+If something went wrong it is most likely because your XCode is building your app in a non-expected location. The default location is `~/Library/Developer/Xcode/DerivedData/??-xyz/Build/Products/Debug-iphonesimulator/??-cal.app`. Where ?? is your app name and xyz is a random set of characters. If you are building to another location you need to specify the environment variable APP_BUNDLE_PATH: set it the path where Xcode placed your built .app folder. (Alternatively open the file `features/support/launch.rb` and comment-in `APP_BUNDLE_PATH`.)
 
 ## Using the predefined steps
 
+*First a note of warning:* Using pre-defined steps to build real test suites is bad practice. The predefined steps are not phrased in the business language of your app, and will be uninteresting to anyone but the  tester responsible for automation. This is not what Cucumber is for. We recommend [The Cucumber Book](http://pragprog.com/book/hwcuc/the-cucumber-book) to understand the intention and strengths of Cucumber.
+
+In addition, the predefined steps are limited in functionality and are slower than what you can otherwise build. 
+
+With all that said, we do provide a number of simple predefined steps that will give you a feeling of how calabash runs. Once you have that feeling and you understand calabash better, you should write your tests using the [Ruby API](https://github.com/calabash/calabash-ios/wiki/03.5-Calabash-iOS-Ruby-API)
+ 
 Take a look at the file `features/my_first.feature`:
 
     krukow:~/tmp/sample$ cat features/my_first.feature 
@@ -150,8 +145,7 @@ But before you do that. Please read:
 
 ## Explore interactively!
 
-A nice way to use calabash is to explore it interactively. To start-up a console, you can run the command: `calabash-ios console` (which is a wrapper for the scripts: `irb_ios4.sh` or
-`irb_ios5.sh` which was copied when you ran `calabash gen`).
+A nice way to use calabash is to explore it interactively. To start-up a console, you can run the command: `calabash-ios console`.
 
 Try starting your app using the -cal scheme from Xcode and then run `calabash-ios console`.
 This will give you a Calabash console (it is just a Ruby irb with calabash loaded).
