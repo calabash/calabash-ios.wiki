@@ -234,4 +234,4 @@ See [http://developer.apple.com/library/ios/#documentation/uikit/reference/UIAcc
 
 ## Next steps
 
-Surprisingly, these commands are enough to navigate fairly many iOS apps. However, there are many more commands available. You can start testing your app using the [Predefined steps](02-Predefined-steps). Or you can jump into writing  [Custom steps](03-Writing-custom-steps).
+We suggest that you can jump into writing [Custom steps](03-Writing-custom-steps).
