@@ -143,7 +143,7 @@ Soon you'll want to define your own steps. This is documented in detail here:
 
 But before you do that. Please read:
 
-## Explore interactively!
+# Explore interactively!
 
 A nice way to use calabash is to explore it interactively. To start-up a console, you can run the command: `calabash-ios console`.
 
