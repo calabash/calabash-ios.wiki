@@ -6,16 +6,15 @@ Here are some examples:
 
 1) Query for an element with id, class or tagname
 
-    query("webView css:'#header'")
-    query("webView css:'.js-current-repository'")
-    query("webView css:'a'")
+    query("webView css:#header")
+    query("webView css:.js-current-repository")
+    query("webView css:a")
 
 The string after css: can be any css selector.
-You can also use xpath by writing, e.g., `xpath:'//div[@class]'`
 
 2) Get all the HTML associated with the webview:
 
-    query("webView css:'*'")
+    query("webView css:*")
 
 *Note* query will only return DOM nodes that are visible on the screeen! (They should be visible and their center should be within the webview viewport).
 
