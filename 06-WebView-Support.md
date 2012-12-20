@@ -24,6 +24,12 @@ You can also use xpath by writing, e.g., xpath:'//div[@class]'
 
 *Note* query will only return DOM nodes that are visible on the screeen! (They should be visible and their center should be within the webview viewport).
 
+*Note* If you have several web views you have to choose the appropriate web view using the Predicate syntax:
+
+    query("webView {accessibilityLabel = 'mylabel'} css:'a'")
+
+the reason is that "webView marked:'mylabel'" has special meaning for web views: it does a textual search throughout the web view to find the text.
+
 # Touching
 
 As usual, anything you can query, you can touch (but the element must be visible to be found).
