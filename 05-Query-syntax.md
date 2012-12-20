@@ -55,7 +55,7 @@ There are three directions `descendant`, `child`, and `parent`. These determines
 
 Often, query expressions are a sequence of ClassName expressions. For example:
 
-     query "tableViewCell label"
+     "tableViewCell label"
 
 this means "first find all UITableViewCell views, then inside of those, find all the UILabel views". The key here is the word *inside*. This is determined by the query `direction`. 
 
@@ -69,7 +69,7 @@ Valid directions are `descendant`, `parent` and `child`. Both `descendant` and `
 
 ## Filtering
 
-Selects a sub-set of views that have certain properties (e.g., certain text or accessibility labes). The general form of a filter is:
+Selects a sub-set of views that have certain properties (e.g., certain text or accessibility labels). The general form of a filter is:
 
     prop:val
 
