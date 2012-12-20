@@ -5,9 +5,10 @@ The syntax for queries is based on [UIScript](http://code.google.com/p/uispec/wi
 UIScript gives a nice "CSS-selector" like approach to finding view objects in your app screens.
 Here are some examples from our [sample app](https://github.com/calabash/calabash-ios-example). To try it out you can start your app from XCode using the `-cal` scheme.
 
+    krukow:~/github/calabash-ios-example$ calabash-ios console
+    Running irb with ./.irbrc...
+
 ```ruby
-krukow:~/github/calabash-ios-example$ calabash-ios console
-Running irb with ./.irbrc...
 irb(main):001:0> query("tabBarButton").count
 => 4
 
@@ -70,7 +71,7 @@ Valid directions are `descendant`, `parent` and `child`. Both `descendant` and `
 
 Selects a sub-set of views that have certain properties (e.g., certain text or accessibility labes). The general form of a filter is:
 
-    `prop:val`
+    prop:val
 
 where `prop` is the name of an Objective-C selector to be filtered by, and `val` is a value of type string or integer. Strings are delimited by single-quotes, for example: `'Cell 2'` is the string "Cell 2". You can also filter by booleans by using `1` for `true`/`YES` and `0` for `false`/`NO`.
 
@@ -100,20 +101,26 @@ In general, you can filter on any selector which returns a simple result like a 
 
     "button isEnabled:1"
 
-## Extensions and restrictions compared to UIScript
+## Predicate
 
-The query syntax doesn't support what UIScript calls View Interaction (which is touching etc on views).
-The reason is that this is implemented elsewhere in Calabash and we found it useful to have the query part separated out.
+Calabash supports some filters that are not present in UIScript. Particularly we support filtering by simple NSPredicates. For example searching for a string prefix:
 
-Calabash supports some filters that are not present in UIScript. Particularly we support filtering by NSPredicates. For example searching for a string prefix:
-
-    query "label {text LIKE 'Cell 1*'}"
+    "label {text BEGINSWITH 'Cell 1'}"
 
 which would return the labels with text Cell 1 and Cell 10.
 
-In general you use a NSPredicate by writing a filter: `{selector OP comp}`, where selector is the name of a selector you want to perform on the object and OP and comp are an operation and something to compare with.
+In general you use a NSPredicate by writing a filter: `{selector OP val}`, where `selector` is the name of an Objective-C selector to perform on the object, `OP` is operation, and `val` is a string or integer value. 
 
-The full syntax for NSPredicate is documented at Apple: [NSPredicate](https://developer.apple.com/library/ios/#DOCUMENTATION/Cocoa/Reference/Foundation/Classes/NSPredicate_Class/Reference/NSPredicate.html)   
+Common operations
+
+- `BEGINSWITH`, prefix, e.g., `"label {text BEGINSWITH 'Cell 1'}"`
+- `ENDSWITH`, suffix, e.g., `"label {text ENDSWITH '10'}"`
+- `LIKE`, wildcard searches, e.g., `"label {text LIKE 'C*ll'}"`
+- `CONTAINS`, substring, 
+- Comparison, `<`, `>`, ...
+- Case or diacritic insensitive lookups, e.g., `"label {text CONTAINS[cd] 'cell'}"`
+
+To understand what additional options are available, consult the full syntax for NSPredicate documented by Apple: [NSPredicate Syntax](https://developer.apple.com/library/ios/#DOCUMENTATION/Cocoa/Conceptual/Predicates/Articles/pSyntax.html#//apple_ref/doc/uid/TP40001795-CJBDBHCB)   
 
 ## WebView Support
 
