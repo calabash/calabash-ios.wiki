@@ -116,7 +116,7 @@ Common operations
 - `BEGINSWITH`, prefix, e.g., `"label {text BEGINSWITH 'Cell 1'}"`
 - `ENDSWITH`, suffix, e.g., `"label {text ENDSWITH '10'}"`
 - `LIKE`, wildcard searches, e.g., `"label {text LIKE 'C*ll'}"`
-- `CONTAINS`, substring, 
+- `CONTAINS`, substring, e.g., `"label {text CONTAINS 'ell'}"`
 - Comparison, `<`, `>`, ...
 - Case or diacritic insensitive lookups, e.g., `"label {text CONTAINS[cd] 'cell'}"`
 
