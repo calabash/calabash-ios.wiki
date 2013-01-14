@@ -92,9 +92,10 @@ If something went wrong it is most likely because your XCode is building your ap
 
 There are number of enviromental variables that can modify how your tests run. 
 * SDK_VERSION (example: SDK_VERSION=5.1) - This forces the iOS simulator to run a specific version. Otherwise, iOS Simulator will run the default simulator.
-* NO_LAUNCH ( example: NO_LAUNCH=1) This disables the launch of simulator. This can only be used in conjunction when running the tests on a physical device or using lesspainful.com.
-* DEVICE (DEVICE=iphone or ipad) - Specify the endpoint for testing on a physical device. Also see ["07 Testing on physical iDevices"](https://github.com/calabash/calabash-ios/wiki/07-Testing-on-physical-iDevices)
+* NO_LAUNCH ( example: NO_LAUNCH=1) This disables the launch of simulator. This can only be used in conjunction when running the tests on a physical device or using [lesspainful.com](lesspainful.com).
+* DEVICE (example: DEVICE=iphone or ipad) - Specify the endpoint for testing on a physical device. Also see ["07 Testing on physical iDevices"](https://github.com/calabash/calabash-ios/wiki/07-Testing-on-physical-iDevices)
 * OS (example: OS=os5, another option is os4) This sets the simulator environment for the console. However, it does not override the SDK_VERSION when running the simulator - they are not related.**
+* RESET_BETWEEN_SCENARIOS (example: RESET_BETWEEN_SCENARIOS=1) - Reset iOS Simulator between each scenario.
 
 ** `calabash-ios gen` creates two files which allow you to specify the simulator environment for an irb session: irb_ios4.rb and irb_ios5.rb. 
 
