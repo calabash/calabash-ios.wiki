@@ -34,7 +34,7 @@ This is so commonly used (and acesibiliatyLabel is so hard to spell) that there 
 
 Query expressions are strings. We've already seen one example "tabBarButton", this selects all view objects that are UITabBarButtons (or inherit from this class in Apple's [UIKit](http://developer.apple.com/library/ios/#documentation/uikit/reference/UIKit_Framework/_index.html)).
 
-In general, a query expression is a sequence of sub-expressions separated by space: `"e0 e1 e2 ... en"`. Here, each of the sub-expressions has one of the types: `ClassName`, `direction`, `Filter`, `Predicate` or `DOM`. These types are described below. What is important to remember for now is: a query starts with all *windows* in the current screen, and will evaluate each sub-expression in turn (left to right). 
+In general, a query expression is a sequence of sub-expressions separated by space: `"e0 e1 e2 ... en"`. Here, each of the sub-expressions has one of the types: `ClassName`, `direction`, `Filter`, `Predicate`, `DOM` or `Visibility`. These types are described below. What is important to remember for now is: a query starts with all *windows* in the current screen, and will evaluate each sub-expression in turn (left to right). 
 
 The second important thing is that a query has a direction. Most of the time this direction is `descendant` which means from a given set of views look "downwards" in the view hierarchy (this will be explained in more detail below). 
 
@@ -121,7 +121,7 @@ Common operations
 
 To understand what additional options are available, consult the full syntax for NSPredicate documented by Apple: [NSPredicate Syntax](https://developer.apple.com/library/ios/#DOCUMENTATION/Cocoa/Conceptual/Predicates/Articles/pSyntax.html#//apple_ref/doc/uid/TP40001795-CJBDBHCB)   
 
-## WebView Support
+## DOM/WebView Support
 
 Query can look into web views. This is described in a separate document:
 
@@ -129,5 +129,11 @@ Query can look into web views. This is described in a separate document:
 
 
 
+## Visibility
+By default Calabash will query only visible views (determined by a heuristic - not 100% bullet proof). If you want to change the behavior to query all views you simply prepend the modifier `all`.
 
- 
+    query("all button")
+    query("all view marked:'something'")
+
+Note: there is also a function `query_all` which is deprecated.
+    
