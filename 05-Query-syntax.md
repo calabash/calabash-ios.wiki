@@ -1,4 +1,4 @@
-The Calabash iOS ruby API has a method `query` that selects one or more visible view objects in the current screen in your app. The `query` method takes a string argument that describes which objects to "query".
+The Calabash iOS Ruby API has a method `query` that selects one or more visible view objects in the current screen in your app. The `query` method takes a string argument that describes which objects to "query".
 
 The syntax for queries is based on [UIScript](http://code.google.com/p/uispec/wiki/Documentation#UIScript), but is a new implementation with additional features added (and some removed).
 
@@ -6,7 +6,6 @@ UIScript gives a nice "CSS-selector" like approach to finding view objects in yo
 Here are some examples from our [sample app](https://github.com/calabash/calabash-ios-example). To try it out you can start your app from XCode using the `-cal` scheme.
 
     krukow:~/github/calabash-ios-example$ calabash-ios console
-    Running irb with ./.irbrc...
 
 ```ruby
 irb(main):001:0> query("tabBarButton").count
@@ -21,7 +20,7 @@ irb(main):002:0> query("tabBarButton")[0]
 ```
 As you can see, `query` returns an [Array](http://ruby-doc.org/core-1.8.7/Array.html) of results. Each result is a [Hash](http://ruby-doc.org/core-1.8.7/Hash.html) representing a view object.
 
-However, often we are interested in the accessibility labels of the view objects (since the tests usually use those). The `query` command can actually take two or more arguments: a query and selectors to perform on the result:
+However, often we are interested in the accessibility labels/ids of the view objects (since the tests usually use those). The `query` command can actually take two or more arguments: a query and selectors to perform on the result:
 
     irb(main):003:0> query "tabBarButton", :accessibilityLabel
     => ["First", "Second", "Third", "Fourth"]
@@ -51,7 +50,7 @@ There is a short-hand form of specifying UIKit class-names. For example, if you 
 
 ## Direction
 
-There are three directions `descendant`, `child`, and `parent`. These determines the direction in which search proceeds.
+There are four directions `descendant`, `child`, `parent` and `sibling`. These determines the direction in which search proceeds.
 
 Often, query expressions are a sequence of ClassName expressions. For example:
 
@@ -65,7 +64,7 @@ By default the direction is `descendant`, which intuitively means "search amongs
 
 This query finds a label 'Tears in Heaven', and then proceeds to find the tableViewCell that contains this label (i.e., moving in the `parent` instead of descendant direction). From the tableViewCell we move down and find the tableViewCellReorderControl.
 
-Valid directions are `descendant`, `parent` and `child`. Both `descendant` and `child` looks for subviews inside a view. The difference is that `descendant` keep searching down in the sub-view's subviews, whereas `child` only looks down one level.
+Valid directions are `descendant`, `parent`, `child` and `sibling`. Both `descendant` and `child` looks for subviews inside a view. The difference is that `descendant` keep searching down in the sub-view's subviews, whereas `child` only looks down one level. The direction `sibling` searches for views that are "at the same level" as the present view (this is the same as: first find the immediate parent, then find all subviews except for the view itself). 
 
 ## Filtering
 
