@@ -4,30 +4,37 @@ Calabash iOS consists of two parts: The Ruby client library and the Objective-C 
 You can check your current client library version by doing
 
     krukow:~$ gem list calabash-cucumber
-    
+
     *** LOCAL GEMS ***
-    
-    calabash-cucumber (0.9.74, 0.9.72, 0.9.70, 0.9.69, 0.9.68)
 
-The left-most version is the one you're using (0.9.74 in the example).
+    calabash-cucumber (0.9.140, 0.9.140.pre2, 0.9.139, 0.9.138, 0.9.136, 0.9.135, 0.9.134, 0.9.133, 0.9.132, 0.9.131, 0.9.130, 0.9.129, 0.9.128, 0.9.127, 0.9.126)
 
-You can check your current server framework version by starting you -cal target in the iOS Simulator and running the command:
+The left-most version is the one you're using (0.9.140 in the example).
 
-    krukow:~$ curl http://localhost:37265/version
-    {"version":"0.9.74","outcome":"SUCCESS"}
+It is not always required that the server and client versions are *exactly* the same. The file version.rb specifies the required server version for a particular client. You can see this from the console:
 
-(This works from version 0.9.72 and above, so if noting is returned either server isn't running or you have a version less than 0.9.72).
-
-It is not always required that the server and client versions are exactly the same. The file [version.rb](https://github.com/calabash/calabash-ios/blob/master/calabash-cucumber/lib/calabash-cucumber/version.rb) specifies the required server version for a particular client. You can see this from the console:
-
-    krukow:~/tmp$ calabash-ios console
-    Running irb with ./.irbrc...
+    krukow:~/github/talk$ calabash-ios console
+    Running irb...
     irb(main):001:0> require 'calabash-cucumber/version'
-    => true
+    false
     irb(main):002:0> Calabash::Cucumber::VERSION
-    => "0.9.74"
+    "0.9.140"
     irb(main):003:0> Calabash::Cucumber::FRAMEWORK_VERSION
-    => "0.9.74"
+    "0.9.139"
+    irb(main):004:0> client_version
+    "0.9.140"
+    irb(main):005:0> server_version
+    {
+                 "outcome" => "SUCCESS",
+                "app_name" => "LPSimpleExample-cal",
+        "simulator_device" => "iPhone",
+             "iOS_version" => "5.1",
+             "app_version" => "1.0",
+                  "system" => "x86_64",
+                  "app_id" => "com.lesspainful.example.LPSimpleExample-cal",
+                 "version" => "0.9.139",
+               "simulator" => "iPhone Simulator 369.2, iPhone OS 5.1 (iPhone/9B176)"
+    }
 
 # Updating Calabash iOS
 The recommended procedure for updating is the following.
@@ -36,31 +43,29 @@ The recommended procedure for updating is the following.
 
 Run the command
 
-    krukow:~$ sudo gem update calabash-cucumber
-    Password:
-    Updating installed gems
-    ...
+    krukow:~$ gem install calabash-cucumber
+
+or possibly sudo gem update calabash-cucumber
 
 * Server framework. From your project directory (which should already contain `calabash.framework`). 
 
 Run the command:
 
     krukow:~/github/talk$ calabash-ios download
+
     ----------Info----------
     Found calabash.framework in /Users/krukow/github/talk.
     Shall I delete it and download the latest matching version?
     Please answer yes (y) or no (n)
     y
-    
+
     ----------Info----------
-    Did not find calabash.framework. I'll download it...'
-    http://cloud.github.com/downloads/calabash/calabash-ios/calabash.framework-0.9.74.zip
-    ...
-    Download done: calabash.framework. Unzipping...
+    caution: excluded filename not matched:  __MACOSX/*
+    caution: excluded filename not matched:  calabash.framework/.DS_Store
     ---------------------------
 
 * Clean, rebuild, check. 
 
-To test the update, clean/build your project, run in simulator and run the `curl` command again to see server version.
+To test the update, clean/build your project, run in simulator and run the `server_version` command again to see server version.
 
 Now iOS simulator *may cache* the old framework. If it does, clean the build folder (in Xcode, go to the Product menu, hold down alt key and select: Clean Build Folder...), and clear content and settings in simulator, then run again.  
