@@ -45,14 +45,14 @@ Brad Taylor
     end
 
 ##Date Pickers
-[Joshua Moody, Esben Rasmussen](https://groups.google.com/d/topic/calabash-ios/Phmle5i2JvA/discussion): 
 
-[https://gist.github.com/4103369](https://gist.github.com/4103369)
+[Joshua Moody, Esben Rasmussen - Google Group Discussion](https://groups.google.com/d/topic/calabash-ios/Phmle5i2JvA/discussion)
+
+[briar gem: lib/briar/picker](https://github.com/jmoody/briar/tree/master/lib/briar/picker) - a work in progress
 
 ##Sliders
-[Joshua Moody](https://gist.github.com/3018479)
 
-[https://gist.github.com/3018479](https://gist.github.com/3018479)
+[briar gem: lib/briar/control/slider.rb](https://github.com/jmoody/briar/blob/master/lib/briar/control/slider.rb) - a work in progress
 
 #Facebook safari login
 [https://gist.github.com/3742748](https://gist.github.com/3742748)
