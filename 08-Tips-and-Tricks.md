@@ -13,11 +13,12 @@ Sometimes when developing tests it is preferable to not have calabash launch sim
 
     $ OS=ios5 NO_LAUNCH=1 cucumber
 
-### Send Screenshots to a Specific Directory
+### Send Screenshots to a specific directory
 
 If you want to send your screenshots to a specific directory, use `SCREENSHOT_PATH`
 
     $ SCREENSHOT_PATH=./screenshots/ cucumber
+
 
 Handling quotes
 =====================
