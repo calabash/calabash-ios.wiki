@@ -13,12 +13,17 @@ Sometimes when developing tests it is preferable to not have calabash launch sim
 
     $ OS=ios5 NO_LAUNCH=1 cucumber
 
-### Send Screenshots to a specific directory
+### Send screenshots to a specific directory
 
 If you want to send your screenshots to a specific directory, use `SCREENSHOT_PATH`
 
     $ SCREENSHOT_PATH=./screenshots/ cucumber
 
+### Specify a custom `.irbrc` 
+
+By default the `calabash-ios console` command will read the `.irbrc` in the current directory.  To override this behavior use the `CALABASH_IRBRC` variable.
+
+    $ CALABASH_IRBRC=~/.irbrc calabash-ios console
 
 Handling quotes
 =====================
