@@ -46,7 +46,11 @@ Brad Taylor
 
 ##Date Pickers
 
-[Joshua Moody, Esben Rasmussen - Google Group Discussion](https://groups.google.com/d/topic/calabash-ios/Phmle5i2JvA/discussion)
+Google Group Discussions - thanks to everyone who is participating in these on-going discussions.
+
+* [Scroll picker wheel](https://groups.google.com/d/topic/calabash-ios/Phmle5i2JvA/discussion)
+* [Problems with Picker](https://groups.google.com/d/msg/calabash-ios/BVZepgX02hk/KpcViF1SK8EJ)
+* [Date picker issue](https://groups.google.com/d/msg/calabash-ios/s1Z6se1uMY4/0hOHZHy9GIsJ)
 
 [briar gem: lib/briar/picker](https://github.com/jmoody/briar/tree/master/lib/briar/picker) - a work in progress
 
