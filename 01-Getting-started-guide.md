@@ -97,6 +97,11 @@ There are number of enviromental variables that can modify how your tests run.
 * OS (example: OS=ios5, another option is ios4 or ios6) This sets the simulator environment for the console. However, it does not override the SDK_VERSION when running the simulator - they are not related.
 * RESET_BETWEEN_SCENARIOS (example: RESET_BETWEEN_SCENARIOS=1) - Reset iOS Simulator between each scenario.
 
+EG.
+
+    krukow:~/tmp/sample$ cucumber RESET_BETWEEN_SCENARIOS=1 NO_LAUNCH=0 SDK_VERSION=6.0 DEVICE=iphone 
+
+
 ## Using the predefined steps
 
 *First a note of warning:* Using pre-defined steps to build real test suites is bad practice. The predefined steps are not phrased in the business language of your app, and will be uninteresting to anyone but the  tester responsible for automation. This is not what Cucumber is for. We recommend [The Cucumber Book](http://pragprog.com/book/hwcuc/the-cucumber-book) to understand the intention and strengths of Cucumber.
