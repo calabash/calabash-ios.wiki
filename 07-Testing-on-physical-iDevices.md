@@ -2,11 +2,9 @@ Calabash iOS supports running tests on physical devices. Executing a test on a p
 
 1) Make sure the app you are running on device is properly linked with Calabash iOS (i.e., prints "Calabash Server" in the log).
 
-2) You must manually start the app. Calabash cannot automatically start your app on device yet. If you want a fully automated system you must use the [LessPainful device cloud](https://www.lesspainful.com/).
+2) Wifi must be enabled on the device. Write down its IP-address. Make sure you don't have any firewall or anti-virus software blocking communication between iDevice and Mac.
 
-3) Wifi must be enabled on the device. Write down its IP-address. Make sure you don't have any firewall or anti-virus software blocking communication between iDevice and Mac.
-
-4) Finally, you must run cucumber with the DEVICE_ENDPOINT environment variable set to the ip of the device. Also, running cucumber with NO_LAUNCH=1 disables launch of simulator.
+3) Finally, you must run cucumber with the DEVICE_ENDPOINT environment variable set to the ip of the device. Also, running cucumber with NO_LAUNCH=1 disables launch of simulator.
 
 Example:
 ### (pre calabash-cucumber version 0.9.144)
@@ -24,3 +22,24 @@ With the app installed on your device from a previous step type the following fr
     DEVICE_ENDPOINT=http://192.168.1.37:37265 BUNDLE_ID=build/myApp-cal DEVICE_TARGET=device cucumber
 
 This will open the installed app, and run your tests.  
+
+In my experience, instruments (which is the tool that launches the app) has really poor error messages, and is not the most stable thing (particularly when running on real devices).
+
+Things like:
+    2013-05-21 13:23:35.897 instruments[8802:1207] Connection to the remote device lost while launching target. Aborting...
+    2013-05-21 13:23:35.899 instruments[8802:1207] Recording cancelled : At least one target failed to launch; aborting run
+    Instruments Trace Error : Failed to start trace.
+
+This error is hard to say much about. I'd try 
+
+1. reboot the device
+
+2. make sure you can see the device from XCode "devices" (Cmd-2) and that it is "green"
+
+3. make sure the app is installed on the device
+
+4. Make sure you can run "profile" with automation from xcode
+
+5. Make sure the device doesn't have a "autolock passlock code"
+
+6. Reboot your mac :)
