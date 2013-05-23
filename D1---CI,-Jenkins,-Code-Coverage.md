@@ -12,6 +12,9 @@ by Christopher Gretzki
 
 http://blog.watchlaterapp.com//blog/2013/03-Calabash-iOS-Jenkins.html
 
+# Jenkins+launchd
+
+https://groups.google.com/d/msg/calabash-ios/PFafk2ca_cw/leapJzO5rHwJ
 
 # Code Coverage
 Credit! This notes are due to Trevor Harmon (@vocaro) - thanks alot!
