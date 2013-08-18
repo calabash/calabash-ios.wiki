@@ -20,11 +20,11 @@ Close Instruments. (Make sure there are no instruments processes running on your
 
 With the app installed on your device from a previous step type the following from the command line.
 
-    DEVICE_ENDPOINT=http://192.168.1.37:37265 BUNDLE_ID=build/myApp-cal DEVICE_TARGET=device cucumber
+    DEVICE_ENDPOINT=http://192.168.1.37:37265 BUNDLE_ID=com.mycompany.app DEVICE_TARGET=device cucumber
 
 You might need to replace **device** with the **UDID of the device**
 
-    DEVICE_ENDPOINT=http://192.168.1.37:37265 BUNDLE_ID=build/myApp-cal DEVICE_TARGET=longudidstringofyourdevicehere cucumber
+    DEVICE_ENDPOINT=http://192.168.1.37:37265 BUNDLE_ID=com.mycompany.app DEVICE_TARGET=longudidstringofyourdevicehere cucumber
 
 
 This will open the installed app, and run your tests.  
