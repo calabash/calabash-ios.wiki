@@ -46,6 +46,6 @@ This error is hard to say much about. I'd try
 
 4. Make sure you can run "profile" with automation from xcode
 
-5. Make sure the device doesn't have a "autolock passlock code"
+5. Make sure the device doesn't have a "auto-lock passcode lock"
 
 6. Reboot your mac :)
