@@ -1,4 +1,3 @@
-
 Since version 0.9.154, Calabash is using instruments and UIAutomation to launch apps by default. The primary reason for this is two-fold: (a) in iOS7 Apple removed access to APIs previously used to synthesize touch events and we needed a different approach, (b) there are things possible with UIA that are not possible from inside the app (like accepting the Access to current location dialog).
 
 However, the commandline interface to Instruments (the instruments tool) is somewhat unstable and not very good at providing good error messages. These problems with instruments propagate up to Calabash when trying to launch apps.
@@ -53,7 +52,7 @@ Launching took 8.055606 seconds
 irb(main):002:0>
 ```
 
-Not the line: log_file = /var/folders/j8/g6wblrl552zfjqrsl5p6fd9m0000gn/T/run_loop20130919-24192-i2dymk/run_loop.out
+Note the line: log_file = /var/folders/j8/g6wblrl552zfjqrsl5p6fd9m0000gn/T/run_loop20130919-24192-i2dymk/run_loop.out
 
 What is the contents of this file? run
 
