@@ -187,7 +187,7 @@ This is actually an array with two objects that are descriptions of the two butt
     irb(main):008:0> class1 = btn1["class"]
     => "UIRoundedRectButton"
 
-The `query` function takes a string query as an argument. They query argument is similar to a css selector, for example we can do:
+The `query` function takes a string query as an argument. The query argument is similar to a css selector, for example we can do:
 
     irb(main):012:0> query("button index:0 label")
     => [{"class"=>"UIButtonLabel", "frame"=>{"y"=>9, "width"=>38, "x"=>17, "height"=>19}, "UIType"=>"UIView", "description"=>"<UIButtonLabel: 0x7d41120; frame = (17 9; 38 19); text = 'other'; clipsToBounds = YES; opaque = NO; userInteractionEnabled = NO; layer = <CALayer: 0x7d40510>>"}]
@@ -212,7 +212,7 @@ Notice that the button is touched (turns blue), although this button doesn't do 
 
 You can also touch the tab bars:
 
-    rb(main):08:0>  touch("tabBarButton index:1")
+    irb(main):08:0>  touch("tabBarButton index:1")
 
 The filter: `index:1` means that it is the second tab-bar button that should be touched.
 
