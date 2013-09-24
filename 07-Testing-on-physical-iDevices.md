@@ -6,6 +6,9 @@ Calabash iOS supports running tests on physical devices. Executing a test on a p
 
 3) Finally, you must run cucumber with the DEVICE_ENDPOINT environment variable set to http://ip:37265, where ip is the WiFi IP address of the device. 
 
+##### IMPORTANT NOTE
+
+The version of Instruments that ships with Xcode 5 does not allow testing on devices running iOS 5.
 
 ### From Calabash iOS version 0.9.153 and above
 
@@ -73,5 +76,4 @@ I'd try
 5. Make sure the device doesn't have an "auto-lock passcode lock"
 
 6. Reboot your mac :)
-
 
