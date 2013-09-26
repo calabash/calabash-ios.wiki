@@ -88,18 +88,32 @@ We'll get to that next!
 
 If something went wrong it is most likely because your XCode is building your app in a non-expected location. The default location is `~/Library/Developer/Xcode/DerivedData/??-xyz/Build/Products/Debug-iphonesimulator/??-cal.app`. Where ?? is your app name and xyz is a random set of characters. If you are building to another location you need to specify the environment variable APP_BUNDLE_PATH: set it the path where Xcode placed your built .app folder. (Alternatively open the file `features/support/launch.rb` and comment-in `APP_BUNDLE_PATH`.)
 
-## Customize your Environment
+## Launching and Customizing launch
+Calabash has two ways of launching apps: [SimLauncher](https://github.com/moredip/Sim-Launcher) and Apple's instruments tool. Each has its own advantages and problems (see below).
 
-There are number of enviromental variables that can modify how your tests run. 
-* SDK_VERSION (example: SDK_VERSION=5.1) - This forces the iOS simulator to run a specific version. Otherwise, iOS Simulator will run the default simulator.
-* NO_LAUNCH ( example: NO_LAUNCH=1) This disables the launch of simulator. This can only be used in conjunction when running the tests on a physical device or using [lesspainful.com](lesspainful.com).
-* DEVICE (example: DEVICE=iphone or ipad) - Specify the endpoint for testing on a physical device. Also see ["07 Testing on physical iDevices"](https://github.com/calabash/calabash-ios/wiki/07-Testing-on-physical-iDevices)
-* OS (example: OS=ios5, another option is ios4 or ios6) This sets the simulator environment for the console. However, it does not override the SDK_VERSION when running the simulator - they are not related.
+For iOS7 only the instruments launch method is supported. If instruments is not used to automatically launch the app touch events wont work.
+
+Since version 0.9.154, Calabash is using instruments and UIAutomation to launch apps by default. The primary reason for this is two-fold: (a) in iOS7, Apple removed access to APIs previously used to synthesize touch events and we needed a different approach, (b) there are things possible with UIA that are not possible from "inside the app", i.e., in the Calabash server (like accepting the Access to current location dialog or sending the app to the background).
+
+The launch method can be controlled using environment variables. With Calabash 0.9.157+, the use of environment variables was greatly simplified. If you're updating from a previous version, it is recommended to try removing all the environment variables, and then adding only the ones you're sure you need.
+
+* DEVICE_TARGET controls which device to launch on. When set Calabash uses instruments to launch. The default is 'simulator' unless a device is plugged in via USB, in which case it uses that device (see [Testing on iDevices](https://github.com/calabash/calabash-ios/wiki/07-Testing-on-physical-iDevices)). You can also set DEVICE_TARGET=UDID_OF_CONNECTED_DEVICE to pick a specific connected device, or DEVICE_TARGET=simulator to force use of instruments and simulator. (You can see the UDID of your device in the Devices tab in Xcode's Organizer window).
+
+* SDK_VERSION is only used when running on the simulator. It controls which iOS version of the simulator is launched. Note, SDK_VERSION forces the launch method to be SimLauncher (not instruments). The reason for this is that the instruments tool does not support launching a simulator that is not the latest version.
+
+* DEVICE=ipad if you want to ensure we launch the iPad simulator. Defaults to 'iphone'.
+
+* OS is deprecated and now automatically detected (it was previously used to decide which "recordings" to use  for playback).
+
+* NO_LAUNCH is not supported when running with instruments. It tells Calabash to not automatically launch the app (it is mostly used when you want to start the app yourself - should rarely be used).
+
+* NO_STOP means don't stop the app after the test completes. (It is mostly used to leave the app open in case of a test failure and should be used for debugging purposes only).
+
 * RESET_BETWEEN_SCENARIOS (example: RESET_BETWEEN_SCENARIOS=1) - Reset iOS Simulator between each scenario.
 
 EG.
 
-    krukow:~/tmp/sample$ cucumber RESET_BETWEEN_SCENARIOS=1 NO_LAUNCH=0 SDK_VERSION=6.0 DEVICE=iphone 
+    krukow:~/tmp/sample$ SDK_VERSION=6.0 DEVICE=ipad cucumber
 
 
 ## Using the predefined steps
