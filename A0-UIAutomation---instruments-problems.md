@@ -2,6 +2,13 @@ Calabash has two ways of launching apps: [SimLauncher](https://github.com/moredi
 
 For iOS7 only the instruments launch method is supported. If instruments is not used to automatically launch the app touch events wont work.
 
+**NOTE** There is a bug in Apple's instruments tool when running the iPhone non-retina sim! If you're seeing the following
+
+    ScriptAgent[58044:2207] CLTilesManagerClient: XPC_ERROR_CONNECTION_INVALID!
+
+when running with `DEBUG=1`, please try switching to the iPhone Retina simulator. 
+
+
 Since version 0.9.154, Calabash is using instruments and UIAutomation to launch apps by default. The primary reason for this is two-fold: (a) in iOS7, Apple removed access to APIs previously used to synthesize touch events and we needed a different approach, (b) there are things possible with UIA that are not possible from "inside the app", i.e., in the Calabash server (like accepting the Access to current location dialog or sending the app to the background).
 
 The launch method can be controlled using environment variables. With Calabash 0.9.157+, the use of environment variables was greatly simplified. If you're updating from a previous version, it is recommended to try removing all the environment variables, and then adding only the ones you're sure you need.
