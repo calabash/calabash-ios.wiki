@@ -32,3 +32,10 @@ We recommend touching an input field to show the keyboard, and using `keyboard_e
 It is also possible to enter text through JavaScript, but realize that this may behave slightly differently than what happens when using the keyboard (e.g. event listeners may not be triggered). You can use the `set_text` function to set the text using JavaScript (your query must be a textfield or textarea).
 
     set_text "webView css:'input.login'", "ruk"
+
+# Evaluating JavaScript
+
+You can also evaluate JavaScript in a web view:
+
+    js = 'document.body.innerHTML'
+    query("webView", :stringByEvaluatingJavaScriptFromString => js)
