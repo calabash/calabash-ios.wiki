@@ -7,12 +7,6 @@ Often you'd want to reset app data between scenarios. This is a new feature from
 
      $ RESET_BETWEEN_SCENARIOS=1 OS=ios5 cucumber
 
-### Running without automatic launch
-
-Sometimes when developing tests it is preferable to not have calabash launch simulator (and instead launch it manually and keep it running between tests).  You can set the environment variable `NO_LAUNCH=1` when running to do this:
-
-    $ OS=ios5 NO_LAUNCH=1 cucumber
-
 ### Send screenshots to a specific directory
 
 If you want to send your screenshots to a specific directory, use `SCREENSHOT_PATH`
