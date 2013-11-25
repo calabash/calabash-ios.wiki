@@ -1,4 +1,4 @@
-Calabash Android supports querying and acting on webview content.
+Calabash supports querying and acting on webview content.
 
 To look into a webview you simply use the query function and syntax. The syntax for webviews is a bit irregular (and we will clean this up at some point), but there is quite good support.
 
