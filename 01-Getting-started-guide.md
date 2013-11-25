@@ -91,13 +91,13 @@ If something went wrong it is most likely because your XCode is building your ap
 ## Launching and Customizing launch
 Calabash has two ways of launching apps: [SimLauncher](https://github.com/moredip/Sim-Launcher) and Apple's instruments tool. Each has its own advantages and problems (see below).
 
-For iOS7 only the instruments launch method is supported. If instruments is not used to automatically launch the app touch events wont work.
+For iOS7+ only the instruments launch method is supported. If instruments is not used to automatically launch the app touch events wont work.
 
 Since version 0.9.154, Calabash is using instruments and UIAutomation to launch apps by default. The primary reason for this is two-fold: (a) in iOS7, Apple removed access to APIs previously used to synthesize touch events and we needed a different approach, (b) there are things possible with UIA that are not possible from "inside the app", i.e., in the Calabash server (like accepting the Access to current location dialog or sending the app to the background).
 
 The launch method can be controlled using environment variables. With Calabash 0.9.157+, the use of environment variables was greatly simplified. If you're updating from a previous version, it is recommended to try removing all the environment variables, and then adding only the ones you're sure you need.
 
-* DEVICE_TARGET controls which device to launch on. When set Calabash uses instruments to launch. The default is 'simulator' unless a device is plugged in via USB, in which case it uses that device (see [Testing on iDevices](https://github.com/calabash/calabash-ios/wiki/07-Testing-on-physical-iDevices)). You can also set DEVICE_TARGET=UDID_OF_CONNECTED_DEVICE to pick a specific connected device, or DEVICE_TARGET=simulator to force use of instruments and simulator. (You can see the UDID of your device in the Devices tab in Xcode's Organizer window).
+* DEVICE_TARGET controls which device to launch on. When set Calabash uses instruments to launch. The default is 'simulator' (see also [Testing on Physical iDevices](https://github.com/calabash/calabash-ios/wiki/07-Testing-on-physical-iDevices)). You can also set `DEVICE_TARGET=device` or `DEVICE_TARGET=UDID_OF_CONNECTED_DEVICE` to pick a specific connected device, or DEVICE_TARGET=simulator to force use of instruments and simulator. (You can see the UDID of your device in the Devices tab in Xcode's Organizer window).
 
 * SDK_VERSION is only used when running on the simulator. It controls which iOS version of the simulator is launched. Note, SDK_VERSION forces the launch method to be SimLauncher (not instruments). The reason for this is that the instruments tool does not support launching a simulator that is not the latest version.
 
@@ -113,7 +113,7 @@ The launch method can be controlled using environment variables. With Calabash 0
 
 EG.
 
-    krukow:~/tmp/sample$ SDK_VERSION=6.0 DEVICE=ipad cucumber
+    krukow:~/tmp/sample$ SDK_VERSION=6.1 DEVICE=ipad cucumber
 
 
 ## Using the predefined steps
