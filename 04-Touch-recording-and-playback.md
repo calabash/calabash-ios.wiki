@@ -1,4 +1,7 @@
-Calabash iOS supports synthesizing complex touch events. This works by
+*Note: Playback/record is not supported on iOS7.* Apple has removed the APIs we used for record/playback. Gestures like swipe or pinch are still supported on iOS7 but uses a different implementation (based on integrating with UI Automation).
+
+
+Calabash iOS supports synthesizing complex touch events. On iOS6 and below, this works by
 recording a sequence of touch events as you perform them on a
 simulator or device. The recorded sequence can then be played back as
 part of a step in a cucumber feature.
