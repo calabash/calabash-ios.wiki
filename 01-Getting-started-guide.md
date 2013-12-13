@@ -173,7 +173,7 @@ But before you do that. Please read:
 
 # Explore interactively!
 
-A nice way to use calabash is to explore it interactively. To start-up a console, you can run the command: `calabash-ios console`.
+A nice way to use calabash is to explore it interactively. To start-up a console, you can run the command: `calabash-ios console` and then start a simulator with `start_test_server_in_background` for iOS7 to get touch events to work.
 
 Try starting your app using the -cal scheme from Xcode and then run `calabash-ios console`.
 This will give you a Calabash console (it is just a Ruby irb with calabash loaded).
