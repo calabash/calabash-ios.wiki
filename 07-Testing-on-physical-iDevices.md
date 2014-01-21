@@ -12,19 +12,19 @@ The version of Instruments that ships with Xcode 5 does not allow testing on dev
 
 ### From Calabash iOS version 0.9.153 and above
 
-If a device is connected Calabash will automatically try to run on that device. You should set BUNDLE_ID=com.mycompany.app where you replace com.mycompany.app with the CFBundleIdentifier of your app (which is listed in it's Info.plist). Note, if Calabash is able to detect the App-bundle path for your app, it will try to also detect the bundle id, so this may not be strictly necessary. 
+You should set BUNDLE_ID=com.mycompany.app where you replace com.mycompany.app with the CFBundleIdentifier of your app (which is listed in it's Info.plist). Note, if Calabash is able to detect the App-bundle path for your app, it will try to also detect the bundle id, so this may not be strictly necessary. 
 
-To override running on device, you can either disconnect the device from USB or set DEVICE_TARGET=simulator.
+By default Calabash will run on the simulator, but this can be overridden by setting DEVICE_TARGET=device or DEVICE_TARGET=<udid-of-a-connected-device>.
 
 For example with calabash-ios-example, I can run like this
 
-    DEVICE_ENDPOINT=http://10.0.1.56:37265 cucumber
+    DEVICE_TARGET=device DEVICE_ENDPOINT=http://10.0.1.56:37265 cucumber
 
 Replace "10.0.1.56" with the WiFi IP address of your device. If you have several devices connected you can select the device by setting DEVICE_TARGET=udid where udid can be found in Xcode in Organizer by clicking the device. It has the name Identifier in Xcode. 
 
 To setup a console
 
-    ➜  calabash-ios-example git:(master) ✗ DEVICE_ENDPOINT=http://10.0.1.56:37265 calabash-ios console
+    ➜  calabash-ios-example git:(master) ✗ DEVICE_TARGET=device DEVICE_ENDPOINT=http://10.0.1.56:37265 calabash-ios console
     Running irb...    
     irb(main):001:0> start_test_server_in_background
 
