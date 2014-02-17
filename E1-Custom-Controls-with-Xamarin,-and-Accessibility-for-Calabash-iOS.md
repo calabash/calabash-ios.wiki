@@ -21,7 +21,7 @@ Here's the easiest to implement, just set the property with a value:
 
     this.AccessibilityLabel = "Checkbox 1234";
 
-This sets the language-specific label.  If this was French instead of English, it might be "boîte 1234 de vérifier." Now the query returns:
+This sets the language-specific label.  If this was French instead of English, it might be "Case à cocher 1234." Now the query returns:
 
     irb(main):058:0> query("view:'Adapx.Capturx.Tablet.ipad.Checkbox' index:0")
     [
