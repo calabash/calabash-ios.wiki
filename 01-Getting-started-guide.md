@@ -6,7 +6,7 @@ You must first have successfully completed the installation guide at
 Familiarity with the [Cucumber tool](http://cukes.info) is helpful, 
 but shouldn't be absolutely necessary.
 
-Exploring the your app (or the sample project).
+Exploring the app (or the sample project).
 -----------------------------------------------
 
 From Xcode, start your app with the -cal scheme in iOS simulator.  Alternatively if you
