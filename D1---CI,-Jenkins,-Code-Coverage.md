@@ -12,11 +12,11 @@ by Christopher Gretzki
 
 http://blog.watchlaterapp.com//blog/2013/03-Calabash-iOS-Jenkins.html
 
-# Jenkins+launchd
+## Jenkins+launchd
 
 https://groups.google.com/d/msg/calabash-ios/PFafk2ca_cw/leapJzO5rHwJ
 
-# Code Coverage
+## Code Coverage
 Credit! This notes are due to Trevor Harmon (@vocaro) - thanks alot!
 
 Make sure you are running Xcode 4.6 or above. Previous versions had a Gcov bug in Clang.
