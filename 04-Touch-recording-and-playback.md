@@ -1,5 +1,14 @@
-*Note: Playback/record is not supported on iOS7.* Apple has removed the APIs we used for record/playback. Gestures like swipe or pinch are still supported on iOS7 but uses a different implementation (based on integrating with UI Automation).
+## Playback/Record
 
+***Note: Playback/record is not supported on iOS7.***
+
+Apple has removed the APIs we used for record/playback. 
+
+Gestures like swipe, pinch, and pan are supported by calabash in iOS7 by hooking into the UIAutomation frameworks.
+
+We recommend that users stop relying on playback/record and refactor their code to use the UIAutomation hooks.
+
+## Playback/Record - iOS < 7
 
 Calabash iOS supports synthesizing complex touch events. On iOS6 and below, this works by
 recording a sequence of touch events as you perform them on a
@@ -75,11 +84,11 @@ state just before you want to start recording (it is also possible to
 record on device, but this example uses simulator for simplicity). Now
 start the Calabash console:
 
-    krukow:~/apps$ calabash-ios console
+   $ calabash-ios console
 
 Now use the command `record_begin`
 
-    irb(main):001:0> record_begin
+    > record_begin
     => ""
 
 This begins recording touch events. Now in the simulator perform the
@@ -87,28 +96,19 @@ touch events you want to record. This should be a short sequence of
 events corresponding to a gesture on a view.
 Then use `record_end "mytouches"`, for example
 
-    irb(main):002:0> record_end "drag_one_up"
+    > record_end "drag_one_up"
     => "drag_one_up_ios5_iphone.base64"
 
 This saves the touch events under the name "mytouches". In the example, you see the string "drag\_one\_up\_ios5_iphone.base64". This is actually a file being saved in your directory.
 
 You can test that the recording does what it should by running
 
-    irb(main):003:0> playback "drag_one_up"
+    > playback "drag_one_up"
     => ["<UIView: 0x7dc70b0; frame = (-48.7356 26.2644; 417.471 417.471); ...
 
 This will playback the events you just recorded at the same coordinates you recorded them. If you're unhappy with the results just try again.
 
 If you're happy, exit the console and move the generated file to the "features" folder.
-
-iOS 4.x Support
-------------------------
-Note that you must record separate touch events for iOS4 - this is because unfortunately touch events are represented differently on iOS 4.x than on 5.x and 6.x. To do this you must specify the environment variable OS to be ios4 in the calabash console:
-
-
-    krukow:~/apps$ OS=ios4 calabash-ios console
-
-This must be specified both when recording and when playing back.
 
 Special iPad Support
 ------------------------
@@ -118,6 +118,14 @@ You have the option of making special recordings on iPad. You can do this by spe
 
 This must be specified both when recording and when playing back.
 
+## iOS 4.x Support (DEPRECATED)
+
+Note that you must record separate touch events for iOS4 - this is because unfortunately touch events are represented differently on iOS 4.x than on 5.x and 6.x. To do this you must specify the environment variable OS to be ios4 in the calabash console:
+
+
+    $ OS=ios4 calabash-ios console
+
+This must be specified both when recording and when playing back.
 
 Playback
 --------
