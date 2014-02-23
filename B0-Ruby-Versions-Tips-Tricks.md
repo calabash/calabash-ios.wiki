@@ -5,7 +5,7 @@ recommended => ruby 2.0
     minimum => ruby 1.8.7
 ```
 
-The plan on dropping ruby 1.8.7 support in the near future (as of Q1 of 2014).
+_We plan on dropping ruby 1.8.7 support in the near future (as of Q1 of 2014)._
 
 ### MacOS 10.9 Mavericks
 
@@ -15,9 +15,11 @@ Mavericks ships with ruby 2.0 pre-installed.
 
 These versions of MacOS ship with ruby 1.8.7 pre-installed.
 
-If you want to upgrade your ruby version on MacOS 10.8 and 10.7 there are a couple of alternatives.
+## ruby managers on MacOS
 
-#### rbenv
+If you want to upgrade your ruby version there are a couple of alternatives.
+
+### rbenv
 
 rbenv is a system for managing ruby versions.
 
@@ -26,13 +28,13 @@ rbenv is a system for managing ruby versions.
 
 You can also install rbenv with [homebrew](https://github.com/sstephenson/rbenv#homebrew-on-mac-os-x).
 
-#### rvm
+### rvm
 
 [rvm](https://rvm.io/) is another ruby management system.
 
-There are many users who use rvm with success, but we have had some users report problems using rvm + calabash-ios. 
+_There are many users who use rvm with success, but we have had some users report problems using rvm + calabash-ios._
 
-#### Calabash.app - EXPERIMENTAL 
+### Calabash.app - EXPERIMENTAL 
 
 The Calabash.app offers a sandbox ruby 2.0 environment with calabash-ios and calabash-android pre-installed.
 
