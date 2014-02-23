@@ -1,71 +1,99 @@
-Calabash iOS consists of two parts: The Ruby client library and the Objective-C server framework; and these need to match in versions. 
+## Calabash iOS 
 
-# Checking your current Calabash iOS
-You can check your current client library version by doing
+Calabash iOS has two parts:
 
-    krukow:~$ gem list calabash-cucumber
+* the ruby client library - a ruby gem
+* the calabash.framework - an Objective-C framework that embeds an HTTP server
 
-    *** LOCAL GEMS ***
+In order for the calabash system to work, the calabash-ios gem and the calabash.framework versions must be compatible.
 
-    calabash-cucumber (0.9.140, 0.9.140.pre2, 0.9.139, 0.9.138, 0.9.136, 0.9.135, 0.9.134, 0.9.133, 0.9.132, 0.9.131, 0.9.130, 0.9.129, 0.9.128, 0.9.127, 0.9.126)
+In general, when you update the calabash-ios gem, you should update the calabash.framework as well.
 
-The left-most version is the one you're using (0.9.140 in the example).
+*****Most of the reported problems can be traced back to incompatible gem and framework versions.*****
 
-It is not always required that the server and client versions are *exactly* the same. The file version.rb specifies the required server version for a particular client. You can see this from the console:
+We are requesting feedback on how we can improve the way we handle the gem and framework versions.
 
-    krukow:~/github/talk$ calabash-ios console
-    Running irb...
-    irb(main):001:0> require 'calabash-cucumber/version'
-    false
-    irb(main):002:0> Calabash::Cucumber::VERSION
-    "0.9.140"
-    irb(main):003:0> Calabash::Cucumber::FRAMEWORK_VERSION
-    "0.9.139"
-    irb(main):004:0> client_version
-    "0.9.140"
-    irb(main):005:0> server_version
-    {
-                 "outcome" => "SUCCESS",
-                "app_name" => "LPSimpleExample-cal",
-        "simulator_device" => "iPhone",
-             "iOS_version" => "5.1",
-             "app_version" => "1.0",
-                  "system" => "x86_64",
-                  "app_id" => "com.lesspainful.example.LPSimpleExample-cal",
-                 "version" => "0.9.139",
-               "simulator" => "iPhone Simulator 369.2, iPhone OS 5.1 (iPhone/9B176)"
-    }
+* https://github.com/calabash/calabash-ios/issues/275
 
-# Updating Calabash iOS
-The recommended procedure for updating is the following.
+## What version am I running?
 
-* Client library. 
+```
+# gem version
+$ calabash-ios version
+0.9.168
+```
 
-Run the command
+```
+# calabash.framework version
+# start your app manually in the simulator or from Xcode and then launch a console
+$ calabash-ios console
+> server_version['version']
+0.9.168
+```
 
-    krukow:~$ gem install calabash-cucumber
+## Is the gem compatible with the framework?
 
-or possibly sudo gem update calabash-cucumber
+We are requesting feedback on strategies for improving how we check for compatibility.
 
-* Server framework. From your project directory (which should already contain `calabash.framework`). 
+* https://github.com/calabash/calabash-ios/issues/275
 
-Run the command:
+```
+# start your app manually in the simulator or from Xcode and then launch a console
+$ calabash-ios console
+> server_version['version']
+0.9.168
+> Calabash::Cucumber::FRAMEWORK_VERSION
+0.9.167
+```
 
-    krukow:~/github/talk$ calabash-ios download
+The `server_version['version']` must be greater that or equal ( >= ) to the `FRAMEWORK_VERSION`.
 
-    ----------Info----------
-    Found calabash.framework in /Users/krukow/github/talk.
-    Shall I delete it and download the latest matching version?
-    Please answer yes (y) or no (n)
-    y
 
-    ----------Info----------
-    caution: excluded filename not matched:  __MACOSX/*
-    caution: excluded filename not matched:  calabash.framework/.DS_Store
-    ---------------------------
+###### deprecation warning
 
-* Clean, rebuild, check. 
+We plan on replacing `Calabash::Cucumber::FRAMEWORK_VERSION` with another variable.
 
-To test the update, clean/build your project, run in simulator and run the `server_version` command again to see server version.
 
-Now iOS simulator *may cache* the old framework. If it does, clean the build folder (in Xcode, go to the Product menu, hold down alt key and select: Clean Build Folder...), and clear content and settings in simulator, then run again.  
+## Updating Calabash iOS
+
+##### 1. update the calabash-ios gem
+
+```
+$ gem install calabash-cucumber
+```
+
+##### 2. update the calabash.framework
+
+In the directory that contains the `calabash.framework` run the following:
+
+```
+$ calabash-ios download
+
+----------Info----------
+Found calabash.framework in /Users/krukow/github/talk.
+Shall I delete it and download the latest matching version?
+Please answer yes (y) or no (n)
+y
+
+----------Info----------
+caution: excluded filename not matched:  __MACOSX/*
+caution: excluded filename not matched:  calabash.framework/.DS_Store
+----------------------------
+```
+
+##### 3. clean, rebuild, and check
+
+1. do a deep clean of your Xcode project
+    - use the Xcode _Project > Clean Build Folder... + Alt key_ or
+    - use the key command _Shift + Option + Command + K_
+    
+2. remove any calabash targets from the simulator
+    - 'Reset the Content and Settings' in the iOS Simulator or
+    - remove the calabash targets manually
+    
+3. remove any calabash targets from physical devices
+
+4. rebuild your calabash target
+
+5. check your calabash gem and calabash framework versions
+
