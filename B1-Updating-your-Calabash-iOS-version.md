@@ -9,7 +9,7 @@ In order for the calabash system to work, the calabash-ios gem and the calabash.
 
 In general, when you update the calabash-ios gem, you should update the calabash.framework as well.
 
-*****Most of the reported problems can be traced back to incompatible gem and framework versions.*****
+_**Most of the reported problems can be traced back to incompatible gem and framework versions.**_
 
 We are requesting feedback on how we can improve the way we handle the gem and framework versions.
 
