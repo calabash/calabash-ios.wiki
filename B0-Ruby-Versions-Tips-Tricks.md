@@ -1,29 +1,52 @@
-While MacOS comes with Ruby 1.8 preinstalled my preferred way of running Ruby is via the [rbenv](https://github.com/sstephenson/rbenv) project which is a neat way of managing several installations af ruby at the same time. There is a nice plugin for rbenv called [ruby-build](https://github.com/sstephenson/ruby-build) which make installing new Ruby versions very easy.
+## Ruby Versions
 
-To install and use a newer version of Ruby, e.g., version 1.9.3-p194 which I'm currently using do the following:
+```
+recommended => ruby 2.0
+    minimum => ruby 1.8.7
+```
 
-1. Install rbenv as described here: [https://github.com/sstephenson/rbenv#section_2](https://github.com/sstephenson/rbenv#section_2)
+The plan on dropping ruby 1.8.7 support in the near future (as of Q1 of 2014).
 
-2. Install the ruby-build plugin as described here: [https://github.com/sstephenson/ruby-build](https://github.com/sstephenson/ruby-build)
+### MacOS 10.9 Mavericks
 
-Now run the following command:
+Mavericks ships with ruby 2.0 pre-installed.  
 
-    krukow:~$ rbenv install 1.9.3-p194
-    Downloading http://pyyaml.org/download/libyaml/yaml-0.1.4.tar.gz...
-    ...
+### MacOS 10.8 and 10.7
 
-To start using 1.9.3-p194 run
+These versions of MacOS ship with ruby 1.8.7 pre-installed.
 
-    krukow:~$ rbenv global 1.9.3-p194 
-    krukow:~$ ruby -v
-    ruby 1.9.3p194 (2012-04-20 revision 35410) [x86_64-darwin11.4.0]
+If you want to upgrade your ruby version on MacOS 10.8 and 10.7 there are a couple of alternatives.
 
-and you're good to go!  (`rbenv install` shows you all supported versions)
+#### rbenv
 
-#Really slow gem installs?
-For some reason I had added a bad repo to my gem sources. Running:
+rbenv is a system for managing ruby versions.
 
-    gem source -r http://gems.rubyonrails.org
-    http://gems.rubyonrails.org removed from sources
+* [github project](https://github.com/sstephenson/rbenv)
+* [installing with ruby-build](https://github.com/sstephenson/ruby-build)
 
-Made it fast again!
+You can also install rbenv with [homebrew](https://github.com/sstephenson/rbenv#homebrew-on-mac-os-x).
+
+#### rvm
+
+[rvm](https://rvm.io/) is another ruby management system.
+
+There are many users who use rvm with success, but we have had some users report problems using rvm + calabash-ios. 
+
+#### Calabash.app - EXPERIMENTAL 
+
+The Calabash.app offers a sandbox ruby 2.0 environment with calabash-ios and calabash-android pre-installed.
+
+* https://s3.amazonaws.com/calabashapp/Calabash.zip
+
+## Tip - gems and sudo 
+
+If you are using ruby manager (rbenv or rvm), you should _not_ install gems with `sudo`.
+
+## Tip - gems installing slowly?
+
+This tip might help you.
+
+```
+$ gem source -r http://gems.rubyonrails.org
+http://gems.rubyonrails.org removed from sources
+```
