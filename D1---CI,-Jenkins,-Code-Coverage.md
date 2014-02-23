@@ -1,22 +1,36 @@
-# Jenkins
-To setup Calabash to run Continuous Integration with Jenkins please follow these guides:
+## Calabash + CI and Code Coverage
 
-## Setup Jenkins to run the iOS Simulator (possibly also Unit tests)
+This page is maintained by the community.  
+
+If you have experience configuring Calabash + CI, please provide tips here.
+
+Given the variety of CI systems and the complexity of administering them, it is not feasible for us to provide support or recommendations.
+
+## Alex Denisov's build and execute
+
+* Build and execute script: [https://gist.github.com/2779815](https://gist.github.com/2779815)
+
+
+## Jenkins
+
+### Setup Jenkins to run the iOS Simulator (possibly also Unit tests)
+
 by Manuel Binna
 
 http://9elements.com/io/index.php/continuous-integration-of-ios-projects-using-jenkins-cocoapods-and-kiwi/
 
 
-## Running Calabash-iOS on Jenkins
+### Running Calabash-iOS on Jenkins
 by Christopher Gretzki
 
 http://blog.watchlaterapp.com//blog/2013/03-Calabash-iOS-Jenkins.html
 
-## Jenkins+launchd
+### Jenkins+launchd
 
 https://groups.google.com/d/msg/calabash-ios/PFafk2ca_cw/leapJzO5rHwJ
 
 ## Code Coverage
+
 Credit! This notes are due to Trevor Harmon (@vocaro) - thanks alot!
 
 Make sure you are running Xcode 4.6 or above. Previous versions had a Gcov bug in Clang.
