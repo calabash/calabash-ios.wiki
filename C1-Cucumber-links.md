@@ -26,4 +26,4 @@ Here is an example of a comprehensive cucumber.yml file:
 
 Organize your Scenarios and Features, and optimize your work flow using cucumber tags.
 
-* https://github.com/cucumber/cucumber/wiki/Tags s
+* https://github.com/cucumber/cucumber/wiki/Tags
