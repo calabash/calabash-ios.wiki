@@ -50,3 +50,9 @@ This tip might help you.
 $ gem source -r http://gems.rubyonrails.org
 http://gems.rubyonrails.org removed from sources
 ```
+
+## Tip - use bundler
+
+http://bundler.io/
+
+> Bundler maintains a consistent environment for ruby applications. It tracks an application's code and the rubygems it needs to run, so that an application will always have the exact gems (and versions) that it needs to run. 
