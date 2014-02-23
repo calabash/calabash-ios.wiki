@@ -64,3 +64,7 @@ This is not part of the official API. See [this pull request](https://github.com
 ##### Facebook safari login - contributed by Satoridigital
 
 * [https://gist.github.com/3742748](https://gist.github.com/3742748)
+
+##### briar - extends calabash-ios and provides tools to improve your workflow
+
+* https://github.com/jmoody/briar
