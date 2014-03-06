@@ -35,7 +35,7 @@ Touching arbitrary views by accessibility label:
 
     Then I touch "accLabel"
 
-Buttons by accessibility label
+Buttons (`UIButton`s) by accessibility label
 
     Then I touch the "login" button
 
@@ -43,15 +43,15 @@ or by number/index (note number starts with 1 not 0)
 
     Then I touch button number 1
 
-Input fields (UITextFields). Note, this looks for an UITextField with the placeholder property set to the quoted string.
+Input fields (`UITextField`s). Note, this looks for an UITextField with the placeholder property set to the quoted string.
 
     Then I touch the "placeholder" input field
 
-Lists (UITableCellView) by number. Note this can only be used to touch visible cells - it doesn't try to scroll down/up.
+List items (`UITableViewCell`s) by number. Note this can only be used to touch visible cells - it doesn't try to scroll down/up.
 
     Then I touch list item number 1
 
-Switches (UISwitch),
+Switches (`UISwitch`),
 
     Then I toggle the switch
 
