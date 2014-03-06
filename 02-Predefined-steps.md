@@ -77,18 +77,22 @@ Coordinate based touches,
 
 Entering text
 ---------------------------
-Note, all these steps work on text fields (UITextField).
-Text is entered by setting the text directly on the object. We are thinking about support for entering using the native keyboard.
 
-Calabash uses placeholders for identifying text fields, so `... the "login" input field` means the input field with *placeholder* "login".
+Here are the steps that work on text fields (`UITextField`). Text is entered by first touching the text field to make it gain focus, and then the text is typed into the field with the native keyboard.
 
-Entering text by placeholder:
+These steps identify text fields through accessibility labels, despite some predefined steps in the **Waiting** section using *placeholders* instead. This is just a small inconsistency in the Calabash that hopefully will be resolved, such that steps for entering text will also identify text fields by placeholder as well. 
 
-    Then I enter "text to write" into the "placeholder" input field
+Entering text by accessibility label:
+
+    Then I enter "text to write" into the "accessibilityLabel" input field
 
 alias
 
-    Then I fill in "placeholder" with "text to write"
+    Then I fill in "accessibilityLabel" with "text to write"
+
+(also an alias; kept for legacy reasons, but can identify text fields by placeholder) Entering text with the native keyboard:
+
+    Then I use the native keyboard to enter "text to write" into the "placeholder | accessibilityLabel" input field
 
 Text by table (fields are by "placeholder")
 
