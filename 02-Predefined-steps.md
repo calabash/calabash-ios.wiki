@@ -80,19 +80,19 @@ Entering text
 
 Here are the steps that work on text fields (`UITextField`). Text is entered by first touching the text field to make it gain focus, and then the text is typed into the field with the native keyboard.
 
-These steps identify text fields through accessibility labels, despite some predefined steps in the **Waiting** section using *placeholders* instead. This is just a small inconsistency in the Calabash that hopefully will be resolved, such that steps for entering text will also identify text fields by placeholder as well. 
+These steps identify text fields through accessibility labels (through the use of the filter `marked:*`), despite some predefined steps in the **Waiting** section using *placeholders* instead. This is just a small inconsistency in the Calabash that hopefully will be resolved, such that steps for entering text will also identify text fields by placeholder as well. 
 
 Entering text by accessibility label:
 
-    Then I enter "text to write" into the "accessibilityLabel" input field
+    Then I enter "text to write" into the "accessibility label" input field
 
 alias
 
-    Then I fill in "accessibilityLabel" with "text to write"
+    Then I fill in "accessibility label" with "text to write"
 
 (also an alias; kept for legacy reasons, but can identify text fields by placeholder) Entering text with the native keyboard:
 
-    Then I use the native keyboard to enter "text to write" into the "placeholder | accessibilityLabel" input field
+    Then I use the native keyboard to enter "text to write" into the "placeholder or accessibility label" input field
 
 Text by table (fields are by "placeholder")
 
@@ -110,7 +110,7 @@ Text by input field number:
 
 Clearing fields (like entering "")
 
-    Then I clear "placeholder"
+    Then I clear "accessibility label"
 
 Clearing fields by number
 
