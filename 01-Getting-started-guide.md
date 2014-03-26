@@ -1,10 +1,8 @@
 This guide gives an introduction to writing and running tests with Calabash iOS.
-You must first have successfully completed the installation guide at
 
-[https://github.com/calabash/calabash-ios](https://github.com/calabash/calabash-ios)
+You must first have successfully completed the installation guide here: [https://github.com/calabash/calabash-ios](https://github.com/calabash/calabash-ios)
 
-Familiarity with the [Cucumber tool](http://cukes.info) is helpful, 
-but shouldn't be absolutely necessary.
+Familiarity with the [Cucumber](http://cukes.info) is helpful, but is not absolutely necessary.
 
 Exploring the app (or the sample project).
 -----------------------------------------------
