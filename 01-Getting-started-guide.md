@@ -33,7 +33,7 @@ In your project directory you can run the following command to
 setup a features directory for your tests (if you didn't already 
 do this in the installation phase).
 
-    krukow:~/tmp/sample$ calabash-ios gen
+    $ calabash-ios gen
     
     ----------Question----------
     I'm about to create a subdirectory called features.
@@ -53,7 +53,7 @@ do this in the installation phase).
 
 This generated a features skeleton dir for your tests:
 
-    krukow:~/tmp/sample$ tree -L 1 features/
+    $ tree -L 1 features/
     features/
     ├── my_first.feature
     ├── step_definitions
@@ -65,7 +65,7 @@ This step also copies the scripts for interactive exploration and test into your
 
 Now try running the feature my_first.feature with cucumber.
 
-    krukow:~/tmp/sample$ cucumber 
+    $ cucumber 
     Feature: Running a test
       As an iOS developer
       I want to have a sample feature file
@@ -113,7 +113,7 @@ The launch method can be controlled using environment variables. With Calabash 0
 
 EG.
 
-    krukow:~/tmp/sample$ SDK_VERSION=6.1 DEVICE=ipad cucumber
+    $ SDK_VERSION=6.1 DEVICE=ipad cucumber
 
 
 ## Using the predefined steps
@@ -126,7 +126,7 @@ With all that said, we do provide a number of simple predefined steps that will 
  
 Take a look at the file `features/my_first.feature`:
 
-    krukow:~/tmp/sample$ cat features/my_first.feature 
+    $ cat features/my_first.feature 
     Feature: Running a test
       As an iOS developer
       I want to have a sample feature file
@@ -151,7 +151,7 @@ This feature has a single scenario (Example steps) which should correspond to a 
 
 and run
 
-    krukow:~/tmp/sample$ cucumber
+    $ cucumber
     ...
     Given I am on the Welcome Screen # features/step_definitions/my_first_steps.rb:1
     And I touch "Second"             # calabash-cucumber-0.9.74/features/step_definitions/calabash_steps.rb:15
