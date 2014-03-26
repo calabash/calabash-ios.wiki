@@ -1,20 +1,15 @@
 This guide gives an introduction to writing and running tests with Calabash iOS.
 
-You must first have successfully completed the installation guide here: [https://github.com/calabash/calabash-ios](https://github.com/calabash/calabash-ios)
+You should have already have followed the steps in the [installation guide](https://github.com/calabash/calabash-ios) to update your Xcode project to include a -cal (calabash) scheme and application target.
 
 Familiarity with the [Cucumber](http://cukes.info) is helpful, but is not absolutely necessary.
 
-Exploring the app (or the sample project).
------------------------------------------------
+## Exploring the app (or the sample project).
 
-From Xcode, start your app with the -cal scheme in iOS simulator.  Alternatively if you
-want to start with the sample app, make sure you clone the git repository
-
-[calabash/calabash-ios-example](https://github.com/calabash/calabash-ios-example)
- 
-and follow the installation instructions (fast track) at [https://github.com/calabash/calabash-ios](https://github.com/calabash/calabash-ios).
+From Xcode, start your app with the -cal scheme in iOS simulator. 
 
 ### Run it
+
 In Xcode, select the -cal scheme and do CMD-R to run. 
 Look at the log output and verify that you see:
 
