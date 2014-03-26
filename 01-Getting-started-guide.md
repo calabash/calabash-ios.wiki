@@ -179,7 +179,7 @@ By the way. This information below also serves as an introduction for the APIs t
 ### Query
 Notice that the sample app has two buttons. Now try this from the console:
 
-    irb(main):001:0> query("button")
+    irb > query("button")
 
 You should see something like this:
 
@@ -187,23 +187,23 @@ You should see something like this:
 
 This is actually an array with two objects that are descriptions of the two buttons. For example, the class of the first button is "UIRoundedRectButton". We can dive into this information using Ruby programming:
 
-    irb(main):006:0> result = query("button")
+    irb > result = query("button")
     ...
-    irb(main):007:0> btn1 = result[0]
+    irb > btn1 = result[0]
     ...
-    irb(main):008:0> class1 = btn1["class"]
+    irb > class1 = btn1["class"]
     => "UIRoundedRectButton"
 
 The `query` function takes a string query as an argument. The query argument is similar to a css selector, for example we can do:
 
-    irb(main):012:0> query("button index:0 label")
+    irb > query("button index:0 label")
     => [{"class"=>"UIButtonLabel", "frame"=>{"y"=>9, "width"=>38, "x"=>17, "height"=>19}, "UIType"=>"UIView", "description"=>"<UIButtonLabel: 0x7d41120; frame = (17 9; 38 19); text = 'other'; clipsToBounds = YES; opaque = NO; userInteractionEnabled = NO; layer = <CALayer: 0x7d40510>>"}]
 
 This means "find the first button, and then inside of that find all labels".
 
 Query may also take parameters that are mapped to Objective-C selectors on the found object.
 
-    irb(main):014:0> query("button index:0 label", :text)
+    irb > query("button index:0 label", :text)
     => ["other"]
 
 Query is very powerful, but the full syntax and power of query is beyond the scope of the Getting started guide. It is documented in the wiki at [Query syntax](05-Query-syntax).
@@ -213,13 +213,13 @@ Query is very powerful, but the full syntax and power of query is beyond the sco
 Anything that can be found using query can also be touched.
 Try this while you watch the iOS Simulator:
 
-    irb(main):017:0>  touch("button index:0")
+    irb >  touch("button index:0")
 
 Notice that the button is touched (turns blue), although this button doesn't do anything.
 
 You can also touch the tab bars:
 
-    irb(main):08:0>  touch("tabBarButton index:1")
+    irb >  touch("tabBarButton index:1")
 
 The filter: `index:1` means that it is the second tab-bar button that should be touched.
 
@@ -229,7 +229,7 @@ In general UI views are found using accessibility ids or labels. Go to the "Firs
 
 ```
 # query for the switch on the "First" tab
-irb(main):020:0> query("view marked:'switch'")
+irb > query("view marked:'switch'")
 [
 [0] {
             "class" => "UISwitch",
@@ -252,7 +252,7 @@ In some cases the UIKit framework will set the accessibilityLabel for you if you
 For example, UITabBarButton will have an accessibility label that is the same as title of the tab bar button.
 
 ```
-> query("tabBarButton marked:'Second'")
+irb > query("tabBarButton marked:'Second'")
 [
     [0] {
               "class" => "UITabBarButton",
