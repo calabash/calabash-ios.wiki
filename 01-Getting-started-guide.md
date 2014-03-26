@@ -223,35 +223,84 @@ You can also touch the tab bars:
 
 The filter: `index:1` means that it is the second tab-bar button that should be touched.
 
-### Setting accessibility ids and labels
+### Setting accessibilityIdentifiers and accessibilityLabels
 
 In general UI views are found using accessibility ids or labels. Go to the "First" tab in simulator, and then in your console session try this:
 
-    irb(main):020:0> query("view marked:'switch'")
-    => [{"class"=>"UISwitch", "frame"=>{"y"=>148, "width"=>79, "x"=>106, "height"=>27}, "UIType"=>"UIControl", "description"=>"<UISwitch: 0x7d3ffb0; frame = (106 148; 79 27); opaque = NO; autoresize = RM+BM; layer = <CALayer: 0x7d40050>>"}]
+```
+# query for the switch on the "First" tab
+irb(main):020:0> query("view marked:'switch'")
+[
+[0] {
+            "class" => "UISwitch",
+              "frame" => {
+                 "y" => 148,
+             "width" => 79,
+                 "x" => 106,
+            "height" => 27
+        },
+             "UIType" => "UIControl",
+        "description" => "<UISwitch: 0x7d3ffb0; frame = (106 148; 79 27); <snip> >>"
+    }
+]
+```
 
-This command finds a view with accessibility id or label 'switch' (not that we use single quotes to delimit the accessibility label.
+You can set the accessibility attributes of UIView from the Interface Builder or programmatically.
 
-In general, many views automatically have accessibility labels that "make sense". For example the tab bar buttons have accessibility labels:
+In some cases the UIKit framework will set the accessibilityLabel for you if you don't explicitly set the value.
 
-    irb(main):021:0> touch("tabBarButton marked:'Second'")
-    => ["<UITabBarButton: 0x7d34fa0; frame = (82 1; 76 48); opaque = NO; layer = <CALayer: 0x7d37900>>"]
+For example, UITabBarButton will have an accessibility label that is the same as title of the tab bar button.
 
-To explicitly control accessibility labels on your views use:
-`isAccessibilityElement = YES, and accessibilityLabel = @"somelbl";` This can be done in interface builder or programmatically:
+```
+> query("tabBarButton marked:'Second'")
+[
+    [0] {
+              "class" => "UITabBarButton",
+                 "id" => nil,
+               "rect" => {
+            "center_x" => 120,
+                   "y" => 520,
+               "width" => 76,
+                   "x" => 82,
+            "center_y" => 544,
+              "height" => 48
+        },
+              "frame" => {
+                 "y" => 1,
+             "width" => 76,
+                 "x" => 82,
+            "height" => 48
+        },
+              "label" => "Second",
+        "description" => "<UITabBarButton: 0x857e010; frame = (82 1; 76 48); <snip> >"
+    }
+]
+```
 
-        (void) viewDidLoad {
-            [super viewDidLoad];
-            self.uiswitch.isAccessibilityElement = YES;
-            self.uiswitch.accessibilityLabel = @"switch";
-        }
+Whenever possible, you should use the accessibilityIdentifier of UIView and reserve the accessibilityLabel for providing localized Accessibility traits.
 
-## A Note about Ids
+```
+- (void) viewDidLoad {
+  [super viewDidLoad];
 
-On iOS5+, the recommended approach is to use `accessibilityIdentifier`. This is preferred because accessibility labels should be localized.
+  UISwitch *switch = self.wantsCoffeeSwitch;
 
-See [http://developer.apple.com/library/ios/#documentation/uikit/reference/UIAccessibilityIdentification_Protocol/Introduction/Introduction.html](http://developer.apple.com/library/ios/#documentation/uikit/reference/UIAccessibilityIdentification_Protocol/Introduction/Introduction.html)
+  # ex. queries
+  # query "view marked:'wants coffee'" 
+  # query "switch {accessibilityIdentifier LIKE 'wants coffee'}"
+  # query "switch marked:'wants coffee'"
+  switch.accessibilityIdentifier = @"wants coffee";
 
+  # accessibilityLabels should be localized and follow the conventions
+  # described by Apple's Accessibility documentation
+  if (switch.isOn == YES) {
+    switch.accessibilityLabel =  NSLocalizedString(@"Wants coffee");
+  } else {
+    switch.accessibilityLabel =  NSLocalizedString(@"Does not want coffee");
+  }
+}
+
+```
 
 ## Next steps
 
