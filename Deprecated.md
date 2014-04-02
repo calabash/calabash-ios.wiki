@@ -1,5 +1,3 @@
-## Deprecated
-
 These functions, methods, or cucumber steps have been deprecated and their use is no longer supported.
 
 Functions, methods, and cucumber steps will now generate warning messages.
