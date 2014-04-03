@@ -1,5 +1,3 @@
-## Xcode 5.1 Support
-
 ### Calabash + Xcode 5.1 + Physical Devices
 
 We have encountered no issues running calabash against physical devices on Xcode 5.1.
