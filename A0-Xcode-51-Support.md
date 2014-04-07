@@ -2,7 +2,7 @@
 
 If you get a compile error while building try running with environment variable
 
-    ARCHFLAGS=-Wno-error=unused-command-line-argument-hard-error-in-future bundle install
+    ARCHFLAGS=-Wno-error=unused-command-line-argument-hard-error-in-future gem install calabash-cucumber
 
 ### Calabash + Xcode 5.1 + Physical Devices
 
