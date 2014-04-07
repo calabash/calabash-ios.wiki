@@ -1,3 +1,9 @@
+### Building on Xcode 5.1
+
+If you get a compile error while building try running with environment variable
+
+    ARCHFLAGS=-Wno-error=unused-command-line-argument-hard-error-in-future bundle install
+
 ### Calabash + Xcode 5.1 + Physical Devices
 
 We have encountered no issues running calabash against physical devices on Xcode 5.1.
