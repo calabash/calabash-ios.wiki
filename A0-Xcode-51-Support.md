@@ -1,8 +1,12 @@
 ### Building on Xcode 5.1
 
-If you get a compile error while building try running with environment variable
+If you get an error compiling gherkin when trying to install the calabash-ios gem, try setting the `ARCHFLAGS` before installing:
 
-    ARCHFLAGS=-Wno-error=unused-command-line-argument-hard-error-in-future gem install calabash-cucumber
+```
+ARCHFLAGS=-Wno-error=unused-command-line-argument-hard-error-in-future gem install calabash-cucumber
+```
+
+We have only seen this problem when using the Ruby that comes pre-installed with Mavericks.  
 
 ### Calabash + Xcode 5.1 + Physical Devices
 
