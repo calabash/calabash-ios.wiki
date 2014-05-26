@@ -15,3 +15,10 @@ To suppress deprecated warnings set `ENV['CALABASH_NO_DEPRECATION']=1`.  This is
 * since 0.9.163 `send_uia_command`  - use `uia("...javascript..", options)` instead.  This has not been formally deprecated (no warnings will be generated) yet, but it will be in a future version.
 * since 0.9.168 `iphone_5?` and `Device::iphone_5?` - use `iphone_4in?`
 * since 0.9.168 `SDK_VERSION` environment variable has been deprecated - use `DEVICE_TARGET`
+* since 0.9.169 `Calabash::Cucumber::FRAMEWORK_VERSION` - no replacement - now returns nil
+* since 0.9.169 `Calabash::Cucumber::Device.framework_version` - use `server_version` instead
+* since 0.9.169 `Calabash::Cucumber::SimulatorHelper` module - use `Calabash::Cucumber::SimulatorLauncher` instead. The following were not ported over to the new module:
+    - `get_version`
+    - `ios_version`
+    - `ios_major_version`
+    - `version_check`
