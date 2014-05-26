@@ -1,6 +1,4 @@
-These functions, methods, or cucumber steps have been deprecated and their use is no longer supported.
-
-Functions, methods, and cucumber steps will now generate warning messages.
+These functions, methods, constants, and cucumber steps have been deprecated and their use is no longer supported.
 
 Deprecated `ENV` variables are usually supported for a couple of versions for backward compatibility, but once they appear in this list, their days are numbered.
 
