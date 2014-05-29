@@ -19,7 +19,7 @@ Xcode 5.1 includes a new iOS Simulator and new instruments command line tools.
 #### Check List for Testing against the iOS Simulator
 
 1. Build and run your app on the simulator you want to run your features against (eg. iPhone 4in iOS 7.0)
-2. Make sure that Settings.app > General > Accessibility > Accessibility Inspector is ON for the simulator you are targeting; turning on Accessibility on in a simulator will not necessarily turn on Accessibility in every simulator
+2. Make sure that Settings.app > General > Accessibility > Accessibility Inspector is ON for the simulator you are targeting; turning on Accessibility on in a simulator will not necessarily turn on Accessibility in every simulator.  **UPDATE:** *this is no longer necessary in 0.9.169 or higher*.
 3. Start cucumber or calabash console with the correct `DEVICE_TARGET`
     - `$ DEVICE_TARGET='iPad Retina (64-bit) - Simulator - iOS 7.0' cucumber`
     - `$ DEVICE_TARGET='iPhone Retina (4-inch) - Simulator - iOS 6.1' calabash-ios console`
