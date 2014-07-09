@@ -11,6 +11,7 @@ when running with `DEBUG=1`, please try switching to the iPhone Retina simulator
 
 Since version 0.9.154, Calabash is using instruments and UIAutomation to launch apps by default. The primary reason for this is two-fold: (a) in iOS7, Apple removed access to APIs previously used to synthesize touch events and we needed a different approach, (b) there are things possible with UIA that are not possible from "inside the app", i.e., in the Calabash server (like accepting the Access to current location dialog or sending the app to the background).
 
+## Launching
 The launch method can be controlled using environment variables. With Calabash 0.9.157+, the use of environment variables was greatly simplified. If you're updating from a previous version, it is recommended to try removing all the environment variables, and then adding only the ones you're sure you need.
 
 * DEVICE_TARGET controls which device to launch on. When set Calabash uses instruments to launch. The default is 'simulator' unless a device is plugged in via USB, in which case it uses that device (see [Testing on iDevices](https://github.com/calabash/calabash-ios/wiki/07-Testing-on-physical-iDevices)). You can also set DEVICE_TARGET=UDID_OF_CONNECTED_DEVICE to pick a specific connected device, or DEVICE_TARGET=simulator to force use of instruments and simulator. (You can see the UDID of your device in the Devices tab in Xcode's Organizer window).
