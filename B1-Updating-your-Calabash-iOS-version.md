@@ -11,10 +11,6 @@ In general, when you update the calabash-ios gem, you should update the calabash
 
 _**Most of the reported problems can be traced back to incompatible gem and framework versions.**_
 
-We are requesting feedback on how we can improve the way we handle the gem and framework versions.
-
-* https://github.com/calabash/calabash-ios/issues/275
-
 ## What version am I running?
 
 ```
@@ -33,26 +29,46 @@ $ calabash-ios console
 
 ## Is the gem compatible with the framework?
 
-We are requesting feedback on strategies for improving how we check for compatibility.
-
-* https://github.com/calabash/calabash-ios/issues/275
-
 ```
 # start your app manually in the simulator or from Xcode and then launch a console
 $ calabash-ios console
 > server_version['version']
 0.9.168
-> Calabash::Cucumber::FRAMEWORK_VERSION
+> Calabash::Cucumber::MIN_SERVER_VERSION
 0.9.167
 ```
 
-The `server_version['version']` must be greater that or equal ( >= ) to the `FRAMEWORK_VERSION`.
+The `server_version['version']` must be greater than or equal ( >= ) to the `MIN_SERVER_VERSION`.
 
+Starting in version 0.9.169, Calabash will perform a runtime check to see if your server version is compatible with the gem version.  Keep an eye out for warnings like this:
 
-###### deprecation warning
+```
+WARN: server version is not compatible with gem version
+please update your server and gem
+       gem version: '0.9.169'
+min server version: '0.9.169'
+    server version: '0.9.167'
+```
 
-We plan on replacing `Calabash::Cucumber::FRAMEWORK_VERSION` with another variable.
+Also starting 0.9.169, the calabash.framework has two ways of reporting its version.  You can do a visual check by looking at the Versions directory.
 
+```
+$ tree calabash.framework
+calabash.framework
+├── Headers -> Versions/Current/Headers
+├── Resources -> Versions/Current/Resources
+├── Versions
+│   ├── 0.9.169 -> A
+```
+
+Or you can use the calabash.framework/Resources/version program.
+
+```
+$ calabash.framework/Resources/version
+0.9.169
+```
+
+This will tell you what version you have _downloaded_.  It will _not_ tell you what version of the framework is linked in your application.  Use the calabash console + `server_version['version']` to see what version is linked to your application.  If the linked version is not compatible with the gem version, follow the directions below to update your application.
 
 ## Updating Calabash iOS
 
