@@ -25,6 +25,10 @@ by Christopher Gretzki
 
 http://blog.watchlaterapp.com//blog/2013/03-Calabash-iOS-Jenkins.html
 
+##### Password Prompt Elimination
+
+[Issues with 'Developer Tools needs access ...' prompt](http://stackoverflow.com/questions/9132826/stop-developer-tools-access-needs-to-take-control-of-another-process-for-debugg/10221468#comment40051843_10221468)
+
 ### Jenkins+launchd
 
 https://groups.google.com/d/msg/calabash-ios/PFafk2ca_cw/leapJzO5rHwJ
