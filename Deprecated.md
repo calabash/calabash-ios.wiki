@@ -20,3 +20,9 @@ To suppress deprecated warnings set `ENV['CALABASH_NO_DEPRECATION']=1`.  This is
     - `ios_version`
     - `ios_major_version`
     - `version_check`
+* since 0.10.0 `Calabash::Cucumber::Device.udid` - no replacement
+* since 0.10.0 `tap` - replaced with `tap_mark`
+* since 0.10.0 in `Calabash::Cucumber::Launcher` `reset_app_jail` has been replaced with `reset_app_sandbox`. This method has been deprecated, but does not issue a warning.
+* since 0.10.0 `done` - replaced with `tap_keyboard_action_key`. This method has been deprecated, but does not issue a warning.
+* since 0.10.0 `xcode_bin_dir` - not replaced.
+
