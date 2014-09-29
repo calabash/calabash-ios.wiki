@@ -24,9 +24,11 @@ $ bundle update
 
 Not using bundler and Gemfile?
 
+```
 $ gem update --system
 $ gem uninstall -Vax --force --no-abort-on-dependent run_loop
 $ gem install run_loop
+```
 
 ### Still installing gems with sudo?
 
