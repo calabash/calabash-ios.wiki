@@ -38,7 +38,7 @@ Or use a ruby manager like rbenv [3] or rvm [4].
 
 The Calabash iOS and Android devs use rbenv, rvm, and the method described in the Xamarin docs.
 
-The Calabash iOS toolchain is tested with rvm in Travis CI.
+The Calabash iOS toolchain is tested with rvm in Travis CI and with rbenv in Jenkins.
 
 [1] http://bundler.io/
 [2] http://developer.xamarin.com/guides/testcloud/calabash/osx-installation/
