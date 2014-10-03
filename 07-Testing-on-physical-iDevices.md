@@ -10,21 +10,21 @@ Calabash iOS supports running tests on physical devices. Executing a test on a p
 
 The version of Instruments that ships with Xcode 5 does not allow testing on devices running iOS 5.
 
-### From Calabash iOS version 0.9.153 and above
+### Later Calabash versions (Calabash iOS version 0.9.153 and above)
 
 You should set BUNDLE_ID=com.mycompany.app where you replace com.mycompany.app with the CFBundleIdentifier of your app (which is listed in it's Info.plist). Note, if Calabash is able to detect the App-bundle path for your app, it will try to also detect the bundle id, so this may not be strictly necessary. 
 
-By default Calabash will run on the simulator, but this can be overridden by setting DEVICE_TARGET=device or DEVICE_TARGET=<udid-of-a-connected-device>.
+By default Calabash will run on the simulator, but this can be overridden by setting DEVICE_TARGET=<udid-of-a-connected-device> (You can find the UDID as a device identifier in XCode's organizer).
 
 For example with calabash-ios-example, I can run like this
 
-    DEVICE_TARGET=device DEVICE_ENDPOINT=http://10.0.1.56:37265 cucumber
+    BUNDLE_ID=com.example.app DEVICE_TARGET=7ezz..a DEVICE_ENDPOINT=http://10.0.1.56:37265 cucumber
 
-Replace "10.0.1.56" with the WiFi IP address of your device. If you have several devices connected you can select the device by setting DEVICE_TARGET=udid where udid can be found in Xcode in Organizer by clicking the device. It has the name Identifier in Xcode. 
+Replace "10.0.1.56" with the WiFi IP address of your device. You can remember the settings for a bash session (by using `export`).
 
 To setup a console
 
-    ➜  calabash-ios-example git:(master) ✗ DEVICE_TARGET=device DEVICE_ENDPOINT=http://10.0.1.56:37265 calabash-ios console
+    ➜  calabash-ios-example git:(master) ✗ BUNDLE_ID=com.example.app DEVICE_TARGET=7ezz..,a DEVICE_ENDPOINT=http://10.0.1.56:37265 calabash-ios console
     Running irb...    
     irb(main):001:0> start_test_server_in_background
 
