@@ -25,4 +25,4 @@ To suppress deprecated warnings set `ENV['CALABASH_NO_DEPRECATION']=1`.  This is
 * since 0.10.0 in `Calabash::Cucumber::Launcher` `reset_app_jail` has been replaced with `reset_app_sandbox`. This method has been deprecated, but does not issue a warning.
 * since 0.10.0 `done` - replaced with `tap_keyboard_action_key`. This method has been deprecated, but does not issue a warning.
 * since 0.10.0 `xcode_bin_dir` - not replaced.
-* since 0.11.1 `Calabash::Device#screen_size - Use `#screen_dimensions` instead.
+* since 0.11.1 `Calabash::Device#screen_size` - Use `#screen_dimensions` instead.
