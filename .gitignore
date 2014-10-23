@@ -1,0 +1,11 @@
+Gemfile
+Gemfile.lock
+.ruby-version
+.bundle
+
+# MacOS
+.DS_Store
+__MACOSX
+
+# emacs
+(.*/)?\#[^/]*\#$
