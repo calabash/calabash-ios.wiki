@@ -10,6 +10,8 @@
 
 ***
 
+### Reporting Problems
+
 When asking questions and creating bug reports, please include the following information, logs, the calabash command you are trying to execute, and what you are trying to accomplish. 
 
 ```
