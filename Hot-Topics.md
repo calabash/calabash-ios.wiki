@@ -16,7 +16,7 @@ You can see this error if:
 
 ***
 
-To work-around 3, 4, and 5, you can try plugging the problem device into another Mac that is running Yosemite and the latest (non-beta) version of Xcode.  **Reproduced.**
+To work-around 3, 4, and 5, you can try plugging the problem device into another Mac that is running Yosemite and the latest (non-beta) version of Xcode.
 
 ##### Requesting Feedback
 
