@@ -1,3 +1,5 @@
+**The topics on this page change regularly.  Beware of linking directly to topic headers.**
+
 ### 1. Errno::EINTR: Interrupted system call
 
 See the discussion here:  https://github.com/calabash/run_loop/issues/35
