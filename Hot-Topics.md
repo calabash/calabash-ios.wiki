@@ -1,6 +1,10 @@
 **The topics on this page change regularly.  Beware of linking directly to topic headers.**
 
-### 1. Errno::EINTR: Interrupted system call
+### 1. Enable Development After Upgrading Devices to 8.1.1
+
+The `Settings.app > Developer` table view row disappears after updating to iOS 8.1.1.  The device will not be ready for Calabash testing until it has been _re-enabled_ for Development.  Open Xcode and navigate to the Devices window (Shift + Command + 2).  Wait for Xcode to finish copying symbols and then check the device's Settings.app for the Developer settings.
+
+### 2. Errno::EINTR: Interrupted system call
 
 See the discussion here:  https://github.com/calabash/run_loop/issues/35
 
@@ -39,7 +43,6 @@ If your device is not enabled for development, Instruments.app will tell you to 
 ##### Example of an Ineligible Device
 
 ![image](https://cloud.githubusercontent.com/assets/466104/5046957/86613332-6c10-11e4-8c9e-798381f25505.png)
-
 
 
 
