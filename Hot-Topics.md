@@ -38,6 +38,8 @@ There is a simple, definite test to determine if the Xcode toolchain or Calabash
 
 If your device is not enabled for development, Instruments.app will tell you to open Xcode to enable the device for development.
 
+![image](https://cloud.githubusercontent.com/assets/466104/5137791/9fe3c6c8-7140-11e4-8282-7c6393d2ad7d.png)
+
 ***
 
 ##### Example of an Ineligible Device
