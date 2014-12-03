@@ -24,7 +24,7 @@ To work-around 3, 4, and 5, you can try plugging the problem device into another
 
 ##### Requesting Feedback
 
-There is a simple, definite test to determine if the Xcode toolchain or Calabash is blame. [1] Please report results in the run-loop GitHub issue. [2]
+There is a simple, definitive test to determine if the Xcode toolchain or Calabash is blame. [1] Please report results in the run-loop GitHub issue. [2]
 
 - [1] https://gist.github.com/jmoody/dad5466e4b9a2d456432 
 - [2] https://github.com/calabash/run_loop/issues/35
