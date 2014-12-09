@@ -38,9 +38,9 @@ If at all possible, try to provide an example project to reproduce.  If you cann
 | [jmoody/animated-happiness](https://github.com/jmoody/animated-happiness) | An extremely simple project with a calabash target. |
 | [jmoody/briar-ios-example](https://github.com/jmoody/briar-ios-example) | A test application for Calabash iOS. |
 
-***
+### Examples of Good Bug Reports
 
-These GitHub issues are examples of good bug reports.
+These GitHub issues are examples of good bug reports.  If you file a good bug report, you'll get help faster.  Often, the process of creating a bug report will reveal the solution.
 
 1. *Touch gesture timeouts on Xcode 6.1 Simulators* [#566](https://github.com/calabash/calabash-ios/issues/566)
 2. *uia_type_string should properly escape the 'backslash' character* [#284](https://github.com/calabash/calabash-ios/issues/284)
