@@ -28,7 +28,17 @@ $ calabash-ios version
 $ curl http://localhost:37265/version
 ```
 
-**Please use Markdown formatting.**  https://help.github.com/articles/github-flavored-markdown/
+**Please use Markdown formatting:** [GitHub Markdown](https://help.github.com/articles/github-flavored-markdown/).
+
+### Examples of Good Bug Reports
+
+These GitHub issues are examples of good bug reports.  If you file a good bug report, you'll get help faster.  Often, the process of creating a bug report will reveal the solution.
+
+1. *Touch gesture timeouts on Xcode 6.1 Simulators* [#566](https://github.com/calabash/calabash-ios/issues/566)
+2. *uia_type_string should properly escape the 'backslash' character* [#284](https://github.com/calabash/calabash-ios/issues/284)
+3. *uia('uia.alert().defaultButton().tap()') command fails with an error on 8.0 simulator* [#558](https://github.com/calabash/calabash-ios/issues/558)
+
+### Provide an Example Project
 
 If at all possible, try to provide an example project to reproduce.  If you cannot share your project, make a fork of one the following repositories and try to reproduce.
 
@@ -40,11 +50,4 @@ If at all possible, try to provide an example project to reproduce.  If you cann
 | [jmoody/animated-happiness](https://github.com/jmoody/animated-happiness) | An extremely simple project with a calabash target. |
 | [jmoody/briar-ios-example](https://github.com/jmoody/briar-ios-example) | A test application for Calabash iOS. |
 
-### Examples of Good Bug Reports
-
-These GitHub issues are examples of good bug reports.  If you file a good bug report, you'll get help faster.  Often, the process of creating a bug report will reveal the solution.
-
-1. *Touch gesture timeouts on Xcode 6.1 Simulators* [#566](https://github.com/calabash/calabash-ios/issues/566)
-2. *uia_type_string should properly escape the 'backslash' character* [#284](https://github.com/calabash/calabash-ios/issues/284)
-3. *uia('uia.alert().defaultButton().tap()') command fails with an error on 8.0 simulator* [#558](https://github.com/calabash/calabash-ios/issues/558)
 
