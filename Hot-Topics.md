@@ -1,10 +1,79 @@
 **The topics on this page change regularly.  Beware of linking directly to topic headers.**
 
-### 1. Enable Development After Upgrading Devices to 8.1.1
+### 1. When targeting a Simulator, the app launches, then quits several times in rapid succession.
+
+The problem is that the binary in incompatible with the simulator version.
+
+For example, if you build an app iPhone 6 Simulator it will contain an x86_64 instruction slice.  You can install this binary on an iPhone 4s simulator, but it will not launch because the iPhone 4s Simulator because that simulator requires an i386 instruction set.   Simply put, you must build an app that is compatible for the simulator you are targeting.
+
+Here are some steps you can take to solve this problem.
+
+Make sure you have the latest version of calabash and the latest version of the framework. [1]  If you are not using bundler already, now would be a good time to start. [2]
+
+**UPDATE** Calabash 0.12.0.pre1 will raise an error if the .app is incompatible for the target simulator.
+
+##### Clear the Simulator Content & Settings.
+
+```
+# Resets _all_ the simulators
+$ bundle exec calabash-ios sim reset
+```
+
+##### Building Compatible Binaries:  xcodebuild
+
+Here is an example of a `xcodebuild` command that will build an .app that is compatible for all simulators.[3][4]
+
+```
+xcrun xcodebuild \
+    -SYMROOT=build \
+    -derivedDataPath build \
+    ARCHS="i386 x86_64" \
+    VALID_ARCHS="i386 x86_64" \
+    ONLY_ACTIVE_ARCH=NO \
+    -project ./path/to/your/.xcproject directory \
+    -scheme "The Name of your Calabash Scheme" \
+    -sdk iphonesimulator \
+    -configuration DEBUG \
+    clean build
+```
+
+The .app can be found in this directory: "./build/Build/Products/Debug-iphonesimulator/YourApp.app"  Use this path as your APP path. [5]
+
+```
+$ export APP="./build/Build/Products/Debug-iphonesimulator/YourApp.app"
+$ bundle exec cucumber 
+```
+
+##### Building Compatible Binaries:  Xcode
+
+Adjust the build settings of your Calabash target to always build a compatible binary.
+
+*** 
+![2014-12-12_12-52-47](https://cloud.githubusercontent.com/assets/466104/5411185/08d64084-81fe-11e4-8f51-64aa2bd92391.png)
+***
+
+
+##### Links
+
+- [1] [Updating Calabash](https://github.com/calabash/calabash-ios/wiki/B1-Updating-your-Calabash-iOS-version)
+- [2] [Why use bundler?](https://github.com/calabash/calabash-ios/wiki/B2-Updating-your-run-loop-version)
+- [3] [Animated Happiness Build Script](https://github.com/jmoody/animated-happiness/blob/master/chou/build-sim-cal.sh)
+- [4] [Briar iOS Example Build Script](https://github.com/jmoody/briar-ios-example/blob/master/Briar/sim-prepare.sh)
+- [5] [APP and APP_BUNDLE_PATH API docs](http://calabashapi.xamarin.com/ios/file.ENVIRONMENT_VARIABLES.html#APP_and_APP_BUNDLE_PATH)
+
+***
+
+See also these two issues:
+
+* When targeting a Simulator, the app launches every second in a loop #645
+* Launch screen appears and disappears again and again when targeting a simulator #649
+
+
+### 2. Enable Development After Upgrading Devices to 8.1.1
 
 The `Settings.app > Developer` table view row disappears after updating to iOS 8.1.1.  The device will not be ready for Calabash testing until it has been _re-enabled_ for Development.  Open Xcode and navigate to the Devices window (Shift + Command + 2).  Wait for Xcode to finish copying symbols and then check the device's Settings.app for the Developer settings.
 
-### 2. Errno::EINTR: Interrupted system call
+### 3. Errno::EINTR: Interrupted system call
 
 See the discussion here:  https://github.com/calabash/run_loop/issues/35
 
@@ -45,6 +114,8 @@ If your device is not enabled for development, Instruments.app will tell you to 
 ##### Example of an Ineligible Device
 
 ![image](https://cloud.githubusercontent.com/assets/466104/5046957/86613332-6c10-11e4-8c9e-798381f25505.png)
+
+
 
 
 
