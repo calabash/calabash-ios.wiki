@@ -28,7 +28,7 @@ $ calabash-ios version
 $ curl http://localhost:37265/version
 ```
 
-**Please use Markdown formatting:** [GitHub Markdown](https://help.github.com/articles/github-flavored-markdown/).
+**Issues that use Markdown formatting will be answered faster.** [GitHub Markdown](https://help.github.com/articles/github-flavored-markdown/).
 
 ### Examples of Good Bug Reports
 
