@@ -104,7 +104,7 @@ caution: excluded filename not matched:  calabash.framework/.DS_Store
     - use the key command _Shift + Option + Command + K_
     
 2. remove any calabash targets from the simulator
-    - 'Reset the Content and Settings' in the iOS Simulator or
+    - `$ bundle exec calabash-ios sim reset`
     - remove the calabash targets manually
     
 3. remove any calabash targets from physical devices
