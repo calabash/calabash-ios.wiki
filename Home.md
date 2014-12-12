@@ -28,6 +28,8 @@ $ calabash-ios version
 $ curl http://localhost:37265/version
 ```
 
+**Please use Markdown formatting.**  https://help.github.com/articles/github-flavored-markdown/
+
 If at all possible, try to provide an example project to reproduce.  If you cannot share your project, make a fork of one the following repositories and try to reproduce.
 
 | Repository | Description | 
