@@ -60,6 +60,7 @@ Adjust the build settings of your Calabash target to always build a compatible b
 - [3] [Animated Happiness Build Script](https://github.com/jmoody/animated-happiness/blob/master/chou/build-sim-cal.sh)
 - [4] [Briar iOS Example Build Script](https://github.com/jmoody/briar-ios-example/blob/master/Briar/sim-prepare.sh)
 - [5] [APP and APP_BUNDLE_PATH API docs](http://calabashapi.xamarin.com/ios/file.ENVIRONMENT_VARIABLES.html#APP_and_APP_BUNDLE_PATH)
+- Link to Gist - https://gist.github.com/jmoody/7543629290b7e192a261
 
 ***
 
@@ -114,7 +115,6 @@ If your device is not enabled for development, Instruments.app will tell you to 
 ##### Example of an Ineligible Device
 
 ![image](https://cloud.githubusercontent.com/assets/466104/5046957/86613332-6c10-11e4-8c9e-798381f25505.png)
-
 
 
 
