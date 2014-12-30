@@ -65,8 +65,8 @@ Adjust the build settings of your Calabash target to always build a compatible b
 
 See also these two issues:
 
-* When targeting a Simulator, the app launches every second in a loop #645
-* Launch screen appears and disappears again and again when targeting a simulator #649
+* When targeting a Simulator, the app launches every second in a loop [https://github.com/calabash/calabash-ios/issues/645](#645)
+* Launch screen appears and disappears again and again when targeting a simulator [https://github.com/calabash/calabash-ios/issues/649](#649)
 
 
 ### 2. Enable Development After Upgrading Devices to 8.1.1
