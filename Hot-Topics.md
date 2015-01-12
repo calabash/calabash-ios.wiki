@@ -10,7 +10,7 @@ Here are some steps you can take to solve this problem.
 
 Make sure you have the latest version of calabash and the latest version of the framework. [1]  If you are not using bundler already, now would be a good time to start. [2]
 
-**UPDATE** Calabash 0.12.0.pre1 will raise an error if the .app is incompatible for the target simulator.
+**UPDATE** Calabash 0.12.0 will raise an error if the .app is incompatible for the target simulator.
 
 ##### Clear the Simulator Content & Settings.
 
