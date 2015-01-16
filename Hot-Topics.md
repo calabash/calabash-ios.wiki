@@ -1,6 +1,28 @@
 **The topics on this page change regularly.  Beware of linking directly to topic headers.**
 
-### 1. When targeting a Simulator, the app launches, then quits several times in rapid succession.
+### 1. Ruby 2.2.0 and cucumber 1.9.37/1.9.38
+
+Users are reporting problems on some test suites with ruby 2.2.0 and the latest versions of cucumber.  
+
+```
+|2.2.0| (master)
+$ be cucumber --version
+1.3.18
+$ be cucumber -p ios
+Using the ios, ios_common, common, ios_tags and ios_requires profiles...
+@test @wip
+Feature: Chat Room
+
+  Background: I am logged in and looking at the home page # features/chatroom.feature:5
+undefined method `extend_world' for nil:NilClass (NoMethodError)
+/Users/moody/.rbenv/versions/2.2.0/lib/ruby/gems/2.2.0/gems/multi_test-0.1.1/lib/multi_test.rb:31:in `extend_with_best_assertion_library'
+/Users/moody/.rbenv/versions/2.2.0/lib/ruby/gems/2.2.0/gems/cucumber-1.3.18/lib/cucumber/rb_support/rb_language.rb:121:in `extend_world'
+/Users/moody/.rbenv/versions/2.2.0/lib/ruby/gems/2.2.0/gems/cucumber-1.3.18/lib/cucumber/rb_support/rb_language.rb:67:in `begin_rb_scenario'
+```
+
+The only known solution is to downgrade to ruby <= 2.1.*.
+
+### 2. When targeting a Simulator, the app launches, then quits several times in rapid succession.
 
 The problem is that the binary in incompatible with the simulator version.
 
@@ -70,11 +92,11 @@ See also these two issues:
 * Launch screen appears and disappears again and again when targeting a simulator [https://github.com/calabash/calabash-ios/issues/649](#649)
 
 
-### 2. Enable Development After Upgrading Devices to 8.1.1
+### 3. Enable Development After Upgrading Devices to 8.1.1
 
 The `Settings.app > Developer` table view row disappears after updating to iOS 8.1.1.  The device will not be ready for Calabash testing until it has been _re-enabled_ for Development.  Open Xcode and navigate to the Devices window (Shift + Command + 2).  Wait for Xcode to finish copying symbols and then check the device's Settings.app for the Developer settings.
 
-### 3. Errno::EINTR: Interrupted system call
+### 4. Errno::EINTR: Interrupted system call
 
 See the discussion here:  https://github.com/calabash/run_loop/issues/35
 
@@ -115,6 +137,10 @@ If your device is not enabled for development, Instruments.app will tell you to 
 ##### Example of an Ineligible Device
 
 ![image](https://cloud.githubusercontent.com/assets/466104/5046957/86613332-6c10-11e4-8c9e-798381f25505.png)
+
+
+
+
 
 
 
