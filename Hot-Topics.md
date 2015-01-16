@@ -1,6 +1,6 @@
 **The topics on this page change regularly.  Beware of linking directly to topic headers.**
 
-### 1. Ruby 2.2.0 and cucumber 1.9.37/1.9.38
+### 1. Occasional errors in ruby 2.2.0 with cucumber 1.9.37/1.9.38
 
 Users are reporting problems on some test suites with ruby 2.2.0 and the latest versions of cucumber.  
 
@@ -137,7 +137,6 @@ If your device is not enabled for development, Instruments.app will tell you to 
 ##### Example of an Ineligible Device
 
 ![image](https://cloud.githubusercontent.com/assets/466104/5046957/86613332-6c10-11e4-8c9e-798381f25505.png)
-
 
 
 
