@@ -22,7 +22,11 @@ undefined method `extend_world' for nil:NilClass (NoMethodError)
 
 The only known solution is to downgrade to ruby <= 2.1.*.
 
-### 2. When targeting a Simulator, the app launches, then quits several times in rapid succession.
+### 2. RunLoop::IncompatibleArchitecture Does not contain a compatible architecture for target device
+
+#### Before Calabash 0.12.0.
+
+**When targeting a Simulator, the app launches, then quits several times in rapid succession.**
 
 The problem is that the binary in incompatible with the simulator version.
 
