@@ -22,7 +22,7 @@ undefined method `extend_world' for nil:NilClass (NoMethodError)
 
 The only known solution is to downgrade to ruby <= 2.1.*.
 
-### 2. RunLoop::IncompatibleArchitecture Does not contain a compatible architecture for target device
+### 2. Does not contain a compatible architecture for target device (RunLoop::IncompatibleArchitecture)
 
 #### Before Calabash 0.12.0.
 
