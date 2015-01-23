@@ -34,12 +34,6 @@ You can also install rbenv with [homebrew](https://github.com/sstephenson/rbenv#
 
 _There are many users who use rvm with success, but we have had some users report problems using rvm + calabash-ios._
 
-### Calabash.app - EXPERIMENTAL 
-
-The Calabash.app offers a sandbox ruby 2.0 environment with calabash-ios and calabash-android pre-installed.
-
-* https://s3.amazonaws.com/calabashapp/Calabash.zip
-
 ## Tip - gems and sudo 
 
 If you are using ruby manager (rbenv or rvm), you should _not_ install gems with `sudo`.
