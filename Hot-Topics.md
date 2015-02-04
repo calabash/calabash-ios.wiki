@@ -1,6 +1,55 @@
 **The topics on this page change regularly.  Beware of linking directly to topic headers.**
 
-### 1. cucumber is not compatible with ruby 2.2.0
+### 1. NSLog output can cause app the become unresponsive during testing.
+
+If your app becomes unresponsive during testing, check your device or simulator logs for an unusual or a high volume of NSLog output.
+
+It has been demonstrated that a spike in NSLog output can cause the UIAutomation API to become unresponsive.  This has been reproduced using the Instruments.app _with applications that are not linked with the calabash.framework_.  This is an Apple bug.
+
+#### Viewing Simulator Logs
+
+```
+# Shell A
+$ xcrun instruments -s devices
+<snip>
+iPhone 5s (8.1 Simulator) [08B232DB-82B9-43F0-85EA-D769D5697306]
+<snip>
+$ tail -f ~/Library/Logs/CoreSimulator/08B232DB-82B9-43F0-85EA-D769D5697306/system.log
+
+# Shell B
+$ be DEVICE_TARGET="iPhone 5s (8.1 Simulator)" cucumber
+```
+
+#### Viewing Device Logs
+
+You can view device logs from Xcode.
+
+1. Open Xcode and use Command + Shift + 2 to show the Devices window.
+
+====
+
+![2015-02-04_20-43-56](https://cloud.githubusercontent.com/assets/466104/6049416/7846e304-acb7-11e4-93a9-a6b35fc8c3c2.png)
+
+====
+
+You can also tail device logs with `idevicesyslog`.  **NOTE:** We do not maintain the ideviceinstaller, libimobiledevice, or homebrew tools.  This is third-party software.  If you have issues with these tools, you are on your own.  **Please do not report problems with these tools on the Calabash channels.**
+
+```
+# Install with homebrew.
+$ brew install ideviceinstaller
+$ xcrun instruments -s devices
+<snip>
+denis (8.1) [19xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx0d]
+<snip>
+
+# Shell A
+$ idevicesyslog -u 19xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx0d
+
+$ Shell B
+$ be DEVICE_TARGET=https://denis.local:37265 DEVICE_TARGET="19xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx0d" cucumber
+```
+
+### 2. cucumber is not compatible with ruby 2.2.0
 
 ```
 $ be cucumber --version
@@ -26,7 +75,7 @@ gem 'calabash-cucumber', '0.12.3'
 
 The progress of ruby 2.2.0 support and cucumber is being tracked in this issue: [**ruby 2.2.0 + cucumber 1.3.18 raises undefined method `extend_world' for nil:NilClass**](https://github.com/cucumber/cucumber/issues/798)
 
-### 2. Does not contain a compatible architecture for target device (RunLoop::IncompatibleArchitecture)
+### 3. Does not contain a compatible architecture for target device (RunLoop::IncompatibleArchitecture)
 
 #### Before Calabash 0.12.0.
 
@@ -100,11 +149,11 @@ See also these two issues:
 * Launch screen appears and disappears again and again when targeting a simulator [https://github.com/calabash/calabash-ios/issues/649](#649)
 
 
-### 3. Enable Development After Upgrading Devices to 8.1.1
+### 4. Enable Development After Upgrading Devices to 8.1.1
 
 The `Settings.app > Developer` table view row disappears after updating to iOS 8.1.1.  The device will not be ready for Calabash testing until it has been _re-enabled_ for Development.  Open Xcode and navigate to the Devices window (Shift + Command + 2).  Wait for Xcode to finish copying symbols and then check the device's Settings.app for the Developer settings.
 
-### 4. Errno::EINTR: Interrupted system call
+### 5. Errno::EINTR: Interrupted system call
 
 See the discussion here:  https://github.com/calabash/run_loop/issues/35
 
