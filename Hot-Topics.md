@@ -1,26 +1,30 @@
 **The topics on this page change regularly.  Beware of linking directly to topic headers.**
 
-### 1. Occasional errors in ruby 2.2.0 with cucumber 1.9.37/1.9.38
-
-Users are reporting problems on some test suites with ruby 2.2.0 and the latest versions of cucumber.  
+### 1. cucumber 1.9.37/1.9.38 is not compatible with ruby 2.2.0
 
 ```
-|2.2.0| (master)
 $ be cucumber --version
 1.3.18
 $ be cucumber -p ios
 Using the ios, ios_common, common, ios_tags and ios_requires profiles...
 @test @wip
-Feature: Chat Room
+Feature: My Awesome Feature
 
-  Background: I am logged in and looking at the home page # features/chatroom.feature:5
+  Background: I am logged in and looking at the home page # features/awesome.feature:5
 undefined method `extend_world' for nil:NilClass (NoMethodError)
-/Users/moody/.rbenv/versions/2.2.0/lib/ruby/gems/2.2.0/gems/multi_test-0.1.1/lib/multi_test.rb:31:in `extend_with_best_assertion_library'
-/Users/moody/.rbenv/versions/2.2.0/lib/ruby/gems/2.2.0/gems/cucumber-1.3.18/lib/cucumber/rb_support/rb_language.rb:121:in `extend_world'
-/Users/moody/.rbenv/versions/2.2.0/lib/ruby/gems/2.2.0/gems/cucumber-1.3.18/lib/cucumber/rb_support/rb_language.rb:67:in `begin_rb_scenario'
 ```
 
-The only known solution is to downgrade to ruby <= 2.1.*.
+You can downgrade to ruby <= 2.1.* or include 'minitest' in your Gemfile.
+
+```
+### Sample Gemfile
+source 'https://rubygems.org'
+
+gem 'minitest'
+gem 'calabash-cucumber', '0.12.3'
+```
+
+The progress of ruby 2.2.0 support and cucumber is being tracked in this issue: [**ruby 2.2.0 + cucumber 1.3.18 raises undefined method `extend_world' for nil:NilClass (https://github.com/cucumber/cucumber/issues/798)
 
 ### 2. Does not contain a compatible architecture for target device (RunLoop::IncompatibleArchitecture)
 
