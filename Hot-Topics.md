@@ -1,6 +1,6 @@
 **The topics on this page change regularly.  Beware of linking directly to topic headers.**
 
-### 1. cucumber 1.9.37/1.9.38 is not compatible with ruby 2.2.0
+### 1. cucumber is not compatible with ruby 2.2.0
 
 ```
 $ be cucumber --version
