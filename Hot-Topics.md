@@ -24,7 +24,7 @@ gem 'minitest'
 gem 'calabash-cucumber', '0.12.3'
 ```
 
-The progress of ruby 2.2.0 support and cucumber is being tracked in this issue: [**ruby 2.2.0 + cucumber 1.3.18 raises undefined method `extend_world' for nil:NilClass (https://github.com/cucumber/cucumber/issues/798)
+The progress of ruby 2.2.0 support and cucumber is being tracked in this issue: [**ruby 2.2.0 + cucumber 1.3.18 raises undefined method `extend_world' for nil:NilClass**](https://github.com/cucumber/cucumber/issues/798)
 
 ### 2. Does not contain a compatible architecture for target device (RunLoop::IncompatibleArchitecture)
 
