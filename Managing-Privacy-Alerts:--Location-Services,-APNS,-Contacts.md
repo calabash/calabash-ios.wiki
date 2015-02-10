@@ -31,7 +31,7 @@ If this is not acceptable in your production app, then consider using a compiler
 The following code sample is from a real app.
 
 
-```
+```objective-c
     BOOL calabashBuild;
 #ifdef CALABASH
     calabashBuild = YES;
