@@ -3,6 +3,7 @@
 | Where | What | 
 | ------------ |---------------|
 | [Xamarin Test Cloud Documentation](http://developer.xamarin.com/guides/testcloud/introduction-to-test-cloud)      | Official documentation and getting started guides. |
+| [Xamarin UITest Forum](http://forums.xamarin.com/categories/xamarin-test-cloud) | Questions about UITest. |
 |  [Calabash iOS API](http://calabashapi.xamarin.com/ios) | Browse the Calabash iOS public API.  | 
 | [Google Group](https://groups.google.com/forum/?fromgroups#!forum/calabash-ios) and [Stack Overflow](http://stackoverflow.com/questions/tagged/calabash) | Ask questions and get answers on the Google Group or Stack Overflow. |
 | [Calabash iOS GitHub Issues](https://github.com/calabash/calabash-ios/issues) | Request features and report bugs on GitHub.|
