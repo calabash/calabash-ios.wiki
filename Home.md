@@ -51,4 +51,8 @@ If at all possible, try to provide an example project to reproduce.  If you cann
 | [jmoody/animated-happiness](https://github.com/jmoody/animated-happiness) | An extremely simple project with a calabash target. |
 | [jmoody/briar-ios-example](https://github.com/jmoody/briar-ios-example) | A test application for Calabash iOS. |
 
+### Export a Crash Report
+
+If your app is crashing, [please attach a crash report](https://gist.github.com/jmoody/f75daf5eab821eb40e79).
+
 
