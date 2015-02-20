@@ -114,7 +114,7 @@ source 'https://rubygems.org'
 gem 'calabash-cucumber', '0.12.3'
 ```
 
-To install calabash-cucumber 0.12.3 run:
+To install with bundler:
 
 ```
 $ bundle update
