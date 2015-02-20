@@ -146,26 +146,17 @@ $ calabash.framework/Resources/version
 
 ### 3. Clean, rebuild, and check.
 
-#### 1. Do a deep clean of your Xcode project using one of the methods below:
+#### 1. Do a deep clean of your Xcode project.
 
 * Xcode _Project > Clean Build Folder... + Alt key_ or
 * _Shift + Option + Command + K_
     
-#### 2. Remove any calabash targets from the simulator using one of the methods below:
+#### 2. Remove your -cal.app from the simulator.
 
-* Reset the simulator.
+* Reset the simulator with `$ calabash-ios sim reset`.
+* Remove the calabash targets manually through the simulator UI.
 
-```
-# Without bundler.
-$ calabash-ios sim reset
-
-# With bundler
-$ bundle exec sim reset
-```
-
-* Remove the calabash targets manually.
-
-#### 3. Remove any calabash targets from physical devices.
+#### 3. Remove your -cal.app from physical devices.
 
 This must be done manually or with third-party tools.
 
