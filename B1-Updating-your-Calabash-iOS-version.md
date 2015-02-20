@@ -2,55 +2,57 @@
 
 Calabash iOS has two parts:
 
-* the ruby client library - a ruby gem
-* the calabash.framework - an Objective-C framework that embeds an HTTP server
+* The ruby client - a ruby gem.
+* The calabash.framework - an Objective-C framework that embeds an HTTP server in your app.
 
-In order for the calabash system to work, the calabash-ios gem and the calabash.framework versions must be compatible.
+In order for Calabash iOS to work, the calabash-ios gem and the calabash.framework versions must be compatible.
 
 In general, when you update the calabash-ios gem, you should update the calabash.framework as well.
 
-_**Most of the reported problems can be traced back to incompatible gem and framework versions.**_
+_**Most problems can be traced back to incompatible gem and framework versions.**_
 
-## What version am I running?
+## What version of the gem am I using?
 
 ```
-# gem version
 $ calabash-ios version
-0.9.168
+0.12.3
 ```
 
-```
-# calabash.framework version
-# start your app manually in the simulator or from Xcode and then launch a console
-$ calabash-ios console
-> server_version['version']
-0.9.168
-```
+## What version of the server is embedded in my app?
 
-## Is the gem compatible with the framework?
+### Use curl.
+
+Launch your app in the simulator and ask the server for the version.
 
 ```
-# start your app manually in the simulator or from Xcode and then launch a console
-$ calabash-ios console
-> server_version['version']
-0.9.168
-> Calabash::Cucumber::MIN_SERVER_VERSION
-0.9.167
+$ curl http://localhost:37265/version
 ```
 
-The `server_version['version']` must be greater than or equal ( >= ) to the `MIN_SERVER_VERSION`.
+This is also the best way to determine if your app has properly linked the calabash.framework. If curl outputs *"Failed to connect"*, you will know that your app has not properly linked the calabash.framework.
 
-Starting in version 0.9.169, Calabash will perform a runtime check to see if your server version is compatible with the gem version.  Keep an eye out for warnings like this:
+### Query the executable.
+
+You can query the executable for the version of the calabash.framework that it has linked.
 
 ```
-WARN: server version is not compatible with gem version
-please update your server and gem
-       gem version: '0.9.169'
-min server version: '0.9.169'
-    server version: '0.9.167'
+$ xcrun strings path/to/MyApp-cal.app/MyApp-cal | grep -E 'CALABASH VERSION'
+0.12.3
 ```
 
-Also starting 0.9.169, the calabash.framework has two ways of reporting its version.  You can do a visual check by looking at the Versions directory.
+## What is the version of the calabash.framework?
+
+The following methods will tell you what version you have _downloaded_.  It will _not_ tell you what version of the framework is linked in your application.  Use the steps above (*`curl`* or *`xcrun strings`*) to see what version is embedded in your app.
+
+#### Use the `version` command line tool.
+
+```
+$ calabash.framework/Resources/version
+0.12.3
+```
+
+#### Visually inspect the calabash.framework.
+
+**Note:** `tree` is not installed by default on MacOS.  It can be installed with homebrew or MacPorts.
 
 ```
 $ tree calabash.framework
@@ -58,58 +60,116 @@ calabash.framework
 ├── Headers -> Versions/Current/Headers
 ├── Resources -> Versions/Current/Resources
 ├── Versions
-│   ├── 0.9.169 -> A
+│ ├── 0.12.3 -> A
 ```
 
-Or you can use the calabash.framework/Resources/version program.
+## Is the gem compatible with the framework?
+
+Start your app manually in the simulator or from Xcode and then launch a console.
 
 ```
-$ calabash.framework/Resources/version
-0.9.169
+$ calabash-ios console
+> server_version['version']
+0.12.3
+> Calabash::Cucumber::MIN_SERVER_VERSION
+0.12.3
 ```
 
-This will tell you what version you have _downloaded_.  It will _not_ tell you what version of the framework is linked in your application.  Use the calabash console + `server_version['version']` to see what version is linked to your application.  If the linked version is not compatible with the gem version, follow the directions below to update your application.
+The `server_version['version']` must be greater than or equal ( >= ) to the `MIN_SERVER_VERSION`.
+
+Calabash will perform a runtime check to see if you server version is compatible with the gem version.  Keep an eye out for warnings like this:
+
+```
+WARN: server version is not compatible with gem version
+please update your server and gem
+       gem version: '0.12.3'
+min server version: '0.12.3'
+    server version: '0.12.2'
+```
+
+If your server version is not not compatible with the gem version, follow the directions below to update your application.
 
 ## Updating Calabash iOS
 
-##### 1. update the calabash-ios gem
+### 1. Update the calabash-ios gem.
+
+#### Without bundler.
 
 ```
 $ gem install calabash-cucumber
+$ calabash-ios version
+0.12.3
 ```
 
-##### 2. update the calabash.framework
+#### With bundler.
 
-In the directory that contains the `calabash.framework` run the following:
+We recommend using bundler + Gemfile.  
+
+**WARNING:** If you are using `sudo` to install gems, you _should not use bundler_.  Please see [Still installing gems with sudo?](https://github.com/calabash/calabash-ios/wiki/B2-Updating-your-run-loop-version#still-installing-gems-with-sudo) for recommended alternatives.
 
 ```
+# Example Gemfile.
+source 'https://rubygems.org'
+
+gem 'calabash-cucumber', '0.12.3'
+```
+
+To install calabash-cucumber 0.12.3 run:
+
+```
+$ bundle update
+$ bundle exec calabash-ios version
+0.12.3
+```
+
+### 2. Download the calabash.framework.
+
+In the directory that contains the existing `calabash.framework` run the following:
+
+```
+# Check your version.
+$ calabash-ios version
+0.12.3
+
+# Download the framework.
 $ calabash-ios download
 
 ----------Info----------
-Found calabash.framework in /Users/krukow/github/talk.
 Shall I delete it and download the latest matching version?
 Please answer yes (y) or no (n)
 y
 
-----------Info----------
-caution: excluded filename not matched:  __MACOSX/*
-caution: excluded filename not matched:  calabash.framework/.DS_Store
-----------------------------
+# Check the framework version is correct.
+$ calabash.framework/Resources/version
+0.12.3
 ```
 
-##### 3. clean, rebuild, and check
+### 3. Clean, rebuild, and check.
 
-1. do a deep clean of your Xcode project
-    - use the Xcode _Project > Clean Build Folder... + Alt key_ or
-    - use the key command _Shift + Option + Command + K_
+#### 1. Do a deep clean of your Xcode project using one of the methods below:
+
+* Xcode _Project > Clean Build Folder... + Alt key_ or
+* _Shift + Option + Command + K_
     
-2. remove any calabash targets from the simulator
-    - `$ bundle exec calabash-ios sim reset`
-    - remove the calabash targets manually
-    
-3. remove any calabash targets from physical devices
+#### 2. Remove any calabash targets from the simulator using one of the methods below:
 
-4. rebuild your calabash target
+* Reset the simulator.
 
-5. check your calabash gem and calabash framework versions
+```
+# Without bundler.
+$ calabash-ios sim reset
+
+# With bundler
+$ bundle exec sim reset
+```
+
+* Remove the calabash targets manually.
+
+#### 3. Remove any calabash targets from physical devices.
+
+This must be done manually or with third-party tools.
+
+#### 4. Rebuild and run your calabash target on a simulator.
+
+Use the methods describe above to verify the new version of the calabash server is embedded in your app.
 
