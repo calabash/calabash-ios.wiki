@@ -321,38 +321,11 @@ irb(main):006:0> table_labels
 => ["Cell 0", "Cell 1", "Cell 2", "Cell 3", "Cell 4", "Cell 5", "Cell 6", "Cell 7", "Cell 8", "Cell 9", "Cell 10", "Cell 11", "Cell 12", "Cell 13", "Cell 14", "Cell 15", "Cell 16", "Cell 17", "Cell 18", "Cell 19", "Cell 20", "Cell 21", "Cell 22", "Cell 23", "Cell 24", "Cell 25", "Cell 26", "Cell 27", "Cell 28", "Cell 29"]
 ```
 
-
 # Rotation
 ### `rotate(dir)`
 Rotates the device/simulator. The `dir` argument can be one of: `:left` and `:right`.
 
     irb(main):083:0> rotate :left
-
-
-# (Event) Playback
-### `playback(recording, options={})`
-
-*Note: Playback/record is not supported on iOS7.* Apple has removed the APIs we used for record/playback. Gestures like swipe or pinch are still supported on iOS7 but uses a different implementation (based on integrating with UI Automation).
-
-Plays a pre-recorded sequence of events on your app. The recording is described in greater detail in the document: [Touch recording and playback](04-Touch-recording-and-playback). Playback is very powerful and the basis of all touch synthesis in Calabash iOS. 
-
-The argument `recording` must be the name of a previously recorded sequence (or one of the pre-defined by Calabash like "touch").
-
-The options hash can contain two keys: `"query"` and `"offset"`. The optional "query" key must be a uiquery to identify which view to playback the recorded touch-events on. If "query" is left out the *exact same* touch events that were recorded are played back. The "offset" key is an optional offset from the centre of the "query" view. For example:
-
-    irb(main):103:0> playback "drag_switch_around", :query => "view marked:'switch'", :offset => {:x=>2, :y=>0}
-
-### `record_begin` and `record_end`
-Records a sequence of events and saves them to disk. The functions are always used together. You start a recording by calling `record_begin`. You then perform the events to record on device or simulator. When done you call `record_end("my_recording")` to save the events to disk. Example:
-
-    irb(main):104:0> record_begin
-    => ""
-    irb(main):105:0> record_end "move_down"
-    => "move_down_ios5_iphone.base64"
-
-You can playback "move_down" using the `playback` function. A file by name "move_down_ios5_iphone.base64" containing the touch events is saved to disk. The preferred location for these files is the `features` folder.
-
-*Notes* There is a change in representation of touch events between iOS4 and iOS5. This is the reason for the environment variable `OS=ios5` or `OS=ios4`. If you need to support iOS4 you need to do separate recordings for iOS4 and iOS5. It is also recommended that you do separate recordings for iPhone and iPad. This is the reason for the environment variable `DEVICE=iphone` or `DEVICE=ipad`
 
 # Location
 ### `set_location(options)`
