@@ -7,6 +7,7 @@ Calabash iOS has a client-server architecture. The Calabash Ruby API is the clie
 [AN OVERVIEW OF CALABASH IOS](http://blog.lesspainful.com/2012/03/07/Calabash-iOS/)
 
 # Query
+
 ### `query(uiquery, *args)`
 Query returns an [array](http://www.ruby-doc.org/core-1.9.3/Array.html) of its results. The query function gives powerful query capability from your test code. You can find views and other application objects, and make assertions about them or extract data from them.
 
@@ -56,13 +57,7 @@ The array `[{pickerView:nil},{titleForRow:1},{forComponent:0}]` maps to an Objec
 
 
 ### `classes(uiquery)`
-This is a helper function that will show the classes of the views that match the specified query `uiquery`. This is just shorthand for
-
-```ruby
-def classes(uiquery,*args)
-  query_map(uiquery,:class,*args)
-end
-```
+This is a helper function that will show the classes of the views that match the specified query `uiquery`.
 
 For example:
 
@@ -72,13 +67,8 @@ irb(main):001:0> classes("view")
 ```
 
 ### `label(uiquery)`
-This is a helper function that will show the accessibility labels of the views that match the specified query `uiquery`. This is just shorthand for
 
-```ruby
-def label(uiquery)
-  query(uiquery, :accessibilityLabel)
-end
-```
+This is a helper function that will show the accessibility labels of the views that match the specified query `uiquery`.
 
 For example:
 
