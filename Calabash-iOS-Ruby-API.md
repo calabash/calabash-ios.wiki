@@ -318,7 +318,7 @@ irb(main):006:0> table_labels
 ```
 # Pickers
 
-You can use the the `uia` method to make raw JavaScript calls.
+You can use the the `uia` method to make raw JavaScript calls to manipulate pickers.
 
 ```
 uia(%Q[uia.selectPickerValues('{0 "5"}')])
