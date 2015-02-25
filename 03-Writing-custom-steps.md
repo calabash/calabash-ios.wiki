@@ -44,9 +44,3 @@ and run it:
     4 steps (4 passed)
 
 Just to see it fail, try replacing `'Name'` with `'Username'` and run the test again.
-
-# Next: Custom steps using the Calabash iOS Ruby API
-
-Now you are ready to fully exploit the Calabash iOS Ruby API:
-
-[03.5-Calabash-iOS-Ruby-API](03.5-Calabash-iOS-Ruby-API)
