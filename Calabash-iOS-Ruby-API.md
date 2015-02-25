@@ -2,10 +2,6 @@ When writing custom steps, you'll need to use the Ruby API to interact with your
 
 Please refer to the [PUBLIC API DOCUMENTATION](http://calabashapi.xamarin.com/ios/) for in-depth information about the public API.
 
-Calabash iOS has a client-server architecture. The Calabash Ruby API is the client side which speaks HTTP with the server that is embedded in your app via the `calabash.framework` (native, Objective-C). To get an architectural overview of Calabash iOS please read the blog posts:
-
-[AN OVERVIEW OF CALABASH IOS](http://blog.lesspainful.com/2012/03/07/Calabash-iOS/)
-
 # Query
 
 ### `query(uiquery, *args)`
