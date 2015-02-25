@@ -83,10 +83,6 @@ irb(main):001:0> label("view")
 The `element_exists` function returns true if an element exists matching query `uiquery`.
 The `element_does_not_exist` function returns true if an element matching query `uiquery` does not exist. 
 
-The function `view_with_mark_exists(expected_mark)` is shorthand for
-
-    element_exists("view marked:'#{expected_mark}'")
-
 # Waiting
 ### `wait_for(options, &block)`
 
@@ -145,7 +141,7 @@ Similar to `wait_for_elements_exist`, but waits for all of the elements to not e
 
 ### wait_for_none_animating(options={})
 
-*EXPERIMENTAL* waits for no animations running. Not tested thoroughly.
+Waits until for animations to complete.
 
 ### wait_poll(opts, &block)
 
@@ -197,9 +193,7 @@ The `touch` method is one of the most used in Calabash. It is mostly used in its
 
     irb(main):037:0> touch("view marked:'switch'")
 
-Which uses accessibilityLabels or accessibilityIdentifiers. This form is so common that there is a short-hand for it: `tap`:
-
-    irb(main):038:0> tap 'switch'
+Which uses accessibilityLabels or accessibilityIdentifiers.
 
 The `options` is an optional Ruby Hash of changes to the touch. Those options are passed to the `playback` function so the same options apply. (See details about the `playback` function below). An example would be an offset:
 
@@ -238,10 +232,9 @@ Enters a sequence of characters using the iOS Keyboard. Requires that the iOS ke
 
     irb(main):044:0> keyboard_enter_text "The Quick Brown Fox"
 
-### `done`
+### `tap_keyboard_action_key`
 
 Enters "Done" or "Search" (the "Return" char, often the lower-right most button in keyboard).
-
 
 
 # Scroll
@@ -385,8 +378,6 @@ This method can be called using:
     irb(main):002:0> backdoor("calabashBackdoor:", "")
     => "YES"
 
-*Note* it is recommended that you don't use this methods unless absolutely necessary.
-
 # Screenshot
 ### `screenshot(options={:prefix=>nil, :name=>nil})`
 Takes a screenshot of the app.
@@ -422,7 +413,7 @@ Prints information about the Calabash client version.
 
 ```ruby
 irb(main):027:0> client_version
-=> "0.9.127.pre1"
+=> "0.13.0"
 ```
 
 ### calabash_exit
