@@ -316,6 +316,45 @@ irb(main):005:1> end
 irb(main):006:0> table_labels
 => ["Cell 0", "Cell 1", "Cell 2", "Cell 3", "Cell 4", "Cell 5", "Cell 6", "Cell 7", "Cell 8", "Cell 9", "Cell 10", "Cell 11", "Cell 12", "Cell 13", "Cell 14", "Cell 15", "Cell 16", "Cell 17", "Cell 18", "Cell 19", "Cell 20", "Cell 21", "Cell 22", "Cell 23", "Cell 24", "Cell 25", "Cell 26", "Cell 27", "Cell 28", "Cell 29"]
 ```
+# Pickers
+
+You can use the the `uia` method to make raw JavaScript calls.
+
+```
+uia(%Q[uia.selectPickerValues('{0 "5"}')])
+uia(%Q[uia.selectPickerValues('{0 "3" 1 "59" 2 "PM"}')])
+uia(%Q[uia.selectPickerValues('{0 "April" 2 "2017"}')])
+```
+
+For UIDatePickers, you can use the date picker API.
+
+```ruby
+
+# Set the time to 10:45
+target_time = Time.parse("10:45")
+current_date = date_time_from_picker()
+current_date = DateTime.new(current_date.year,
+                            current_date.mon,
+                            current_date.day,
+                            target_time.hour,
+                            target_time.min,
+                            0,
+                            target_time.gmt_offset)
+picker_set_date_time current_date
+
+# Set the date to July 28 2009
+target_date = Date.parse("July 28 2009")
+current_time = date_time_from_picker()
+date_time = DateTime.new(target_date.year,
+                         target_date.mon,
+                         target_date.day,
+                         current_time.hour,
+                         current_time.min,
+                         0,
+                         Time.now.sec,
+                         current_time.offset)
+picker_set_date_time date_time
+```
 
 # Rotation
 ### `rotate(dir)`
