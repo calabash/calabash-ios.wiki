@@ -1,15 +1,14 @@
 ## Calabash iOS 
 
-Calabash iOS has two parts:
+Calabash iOS has a client-server architecture. The Calabash iOS gem is the **client** side which communicates via HTTP with the **server** that is embedded in your app via the Objective-C calabash.framework.
 
-* The ruby client - a ruby gem.
-* The calabash.framework - an Objective-C framework that embeds an HTTP server in your app.
+The Calabash iOS gem and the calabash.framework versions must be compatible.
 
-In order for Calabash iOS to work, the calabash-ios gem and the calabash.framework versions must be compatible.
-
-In general, when you update the calabash-ios gem, you should update the calabash.framework as well.
+In general, when you update the Calabash iOS gem, you should update the calabash.framework as well.
 
 _**Most problems can be traced back to incompatible gem and framework versions.**_
+
+You can read more about Calabash iOS's architecture here: [An Overview of Calabash iOS Architecture](http://blog.lesspainful.com/2012/03/07/Calabash-iOS/).
 
 ### What version of the gem am I using?
 
