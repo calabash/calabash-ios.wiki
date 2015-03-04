@@ -40,7 +40,7 @@ $ xcrun strings path/to/MyApp-cal.app/MyApp-cal | grep -E 'CALABASH VERSION'
 
 ### What is the version of the calabash.framework?
 
-The following methods will tell you what version you have _downloaded_.  It will _not_ tell you what version of the framework is linked in your application.  Use the steps above (*`curl`* or *`xcrun strings`*) to see what version is embedded in your app.
+The following methods will tell you what version you have _downloaded_.  It will _not_ tell you what version of the framework is *linked* in your application.  Use the steps above (*`curl`* or *`xcrun strings`*) to see what version is embedded in your app.
 
 #### Use the `version` command line tool.
 
@@ -76,7 +76,7 @@ $ calabash-ios console
 
 The `server_version['version']` must be greater than or equal ( >= ) to the `MIN_SERVER_VERSION`.
 
-Calabash will perform a runtime check to see if you server version is compatible with the gem version.  Keep an eye out for warnings like this:
+Calabash will perform a runtime check to see if the server version is compatible with the gem version.  Keep an eye out for warnings like this:
 
 ```
 WARN: server version is not compatible with gem version
@@ -86,7 +86,7 @@ min server version: '0.12.3'
     server version: '0.12.2'
 ```
 
-If your server version is not not compatible with the gem version, follow the directions below to update your application.
+If the server version is not compatible with the gem version, follow the directions below to update your application.
 
 ### Updating Calabash iOS
 
