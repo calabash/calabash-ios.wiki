@@ -442,17 +442,6 @@ Escapes text containing single quotes. Calabash iOS has some annoying rules for 
     => "Karl\\'s child"
     irb(main):008:0> query("view marked:'#{quoted}'")
 
-### `macro(txt)`
-Will call an existing step definition (Note not available in irb console). Example:
-
-    macro 'I touch "Second"'
-
-    lbl = ".......a long text......"
-    macro %Q[I use a step with "double" quotes and 'single' and #{lbl}]
-
-The form `%Q[...]` is useful when you need double quotes and interpolation (#{..}).
-    
-
 ### `flash(uiquery)`
 Performs a 'flash' on elements matching query. This can be useful when using the console, and you 
 want to highlight the result for presentation or clarity. 
