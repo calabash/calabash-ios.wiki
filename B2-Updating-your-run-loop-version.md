@@ -51,3 +51,5 @@ Using `sudo` is inherently dangerous.  Executing a `gem install` with sudo is ev
 
 * https://github.com/wmorgan/killergem
 * https://twitter.com/timcharper/status/26202857990
+
+Still not convinced?  https://robots.thoughtbot.com/psa-do-not-use-system-ruby
