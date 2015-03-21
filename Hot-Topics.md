@@ -3,7 +3,7 @@
 ## Contents
 
 1. [**NSLog output can cause apps to become unresponsive during testing.**](#1-nslog-output-can-cause-apps-to-become-unresponsive-during-testing)
-2. [**cucumber is not compatible with ruby 2.2.***](#2-cucumber-is-not-compatible-with-ruby-22)
+2. [**cucumber is not compatible with ruby 2.2.***](#2-cucumber-is-not-compatible-with-ruby-220)
 3. [**Does not contain a compatible architecture for target device (RunLoop::IncompatibleArchitecture)**](#3-does-not-contain-a-compatible-architecture-for-target-device-runloopincompatiblearchitecture)
 4. [**Enable Development After Upgrading Devices to 8.***](#4-enable-development-after-upgrading-devices-to-8)
 5. [**Errno::EINTR: Interrupted system call**](#5-errnoeintr-interrupted-system-call)
