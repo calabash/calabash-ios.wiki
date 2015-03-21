@@ -1,5 +1,9 @@
 **The topics on this page change regularly.  Beware of linking directly to topic headers.**
 
+## Contents
+
+* [**1. NSLog output can cause apps to become unresponsive during testing.**](#1-nslog-output-can-cause-apps-to-become-unresponsive-during-testing)
+
 ### 1. NSLog output can cause apps to become unresponsive during testing.
 
 If your app becomes unresponsive during testing, check your device or simulator logs for an unusual or a high volume of NSLog output.
