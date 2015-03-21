@@ -5,7 +5,7 @@
 1. [**NSLog output can cause apps to become unresponsive during testing.**](#1-nslog-output-can-cause-apps-to-become-unresponsive-during-testing)
 2. [**cucumber is not compatible with ruby 2.2.***](#2-cucumber-is-not-compatible-with-ruby-22)
 3. [**Does not contain a compatible architecture for target device (RunLoop::IncompatibleArchitecture)**](#3-does-not-contain-a-compatible-architecture-for-target-device-runloopincompatiblearchitecture)
-4. [**Enable Development After Upgrading Devices to 8.1.1**](#4-enable-development-after-upgrading-devices-to-811)
+4. [**Enable Development After Upgrading Devices to 8.***](#4-enable-development-after-upgrading-devices-to-811)
 5. [**Errno::EINTR: Interrupted system call**](#5-errnoeintr-interrupted-system-call)
 
 ### 1. NSLog output can cause apps to become unresponsive during testing.
@@ -157,9 +157,9 @@ See also these two issues:
 * Launch screen appears and disappears again and again when targeting a simulator [https://github.com/calabash/calabash-ios/issues/649](#649)
 
 
-### 4. Enable Development After Upgrading Devices to 8.1.1
+### 4. Enable Development After Upgrading Devices to 8.*
 
-The `Settings.app > Developer` table view row disappears after updating to iOS 8.1.1.  The device will not be ready for Calabash testing until it has been _re-enabled_ for Development.  Open Xcode and navigate to the Devices window (Shift + Command + 2).  Wait for Xcode to finish copying symbols and then check the device's Settings.app for the Developer settings.
+The `Settings.app > Developer` table view row disappears after updating to iOS 8.1.1 or higher.  The device will not be ready for Calabash testing until it has been _re-enabled_ for Development.  Open Xcode and navigate to the Devices window (Shift + Command + 2).  Wait for Xcode to finish copying symbols and then check the device's Settings.app for the Developer settings.
 
 ### 5. Errno::EINTR: Interrupted system call
 
