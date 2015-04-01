@@ -3,5 +3,6 @@
 * [[Calabash iOS Ruby API|Calabash iOS Ruby API]]
 * [[Updating Calabash|B1-Updating-your-Calabash-iOS-version]]
 * [[Updating run-loop|B2-Updating-your-run-loop-version]]
+* [[Managing Privacy Alerts|Managing-Privacy-Alerts:--Location-Services,-APNS,-Contacts]]
 * [[Deprecated API|Deprecated]]
 
