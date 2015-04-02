@@ -1,4 +1,4 @@
-## Improving Network Stability
+## Share Your Wired Connection
 
 Local Wi-Fi routers, especially those on home networks, can be flaky. Even high-end and enterprise quality routers can perform badly if network traffic is high. If you are seeing intermittent timeouts or long wait times while testing with Calabash, you can share your computer's wired ethernet connection via Wi-Fi.  If you connect your test devices to this new network, you will often see dramatic improvements in speed and reliability.
 
