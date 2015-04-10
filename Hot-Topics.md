@@ -4,12 +4,35 @@
 
 ## Contents
 
-1. [**Xcode 6.3 - instruments cannot launch my app**]
+1. [**Xcode 6.3 - instruments cannot launch my app on iOS Simulators**]
 2. [**NSLog output can cause apps to become unresponsive during testing.**](#2-nslog-output-can-cause-apps-to-become-unresponsive-during-testing)
 3. [**cucumber is not compatible with ruby 2.2.***](#3-cucumber-is-not-compatible-with-ruby-22)
 4. [**Does not contain a compatible architecture for target device (RunLoop::IncompatibleArchitecture)**](#5-does-not-contain-a-compatible-architecture-for-target-device-runloopincompatiblearchitecture)
 5. [**Enable Development After Upgrading Devices to 8.***](5#-enable-development-after-upgrading-devices-to-8)
 6. [**Errno::EINTR: Interrupted system call**](#6-errnoeintr-interrupted-system-call)
+
+### 1. Xcode 6.3 cannot launch my app on iOS Simulators
+
+Starting in Xcode 6.3 instruments has been unable to launch apps that are already installed on the iOS Simulator.
+
+```
+Waiting for device to boot...
+Instruments Trace Error : Target failed to run: The operation couldn’t be completed. 
+(FBSOpenApplicationErrorDomain error 8.) : Failed to launch process with bundle identifier
+'com.lesspainful.example.LPSimpleExample-cal'
+```
+
+There are two workarounds.
+
+1. Use Xcode 6.2.
+2. Reset the simulator content and settings before each Scenario.
+
+```
+# Add this to your features/O1_launch.rb before creating a new launcher.
+RunLoop::SimControl.new.reset_sim_content_and_settings
+```
+
+We are working on a way to uninstall just the application you are trying to launch.  In the meantime, please file a bug with Apple.
 
 ### 2. NSLog output can cause apps to become unresponsive during testing.
 
