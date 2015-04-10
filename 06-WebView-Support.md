@@ -2,10 +2,10 @@ Calabash supports queries and gestures on UIWebViews and WKWebViews.
 
 There are four APIs for interacting with and inspecting web views.
 
-* [CSS](#CSS API)
-* [XPATH](#XPATH API)
-* [JavaScript](#JavaScript API)
-* [marked (free text matching)](#Marked API)
+* [CSS](#css-api)
+* [XPATH](#xpath-api)
+* [JavaScript](#javascript-api)
+* [marked (free text matching)](#marked-api)
 
 We have a nice sample project that highlights each of these APIs with cucumbers.
 
