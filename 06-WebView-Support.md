@@ -19,7 +19,7 @@ The query and gesture APIs are nearly identical except for two cases.
 
 #### Case 1. 'webView' will only match UIWebViews.
 
-```
+```ruby
 # Matches UIWebView
 > query('webView')
 > query('UIWebView')
@@ -34,7 +34,7 @@ WKWebView does not respond to the `stringByEvaluatingJavaScriptString:` selector
 
 This is the new public API for evaluating JavaScript.  It is backward compatible for UIWebView.
 
-```
+```ruby
 ### Incorrect
 > query("WKWebView", {stringByEvaluatingJavaScriptString:"<javascript>"})
 
@@ -50,7 +50,7 @@ Queries will only return DOM nodes whose centers are visible on the screen and w
 
 Consider this example of an xpath query on page whose body tag spans many screens.  When the page loads, the center of the body element is a couple of swipes down.  A query for the 'body' will return no results.  The following step scrolls down until the center of the 'body' is visible.
 
-```
+```ruby
 And(/^I can query for the body with xpath$/) do
   page = page(WebViewApp::WKWebView).await
   qstr = "WKWebView xpath:'//body'"
@@ -76,7 +76,7 @@ end
 
 We recommend touching an input field to show the keyboard and using `keyboard_enter_text`.   This is what the user does and it represents an authentic test of your app.
 
-```   
+```ruby
 Given(/^I have entered my email address$/) do
   page(WebViewApp::WKWebView).await
   qstr = "WKWebView css:'input#firstname'"
@@ -94,7 +94,7 @@ It is also possible to fill in a text field or text area directly using `set_tex
 
 Be aware, however, that this may or may not trigger event listeners which in turn might affect the way your app behaves.  For example, if you have a button that appears only after a valid email is entered, calling `set_text` might not cause the button to appear because no event listeners are triggered.
 
-```
+```ruby
 > set_text("UIWebView css:'input.login'", "yolo@aarhus.com")
 ```
 
@@ -102,7 +102,7 @@ Be aware, however, that this may or may not trigger event listeners which in tur
 
 Query for an element with id, class or tag name.
 
-```
+```ruby
 > query("webView css:'#header'")
 > query("webView css:'.js-current-repository'")
 > query("webView css:'a'")
@@ -117,7 +117,7 @@ http://www.w3schools.com/xpath/
 
 XPath is incredibly powerful, but difficult to understand until you get the hang of it.
 
-```
+```ruby
 > query("webView xpath:'//body'")
 > touch("webView xpath:'//a[contains(@id,\"internal\")]')
 > touch("webView xpath:'//span/a[contains(@id,\"faq\")]')
@@ -127,7 +127,7 @@ XPath is incredibly powerful, but difficult to understand until you get the hang
 
 Unlike the css, path, and marked APIs - JavaScript can be evaluated on elements that are not visible.
 
-```
+```ruby
 > js = "document.getElementsByTagName('h1').toString()"
 > query("UIWebView", {calabashStringByEvaluatingJavaScript: js}) 
 => ["[object NodeList]"]
@@ -161,7 +161,7 @@ Unlike the css, path, and marked APIs - JavaScript can be evaluated on elements 
 
 This is a free text matcher.  
 
-```
+```ruby
 // html <h1>H1 Header!<h1>
 > query("UIWebView marked:'H1'").count         => 1
 > query("UIWebView marked:'H1 H'").count       => 1
@@ -175,7 +175,7 @@ You cannot match the web view itself using an `accessibilityIdentifier` or `acce
 
 Consider this example where we've set an id and label on our Objective-C web view.  Notice that the queries don't match even though the view is clearly visible to Calabash.  This is because the behavior of `marked:` is overridden for web views.
 
-```
+```ruby
 # Objective-C
   _webView.accessibilityIdentifier = @"landing page";
   _webView.accessibilityLabel = NSLocalizedString(@"landing page",
@@ -191,7 +191,7 @@ Consider this example where we've set an id and label on our Objective-C web vie
 
 The work around is to use a predicate to match on the id or label.  This also illustrates why you should favor using `accessibilityIdentifiers` over `accessibilityLabels` for Calabash queries.
 
-```
+```ruby
 > query("UIWebView {accessibilityIdentifier LIKE 'landing page'}").count => 1
 
 # Will fail when the app language is not German.
