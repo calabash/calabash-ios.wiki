@@ -13,11 +13,11 @@ https://github.com/calabash/ios-webview-test-app
 
 ## UIWebView vs. WKWebView
 
-We've supported queries and gestures on UIWebViews for years.  We introduced WKWebView support in Calabash 0.14.0 (April 2015).
+WKWebView was added in 0.14.0 (April 2015).
 
 The query and gesture APIs are nearly identical except for two cases.
 
-#### Case 1. `'webView'` will only match UIWebViews.
+#### Case 1. 'webView' will only match UIWebViews.
 
 ```
 # Matches UIWebView
@@ -30,7 +30,7 @@ The query and gesture APIs are nearly identical except for two cases.
 
 #### Case 2. JavaScript API
 
-WKWebView does not respond to the `stringByEvaluatingJavaScriptString:` selector.  Instead it has the async `evaluateJavaScript:completionHandler:`.   It was tempting to implement `stringByEvaluatingJavaScriptString:` on WKWebView, but because [Objective-C doesn't have namespaces](http://nshipster.com/namespacing/) it is too dangerous.  It is very likely that client code or a library will have done so already and our implementation would either clobber or be clobbered.  In practical terms this means that we needed to namespace our implementation.
+WKWebView does not respond to the `stringByEvaluatingJavaScriptString:` selector.  Instead provide JavaScript evaluation with  the async `evaluateJavaScript:completionHandler:` selector.   It was tempting to implement `stringByEvaluatingJavaScriptString:` on WKWebView, but because [Objective-C doesn't have namespaces](http://nshipster.com/namespacing/) it is too dangerous.  It is very likely that client code or some other library will have done so already.  Our implementation would either clobber or be clobbered.  In practical terms this means that we needed to namespace our selector.
 
 This is the new public API for evaluating JavaScript.  It is backward compatible for UIWebView.
 
@@ -48,7 +48,7 @@ This is the new public API for evaluating JavaScript.  It is backward compatible
 
 Queries will only return DOM nodes whose centers are visible on the screen and within the web view's viewport.
 
-Consider this example of an xpath query on page whose body spans many screens.  When the page loads, the center of the body element is a couple of swipes down.  A query for the 'body' will return no results.  The following step scrolls down until the center of the 'body' is visible.
+Consider this example of an xpath query on page whose body tag spans many screens.  When the page loads, the center of the body element is a couple of swipes down.  A query for the 'body' will return no results.  The following step scrolls down until the center of the 'body' is visible.
 
 ```
 And(/^I can query for the body with xpath$/) do
@@ -92,9 +92,7 @@ end
 
 It is also possible to fill in a text field or text area directly using `set_text`.
 
-It is also possible to enter text through JavaScript, but realize that this may behave slightly differently than what happens when using the keyboard (e.g. event listeners may not be triggered). You can use the set_text function to set the text using JavaScript (your query must be a textfield or textarea).
-
-Be aware, however, that this may or may not trigger event listeners which in turn might affect the way your app behavior.  For example, if you have a button that appears only after a valid email is entered, calling `set_text` might not cause the button to appear because no event listeners are triggered.
+Be aware, however, that this may or may not trigger event listeners which in turn might affect the way your app behaves.  For example, if you have a button that appears only after a valid email is entered, calling `set_text` might not cause the button to appear because no event listeners are triggered.
 
 ```
 > set_text("UIWebView css:'input.login'", "yolo@aarhus.com")
@@ -117,7 +115,7 @@ Query for an element with id, class or tag name.
 
 http://www.w3schools.com/xpath/
 
-Xpath is incredibly powerful, but difficult to understand until you get the hang of it.
+XPath is incredibly powerful, but difficult to understand until you get the hang of it.
 
 ```
 > query("webView xpath:'//body'")
@@ -130,7 +128,6 @@ Xpath is incredibly powerful, but difficult to understand until you get the hang
 Unlike the css, path, and marked APIs - JavaScript can be evaluated on elements that are not visible.
 
 ```
-
 > js = "document.getElementsByTagName('h1').toString()"
 > query("UIWebView", {calabashStringByEvaluatingJavaScript: js}) 
 => ["[object NodeList]"]
@@ -162,7 +159,7 @@ Unlike the css, path, and marked APIs - JavaScript can be evaluated on elements 
 
 ## Marked API
 
-This API is a free text matcher.  
+This is a free text matcher.  
 
 ```
 // html <h1>H1 Header!<h1>
@@ -172,7 +169,11 @@ This API is a free text matcher.
 > query("UIWebView marked:'H1 Header!'").count => 1
 ```
 
-This API has a surprising behavior: you cannot match the web view itself using an `accessibilityIdentifier` or `accessibilityLabel`.
+#### marked: behaves differently on web views
+
+You cannot match the web view itself using an `accessibilityIdentifier` or `accessibilityLabel`.
+
+Consider this example where we've set an id and label on our Objective-C web view.  Notice that the queries don't match even though the view is clearly visible to Calabash.  This is because the behavior of `marked:` is overridden for web views.
 
 ```
 # Objective-C
