@@ -4,16 +4,18 @@
 
 ## Contents
 
-1. [**Xcode 6.3 - instruments cannot launch my app on iOS Simulators**](#1-xcode-63-cannot-launch-my-app-on-ios-simulators)
+1. [**Xcode 6.3 - instruments cannot launch my app on iOS 8.3 Simulators**](#1-xcode-63-cannot-launch-my-app-on-ios-simulators)
 2. [**NSLog output can cause apps to become unresponsive during testing.**](#2-nslog-output-can-cause-apps-to-become-unresponsive-during-testing)
 3. [**cucumber is not compatible with ruby 2.2.***](#3-cucumber-is-not-compatible-with-ruby-22)
 4. [**Does not contain a compatible architecture for target device (RunLoop::IncompatibleArchitecture)**](#5-does-not-contain-a-compatible-architecture-for-target-device-runloopincompatiblearchitecture)
 5. [**Enable Development After Upgrading Devices to 8.***](5#-enable-development-after-upgrading-devices-to-8)
 6. [**Errno::EINTR: Interrupted system call**](#6-errnoeintr-interrupted-system-call)
 
-### 1. Xcode 6.3 cannot launch my app on iOS Simulators
+### 1. Xcode 6.3 cannot launch my app on iOS 8.3 Simulators
 
-Starting in Xcode 6.3 instruments has been unable to launch apps that are already installed on the iOS Simulator.
+Starting in Xcode 6.3 instruments has been unable to launch apps that are already installed on the iOS 8.3 Simulator.
+
+Our testing has shown this to only be a problem when targeting _iOS 8.3_ simulators.  If your experience is different, please update this issue with details: https://github.com/calabash/calabash-ios/issues/744
 
 ```
 Waiting for device to boot...
@@ -22,10 +24,11 @@ Instruments Trace Error : Target failed to run: The operation couldn’t be comp
 'com.lesspainful.example.LPSimpleExample-cal'
 ```
 
-There are two workarounds.
+There are three workarounds.
 
 1. Use Xcode 6.2.
-2. Reset the simulator content and settings before each Scenario.
+2. Use the iOS 8.2 Simulators
+3. Reset the simulator content and settings before each Scenario.
 
 ```
 # Add this to your features/O1_launch.rb before creating a new launcher.
