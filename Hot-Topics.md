@@ -11,11 +11,9 @@
 5. [**Enable Development After Upgrading Devices to 8.***](#5-enable-development-after-upgrading-devices-to-8)
 6. [**Errno::EINTR: Interrupted system call**](#6-errnoeintr-interrupted-system-call)
 
-### 1. Xcode 6.3 cannot launch my app on iOS 8.3 Simulators
+### 1. Xcode 6.3 cannot launch my app on iOS 8.3 Simulators [RESOLVED]
 
 Starting in Xcode 6.3 instruments has been unable to launch apps that are already installed on the iOS 8.3 Simulator.
-
-Our testing has shown this to only be a problem when targeting _iOS 8.3_ simulators.  If your experience is different, please update this issue with details: https://github.com/calabash/calabash-ios/issues/744
 
 ```
 Waiting for device to boot...
@@ -24,18 +22,10 @@ Instruments Trace Error : Target failed to run: The operation couldn’t be comp
 'com.lesspainful.example.LPSimpleExample-cal'
 ```
 
-There are three workarounds.
+This issue has been resolved with run-loop 1.3.1.
 
-1. Use Xcode 6.2.
-2. Use the iOS 8.2 Simulators
-3. Reset the simulator content and settings before each Scenario.
-
-```
-# Add this to your features/O1_launch.rb before creating a new launcher.
-RunLoop::SimControl.new.reset_sim_content_and_settings
-```
-
-We are working on a way to uninstall just the application you are trying to launch.  In the meantime, please file a bug with Apple.
+* **Xcode 6.3 instruments cannot launch an app that is already installed on iOS 8.3 Simulators** #744
+* [**Updating your run-loop version**](https://github.com/calabash/calabash-ios/wiki/B2-Updating-your-run-loop-version)
 
 ### 2. NSLog output can cause apps to become unresponsive during testing.
 
@@ -231,6 +221,5 @@ If your device is not enabled for development, Instruments.app will tell you to 
 ##### Example of an Ineligible Device
 
 ![image](https://cloud.githubusercontent.com/assets/466104/5046957/86613332-6c10-11e4-8c9e-798381f25505.png)
-
 
 
