@@ -4,7 +4,7 @@
 
 ## Contents
 
-1. [**Xcode 6.3 - instruments cannot launch my app on iOS 8.3 Simulators**](#1-xcode-63-cannot-launch-my-app-on-ios-83-simulators-resolved)
+1. [**Xcode 6.3 - instruments cannot launch my app on iOS 8.3 Simulators [RESOLVED]**](#1-xcode-63-cannot-launch-my-app-on-ios-83-simulators-resolved)
 2. [**NSLog output can cause apps to become unresponsive during testing.**](#2-nslog-output-can-cause-apps-to-become-unresponsive-during-testing)
 3. [**cucumber is not compatible with ruby 2.2.***](#3-cucumber-is-not-compatible-with-ruby-22)
 4. [**The app launches, then quits several times in rapid succession. (RunLoop::IncompatibleArchitecture)**](#4-does-not-contain-a-compatible-architecture-for-target-device-runloopincompatiblearchitecture)
