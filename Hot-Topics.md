@@ -4,7 +4,7 @@
 
 ## Contents
 
-1. [**Xcode 6.3 - instruments cannot launch my app on iOS 8.3 Simulators**](#1-xcode-63-cannot-launch-my-app-on-ios-simulators)
+1. [**Xcode 6.3 - instruments cannot launch my app on iOS 8.3 Simulators**](#1-xcode-63-cannot-launch-my-app-on-ios-83-simulators-resolved)
 2. [**NSLog output can cause apps to become unresponsive during testing.**](#2-nslog-output-can-cause-apps-to-become-unresponsive-during-testing)
 3. [**cucumber is not compatible with ruby 2.2.***](#3-cucumber-is-not-compatible-with-ruby-22)
 4. [**The app launches, then quits several times in rapid succession. (RunLoop::IncompatibleArchitecture)**](#4-does-not-contain-a-compatible-architecture-for-target-device-runloopincompatiblearchitecture)
@@ -24,7 +24,7 @@ Instruments Trace Error : Target failed to run: The operation couldn’t be comp
 
 This issue has been resolved with run-loop 1.3.1.
 
-* **Xcode 6.3 instruments cannot launch an app that is already installed on iOS 8.3 Simulators** #744
+* **Xcode 6.3 instruments cannot launch an app that is already installed on iOS 8.3 Simulators** [#744](https://github.com/calabash/calabash-ios/issues/744)
 * [**Updating your run-loop version**](https://github.com/calabash/calabash-ios/wiki/B2-Updating-your-run-loop-version)
 
 ### 2. NSLog output can cause apps to become unresponsive during testing.
@@ -221,5 +221,4 @@ If your device is not enabled for development, Instruments.app will tell you to 
 ##### Example of an Ineligible Device
 
 ![image](https://cloud.githubusercontent.com/assets/466104/5046957/86613332-6c10-11e4-8c9e-798381f25505.png)
-
 
