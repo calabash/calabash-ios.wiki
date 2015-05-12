@@ -30,7 +30,7 @@ The query and gesture APIs are nearly identical except for two cases.
 
 #### Case 2. JavaScript API
 
-WKWebView does not respond to the `stringByEvaluatingJavaScriptString:` selector.  Instead provide JavaScript evaluation with  the async `evaluateJavaScript:completionHandler:` selector.   It was tempting to implement `stringByEvaluatingJavaScriptString:` on WKWebView, but because [Objective-C doesn't have namespaces](http://nshipster.com/namespacing/) it is too dangerous.  It is very likely that client code or some other library will have done so already.  Our implementation would either clobber or be clobbered.  In practical terms this means that we needed to namespace our selector.
+WKWebView does not respond to the `stringByEvaluatingJavaScriptString:` selector.  Instead it provides JavaScript evaluation with the async `evaluateJavaScript:completionHandler:` selector.   It was tempting to implement `stringByEvaluatingJavaScriptString:` on WKWebView, but because [Objective-C doesn't have namespaces](http://nshipster.com/namespacing/) it is too dangerous.  It is very likely that client code or some other library will have done so already.  Our implementation would either clobber or be clobbered.  In practical terms this means that we needed to namespace our selector.
 
 This is the new public API for evaluating JavaScript.  It is backward compatible for UIWebView.
 
