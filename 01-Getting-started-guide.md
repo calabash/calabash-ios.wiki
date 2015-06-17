@@ -79,45 +79,31 @@ Now try running the feature my_first.feature with cucumber.
 If everything went well it should have started the iOS simulator with your app, run the sample test and taken a screenshot (saved as screenshot_0.png). Obviously we'd want to do more than just screenshotting.
 We'll get to that next!
 
-If something went wrong it is most likely because your XCode is building your app in a non-expected location. The default location is `~/Library/Developer/Xcode/DerivedData/??-xyz/Build/Products/Debug-iphonesimulator/??-cal.app`. Where ?? is your app name and xyz is a random set of characters. If you are building to another location you need to specify the environment variable APP_BUNDLE_PATH: set it the path where Xcode placed your built .app folder. (Alternatively open the file `features/support/launch.rb` and comment-in `APP_BUNDLE_PATH`.)
+If something went wrong it is most likely because your XCode is building your app in a non-expected location. The default location is `~/Library/Developer/Xcode/DerivedData/??-xyz/Build/Products/Debug-iphonesimulator/??-cal.app`. Where ?? is your app name and xyz is a random set of characters. If you are building to another location you need to specify the environment variable APP: set it the path where Xcode placed your built .app folder. (Alternatively open the file `features/support/01_launch.rb` and comment-in `APP`.)
+
+To improve your workflow, we recommend that you use command-line build scripts to stage your .app and .ipa to a known location.  For examples see:
+
+* https://github.com/calabash/ios-smoke-test-app
+* https://github.com/calabash/ios-webview-test-app
 
 ## Launching and Customizing launch
 
-**IMPORTANT** For Xcode >= 5.1 and Calabash >= 0.9.169, see these two pages:
+You can target a specific simulator using the `DEVICE_TARGET` environment variable.
 
-* https://github.com/calabash/calabash-ios/wiki/A0-0.9.169-01_launch-Updates
-* https://github.com/calabash/calabash-ios/wiki/A0-Xcode-51-Support
-
-Calabash has two ways of launching apps: [SimLauncher](https://github.com/moredip/Sim-Launcher) and Apple's instruments tool. Each has its own advantages and problems (see below).
-
-For iOS7+ only the instruments launch method is supported. If instruments is not used to automatically launch the app touch events wont work.
-
-Since version 0.9.154, Calabash is using instruments and UIAutomation to launch apps by default. The primary reason for this is two-fold: (a) in iOS7, Apple removed access to APIs previously used to synthesize touch events and we needed a different approach, (b) there are things possible with UIA that are not possible from "inside the app", i.e., in the Calabash server (like accepting the Access to current location dialog or sending the app to the background).
-
-The launch method can be controlled using environment variables. With Calabash 0.9.157+, the use of environment variables was greatly simplified. If you're updating from a previous version, it is recommended to try removing all the environment variables, and then adding only the ones you're sure you need.
-
-* DEVICE_TARGET controls which device to launch on. When set Calabash uses instruments to launch. The default is 'simulator' (see also [Testing on Physical iDevices](https://github.com/calabash/calabash-ios/wiki/07-Testing-on-physical-iDevices)). You can also set `DEVICE_TARGET=device` or `DEVICE_TARGET=UDID_OF_CONNECTED_DEVICE` to pick a specific connected device, or DEVICE_TARGET=simulator to force use of instruments and simulator. (You can see the UDID of your device in the Devices tab in Xcode's Organizer window).
-
-* SDK_VERSION (**deprecated in 0.9.169**) is only used when running on the simulator. It controls which iOS version of the simulator is launched. Note, SDK_VERSION forces the launch method to be SimLauncher (not instruments). The reason for this is that the instruments tool does not support launching a simulator that is not the latest version.
-
-* DEVICE=ipad (**deprecated in 0.9.169**) if you want to ensure we launch the iPad simulator. Defaults to 'iphone'.
-
-* OS is deprecated and now automatically detected (it was previously used to decide which "recordings" to use  for playback).
-
-* NO_LAUNCH is not supported when running with instruments. It tells Calabash to not automatically launch the app (it is mostly used when you want to start the app yourself - should rarely be used).
-
-* NO_STOP means don't stop the app after the test completes. (It is mostly used to leave the app open in case of a test failure and should be used for debugging purposes only).
-
-* RESET_BETWEEN_SCENARIOS (example: RESET_BETWEEN_SCENARIOS=1) - Reset iOS Simulator between each scenario.
-
-EG.
 ```
-    # Pre 0.9.169
-    $ SDK_VERSION=6.1 DEVICE=ipad cucumber
-
-    # Post 0.9.169 and Xcode 5.1+
-    $ DEVICE_TARGET='iPad Retina (64-bit) - Simulator - iOS 7.1' cucumber
+$ DEVICE_TARGET="iPhone 6 (8.3 Simulator)" cucumber
+$ DEVICE_TARGET="8AA57D7F-0805-42A1-ACAE-2E819CC5EAD2" cucumber
 ```
+
+To see a list of available simulators, use the `instruments` command:
+
+```
+$ xcrun instruments -s devices
+```
+
+For a list of all the environment variables that Calabash iOS responds to see the official documentation.
+
+* http://calabashapi.xamarin.com/ios/file.ENVIRONMENT_VARIABLES.html
 
 ## Using the predefined steps
 
