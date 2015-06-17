@@ -22,7 +22,7 @@ _This way, you avoid causing people to wonder why your app wants their personal 
 
 > For location data, check the Location Services preference to avoid triggering the alert unnecessarily.
 
-##### Workaround:  Add a delay.
+### Workaround:  Add a delay.
 
 If your app's primary function cannot be achieved without access to Location, Contacts, Photos, etc.  then consider add a small delay before triggering these alerts.
 
