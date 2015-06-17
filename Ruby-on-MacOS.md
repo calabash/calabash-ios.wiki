@@ -1,23 +1,27 @@
 ## Ruby Versions
 
 ```
-recommended => ruby 2.0
-    minimum => ruby 1.8.7
+recommended => ruby 2.2   # or the most recent version
+    minimum => ruby 1.9
 ```
 
-_We plan on dropping ruby 1.8.7 support in the near future (as of Q1 of 2014)._
+_We plan on dropping ruby 1.9 support in the near future (as of Q2 of 2015)._
 
-### MacOS 10.9 Mavericks
+### MacOS 10.9 and 10.10
 
-Mavericks ships with ruby 2.0 pre-installed.  
+Both Yosemite and Mavericks ship with ruby 2.0 pre-installed.  We recommend you install and use a ruby manager on MacOS because Apple's version is always several steps behind the most recent version.  More importantly, by default, Apple's version requires `sudo` to install gems.
 
-### MacOS 10.8 and 10.7
+**You should never install a gem with sudo.**
 
-These versions of MacOS ship with ruby 1.8.7 pre-installed.
+During installation, a gem can execute arbitrary commands.  This means a gem installed with `sudo` could wipe your entire hard drive, upload private data to a server, or install malware on your machine.
 
-## ruby managers on MacOS
+If you must use Calabash with Apple's system ruby, please follow these excellent instructions to configure your ruby environment.
 
-If you want to upgrade your ruby version there are a couple of alternatives.
+http://developer.xamarin.com/guides/testcloud/calabash/configuring/osx/
+
+## Ruby managers on MacOS
+
+The Calabash team at Xamarin uses both .rbenv and .rvm.  We prefer .rbenv because rvm users have reported issues installing the Calabash toolchain.
 
 ### rbenv
 
@@ -32,23 +36,27 @@ You can also install rbenv with [homebrew](https://github.com/sstephenson/rbenv#
 
 [rvm](https://rvm.io/) is another ruby management system.
 
-_There are many users who use rvm with success, but we have had some users report problems using rvm + calabash-ios._
-
-## Tip - gems and sudo 
-
-If you are using ruby manager (rbenv or rvm), you should _not_ install gems with `sudo`.
+_There are many users who use rvm with success, but we have had some users report problems using rvm + Calabash iOS._
 
 ## Tip - gems installing slowly?
-
-This tip might help you.
 
 ```
 $ gem source -r http://gems.rubyonrails.org
 http://gems.rubyonrails.org removed from sources
 ```
 
-## Tip - use bundler
+Avoid installing documentation:
+
+```
+# Create a ~/.gemrc with the following:
+install: --no-document --env-shebang
+update:  --no-document --env-shebang
+```
+
+## Tip - Use bundler
 
 http://bundler.io/
 
 > Bundler maintains a consistent environment for ruby applications. It tracks an application's code and the rubygems it needs to run, so that an application will always have the exact gems (and versions) that it needs to run. 
+
+We recommend that you _always_ use a Gemfile and bundler.
