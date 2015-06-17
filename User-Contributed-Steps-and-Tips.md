@@ -4,7 +4,7 @@ Do you have step that you think the community should know about?
 
 Add it here!
 
-###### deprecated contributions
+## deprecated contributions
 
 A big thanks goes out to previous contributions that no longer work because of changes in the ruby API and/or changes to UIKit
 
