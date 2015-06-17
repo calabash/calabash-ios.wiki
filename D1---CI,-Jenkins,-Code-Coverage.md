@@ -1,6 +1,8 @@
 ## Calabash + CI and Code Coverage
 
-This page is maintained by the community.  
+**This page is maintained by the community.**
+
+The Calabash team does not have the resources to use and understand every CI system. 
 
 If you have experience configuring Calabash + CI, please provide tips here.
 
