@@ -2,6 +2,8 @@
 
 The [Xamarin](http://www.xamarin.com) cross-platform framework provides many features, but custom controls need to be set up for accessibility.
 
+Also be sure to check out [[Instrumenting your Application for Calabash iOS|Instrumenting-your-Application-for-Calabash-iOS]].
+
 ## No info in, no info out
 
 If nothing is specified for accessibility in your code, then there will be nothing displayed in the output.  For our project, a custom control was created.  While our code utilized the control and it was able to get and set its value and correctly display it, there was nothing picked up for its value!  A query looked like this:
