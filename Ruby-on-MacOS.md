@@ -15,7 +15,7 @@ Both Yosemite and Mavericks ship with ruby 2.0 pre-installed.  We recommend you 
 
 During installation, a gem can execute arbitrary commands.  This means a gem installed with `sudo` could wipe your entire hard drive, upload private data to a server, or install malware on your machine.
 
-Here are some examples.  **Don't try these!**
+Here are some examples of malicious gems.  **Don't try these!**
 
 * https://github.com/wmorgan/killergem
 * https://twitter.com/timcharper/status/26202857990
