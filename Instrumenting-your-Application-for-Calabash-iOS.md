@@ -53,3 +53,9 @@ Buttons in `UIToolbars` and `UINavigationBars` are generated at _runtime_ from `
 ### Backdoors
 
 Content in progress.
+
+### Custom Calabash Plug-Ins
+
+Content in progress.
+
+* https://github.com/calabash/memoryPluginCalabash
