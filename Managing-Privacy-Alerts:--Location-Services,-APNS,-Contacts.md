@@ -4,7 +4,7 @@ Calabash attempts to dismiss these alerts when they appear because they are ofte
 
 ### Alerts Can Block Instruments
 
-One problem that we see often is that this kind of UIAlertView appears _before_ Instruments can take control of the app.  The symptom is that the app will launch and then quit repeatedly.
+One problem that we see often is that this kind of UIAlertView appears _before_ Instruments can take control of the app.  As a result, the UIAutomation cannot dismiss the alert and the application hangs.
 
 In some cases, applications that ask for location services, access to contacts, access to photos, etc, are violating the Mobile HIG guidelines.
 
