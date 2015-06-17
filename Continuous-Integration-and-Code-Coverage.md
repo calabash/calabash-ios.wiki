@@ -1,12 +1,10 @@
-## Calabash + CI and Code Coverage
-
 **This page is maintained by the community.**
 
-The Calabash team does not have the resources to use and understand every CI system. 
+Given the variety of CI systems and the complexity of administering them, it is not feasible for us to provide support or recommendations.  We use Jenkins and Travis CI to test the Calabash iOS Toolchain.  If you are interested to see how we do it, have a look at the scripts in these repositories:
 
-If you have experience configuring Calabash + CI, please provide tips here.
-
-Given the variety of CI systems and the complexity of administering them, it is not feasible for us to provide support or recommendations.
+* https://github.com/calabash/ios-smoke-test-app
+* https://github.com/calabash/calabash-ios-server
+* https://github.com/calabash/run_loop
 
 ## Alex Denisov's build and execute
 
