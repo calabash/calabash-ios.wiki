@@ -55,9 +55,9 @@ Google Group Discussions - thanks to everyone who is participating in these on-g
 
 ***Update*** calabash-ios supports interactions with UISliders
 
-This is not part of the official API. See [this pull request](https://github.com/calabash/calabash-ios/pull/227) for details
+`slider_set_value(uiquery, value,  options={})`
 
-`map(query_str, :changeSlider, value_str, *args)`
+http://calabashapi.xamarin.com/ios/Calabash/Cucumber/Core.html#slider_set_value-instance_method
 
 ## Other
 
