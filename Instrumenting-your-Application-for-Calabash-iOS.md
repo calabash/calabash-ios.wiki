@@ -1,6 +1,8 @@
 To get the most from Calabash iOS, you should [_instrument_](http://en.wikipedia.org/wiki/Instrumentation
 ) your app for testing.   
 
+Xamarin Studio users can find more information on the [Custom Controls with Xamarin Studio, and Accessibility for Calabash iOS|Custom-Controls-with-Xamarin-Studio,-and-Accessibility-for-Calabash-iOS] pate.
+
 **Don't be confused:**  _instrumenting_ your app has nothing to do with Apple's Instruments.app or the `instruments` command line tool.  When you _instrument_ an app, you add information and behaviors that make it easy to gain insights into the runtime behavior of an application.
 
 There are two categories of instrumentation that can improve your Calabash iOS testing experience.
