@@ -15,9 +15,18 @@ Both Yosemite and Mavericks ship with ruby 2.0 pre-installed.  We recommend you 
 
 During installation, a gem can execute arbitrary commands.  This means a gem installed with `sudo` could wipe your entire hard drive, upload private data to a server, or install malware on your machine.
 
+Here are some examples.  **Don't try these!**
+
+* https://github.com/wmorgan/killergem
+* https://twitter.com/timcharper/status/26202857990
+
+Still not convinced that MacOS system ruby is a bad idea? 
+
+* https://robots.thoughtbot.com/psa-do-not-use-system-ruby
+
 If you must use Calabash with Apple's system ruby, please follow these excellent instructions to configure your ruby environment.
 
-http://developer.xamarin.com/guides/testcloud/calabash/configuring/osx/
+* http://developer.xamarin.com/guides/testcloud/calabash/configuring/osx/
 
 ## Ruby managers on MacOS
 
