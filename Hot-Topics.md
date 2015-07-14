@@ -9,7 +9,7 @@
 3. [**cucumber is not compatible with ruby 2.2.***](#3-cucumber-is-not-compatible-with-ruby-22)
 4. [**The app launches, then quits several times in rapid succession. (RunLoop::IncompatibleArchitecture)**](#4-does-not-contain-a-compatible-architecture-for-target-device-runloopincompatiblearchitecture)
 5. [**Enable Development After Upgrading Devices to 8.***](#5-enable-development-after-upgrading-devices-to-8)
-6. [**Errno::EINTR: Interrupted system call**](#6-errnoeintr-interrupted-system-call)
+6. [**Errno::EINTR: Interrupted system call AKA RunLoop::Fifo::NoReaderConfiguredError**](#6-errnoeintr-interrupted-system-call)
 
 ### 1. Xcode 6.3 cannot launch my app on iOS 8.3 Simulators [RESOLVED]
 
@@ -221,4 +221,3 @@ If your device is not enabled for development, Instruments.app will tell you to 
 ##### Example of an Ineligible Device
 
 ![image](https://cloud.githubusercontent.com/assets/466104/5046957/86613332-6c10-11e4-8c9e-798381f25505.png)
-
