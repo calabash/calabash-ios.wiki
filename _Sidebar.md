@@ -7,5 +7,6 @@
 * [[Ruby on MacOS|Ruby-on-MacOS]]
 * [[Cucumber|Cucumber]]
 * [[Managing Privacy Alerts|Managing-Privacy-Alerts:--Location-Services,-APNS,-Contacts]]
+* [[Instrumenting Your App|Instrumenting your Application for Calabash iOS]]
 * [[Deprecated API|Deprecated]]
 
