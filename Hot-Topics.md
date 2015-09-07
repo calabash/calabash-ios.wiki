@@ -4,14 +4,22 @@
 
 ## Contents
 
-1. [**Xcode 6.3 - instruments cannot launch my app on iOS 8.3 Simulators [RESOLVED]**](#1-xcode-63-cannot-launch-my-app-on-ios-83-simulators-resolved)
-2. [**NSLog output can cause apps to become unresponsive during testing.**](#2-nslog-output-can-cause-apps-to-become-unresponsive-during-testing)
-3. [**cucumber is not compatible with ruby 2.2.***](#3-cucumber-is-not-compatible-with-ruby-22)
-4. [**The app launches, then quits several times in rapid succession. (RunLoop::IncompatibleArchitecture)**](#4-does-not-contain-a-compatible-architecture-for-target-device-runloopincompatiblearchitecture)
-5. [**Enable Development After Upgrading Devices to 8.***](#5-enable-development-after-upgrading-devices-to-8)
-6. [**Errno::EINTR: Interrupted system call AKA RunLoop::Fifo::NoReaderConfiguredError**](#6-errnoeintr-interrupted-system-call)
+1. [**iOS 7.1 Simulators not supported**]()
+2. [**Xcode 6.3 - instruments cannot launch my app on iOS 8.3 Simulators [RESOLVED]**](#2-xcode-63-cannot-launch-my-app-on-ios-83-simulators-resolved)
+3. [**NSLog output can cause apps to become unresponsive during testing.**](#3-nslog-output-can-cause-apps-to-become-unresponsive-during-testing)
+4. [**cucumber is not compatible with ruby 2.2.***](#4-cucumber-is-not-compatible-with-ruby-22)
+5. [**The app launches, then quits several times in rapid succession. (RunLoop::IncompatibleArchitecture)**](#5-does-not-contain-a-compatible-architecture-for-target-device-runloopincompatiblearchitecture)
+6. [**Enable Development After Upgrading Devices to 8.***](#6-enable-development-after-upgrading-devices-to-8)
+7. [**Errno::EINTR: Interrupted system call AKA RunLoop::Fifo::NoReaderConfiguredError**](#7-errnoeintr-interrupted-system-call)
 
-### 1. Xcode 6.3 cannot launch my app on iOS 8.3 Simulators [RESOLVED]
+### 1. instruments and Instruments.app cannot launch apps on iOS 7.1 Simulators on Yosemite with Xcode 6
+
+* Reported here: [Bill L @ Stack Overflow](http://stackoverflow.com/questions/32313999/calabash-ios-not-working-with-ios-7-1-simulators)
+* Tracking this issue here: [#81](https://github.com/calabash/calabash-ios/issues/819).
+
+iOS 7.0.3 Simulators have never been supported on Yosemite.  At some point, iOS 7.1 Simulators stopped working as well.  From the stack trace, it looks like Apple has broken support for launching apps on iOS Simulators.
+
+### 2. Xcode 6.3 cannot launch my app on iOS 8.3 Simulators [RESOLVED]
 
 Starting in Xcode 6.3 instruments has been unable to launch apps that are already installed on the iOS 8.3 Simulator.
 
@@ -27,7 +35,7 @@ This issue has been resolved with run-loop 1.3.1.
 * **Xcode 6.3 instruments cannot launch an app that is already installed on iOS 8.3 Simulators** [#744](https://github.com/calabash/calabash-ios/issues/744)
 * [**Updating your run-loop version**](https://github.com/calabash/calabash-ios/wiki/B2-Updating-your-run-loop-version)
 
-### 2. NSLog output can cause apps to become unresponsive during testing.
+### 3. NSLog output can cause apps to become unresponsive during testing.
 
 If your app becomes unresponsive during testing, check your device or simulator logs for an unusual or a high volume of NSLog output.
 
@@ -76,7 +84,7 @@ $ Shell B
 $ be DEVICE_TARGET=https://denis.local:37265 DEVICE_TARGET="19xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx0d" cucumber
 ```
 
-### 3. cucumber is not compatible with ruby 2.2.*
+### 4. cucumber is not compatible with ruby 2.2.*
 
 ```
 $ be cucumber --version
@@ -102,7 +110,7 @@ gem 'calabash-cucumber', '0.12.3'
 
 The progress of ruby 2.2.0 support and cucumber is being tracked in this issue: [**ruby 2.2.0 + cucumber 1.3.18 raises undefined method `extend_world' for nil:NilClass**](https://github.com/cucumber/cucumber/issues/798)
 
-### 4. Does not contain a compatible architecture for target device (RunLoop::IncompatibleArchitecture)
+### 5. Does not contain a compatible architecture for target device (RunLoop::IncompatibleArchitecture)
 
 #### Before Calabash 0.12.0.
 
@@ -176,11 +184,11 @@ See also these two issues:
 * Launch screen appears and disappears again and again when targeting a simulator [https://github.com/calabash/calabash-ios/issues/649](#649)
 
 
-### 5. Enable Development After Upgrading Devices to 8.*
+### 6. Enable Development After Upgrading Devices to 8.*
 
 The `Settings.app > Developer` table view row disappears after updating to iOS 8.1.1 or higher.  The device will not be ready for Calabash testing until it has been _re-enabled_ for Development.  Open Xcode and navigate to the Devices window (Shift + Command + 2).  Wait for Xcode to finish copying symbols and then check the device's Settings.app for the Developer settings.
 
-### 6. Errno::EINTR: Interrupted system call
+### 7. Errno::EINTR: Interrupted system call
 
 See the discussion here:  https://github.com/calabash/run_loop/issues/35
 
