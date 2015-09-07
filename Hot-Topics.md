@@ -4,7 +4,7 @@
 
 ## Contents
 
-1. [**iOS 7.1 Simulators not supported**]()
+1. [**iOS 7.1 Simulators not supported**](#1-instruments-and-instrumentsapp-cannot-launch-apps-on-ios-71-simulators-on-yosemite-with-xcode-6)
 2. [**Xcode 6.3 - instruments cannot launch my app on iOS 8.3 Simulators [RESOLVED]**](#2-xcode-63-cannot-launch-my-app-on-ios-83-simulators-resolved)
 3. [**NSLog output can cause apps to become unresponsive during testing.**](#3-nslog-output-can-cause-apps-to-become-unresponsive-during-testing)
 4. [**cucumber is not compatible with ruby 2.2.***](#4-cucumber-is-not-compatible-with-ruby-22)
