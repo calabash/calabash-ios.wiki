@@ -4,7 +4,7 @@ We do.
 
 What is bundler?
 
-> Bundler provides a consistent environment for Ruby projects by tracking and installing the exact gems and versions that are needed. [1]
+> Bundler provides a consistent environment for Ruby projects by tracking and installing the exact gems and versions that are needed. [1](http://bundler.io/)
 
 #### Example Gemfile
 
@@ -70,3 +70,5 @@ $ be cucumber
 5. Test
 6. Commit the new Gemfile, Gemfile.lock, and calabash.framework
 ```
+
+- [1] http://bundler.io/
