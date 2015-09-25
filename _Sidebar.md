@@ -2,7 +2,7 @@
 * [[Hot Topics|Hot Topics]]
 * [[Calabash iOS Ruby API|Calabash iOS Ruby API]]
 * [[Best Practice: Use bundler|Best-Practice:-Use-Gemfile-and-bundler]]
-* [[Best Practice: Say no to sudo|Best-Practice:--Never-install-gems-with-sudo]]
+* [[Best Practice: NO sudo gem install|Best-Practice:--Never-install-gems-with-sudo]]
 * [[Updating Calabash|Updating-your-Calabash-iOS-version]]
 * [[Updating run-loop|Updating-your-run-loop-version]]
 * [[WebView API|06-WebView-Support]]
