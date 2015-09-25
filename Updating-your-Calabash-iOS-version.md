@@ -14,7 +14,7 @@ You can read more about Calabash iOS's architecture here: [An Overview of Calaba
 
 ```
 $ calabash-ios version
-0.12.3
+0.16.3
 ```
 
 ### What version of the server is embedded in my app?
@@ -35,7 +35,7 @@ You can query the executable for the version of the calabash.framework that it h
 
 ```
 $ xcrun strings path/to/MyApp-cal.app/MyApp-cal | grep -E 'CALABASH VERSION'
-0.12.3
+0.16.3
 ```
 
 ### What is the version of the calabash.framework?
@@ -46,7 +46,7 @@ The following methods will tell you what version you have _downloaded_.  It will
 
 ```
 $ calabash.framework/Resources/version
-0.12.3
+0.16.3
 ```
 
 #### Visually inspect the calabash.framework.
@@ -59,7 +59,7 @@ calabash.framework
 ├── Headers -> Versions/Current/Headers
 ├── Resources -> Versions/Current/Resources
 ├── Versions
-│ ├── 0.12.3 -> A
+│ ├── 0.16.3 -> A
 ```
 
 ### Is the gem compatible with the embedded server?
@@ -69,9 +69,9 @@ Start your app manually in the simulator or from Xcode and then launch a console
 ```
 $ calabash-ios console
 > server_version['version']
-0.12.3
+0.16.3
 > Calabash::Cucumber::MIN_SERVER_VERSION
-0.12.3
+0.16.2
 ```
 
 The `server_version['version']` must be greater than or equal ( >= ) to the `MIN_SERVER_VERSION`.
@@ -81,45 +81,50 @@ Calabash will perform a runtime check to see if the server version is compatible
 ```
 WARN: server version is not compatible with gem version
 please update your server and gem
-       gem version: '0.12.3'
-min server version: '0.12.3'
-    server version: '0.12.2'
+       gem version: '0.16.3'
+min server version: '0.16.2'
+    server version: '0.16.0'
 ```
 
 If the server version is not compatible with the gem version, follow the directions below to update your application.
 
 ### Updating Calabash iOS
 
-#### 1. Update the calabash-ios gem.
+There are 3 steps to updating Calabash iOS
 
-##### Without bundler.
+1. Update the Calabash iOS gem,
+2. Download the latest calabash.framework.
+3. Clean your Xcode project, remove stale apps, and rebuild.
+
+#### 1. Updating the Calabash iOS gem
+
+The name of the gem is 'calabash-cucumber', but we refer to it as Calabash iOS.
+
+##### Use bundler
+
+[Best Practice: Use Gemfile and bundler](https://github.com/calabash/calabash-ios/wiki/Best-Practice:-Use-Gemfile-and-bundler)
 
 ```
+# Update your Gemfile to the version of calabash-ios you want.
+1. gem 'calabash-cucumber', '>= 0.16.3', '< 2.0'
+
+# Get the latest gem versions.
+2. $ bundle update
+```
+
+##### Without bundler
+
+Not using bundler and Gemfile?  You should be.
+
+```
+$ gem update --system
+$ gem uninstall -Vax --force --no-abort-on-dependent calabash-cucumber
 $ gem install calabash-cucumber
-$ calabash-ios version
-0.12.3
 ```
 
-##### With bundler.
+##### Still installing gems with sudo?
 
-We recommend using bundler + Gemfile.  
-
-**WARNING:** If you are using `sudo` to install gems, you _should not use bundler_.  Please see [Still installing gems with sudo?](https://github.com/calabash/calabash-ios/wiki/B2-Updating-your-run-loop-version#still-installing-gems-with-sudo) for recommended alternatives.
-
-```
-# Example Gemfile.
-source 'https://rubygems.org'
-
-gem 'calabash-cucumber', '0.12.3'
-```
-
-To install with bundler:
-
-```
-$ bundle update
-$ bundle exec calabash-ios version
-0.12.3
-```
+If you are installing gems with `sudo`, you should stop.  See [Best Practice: Never install gems with sudo](https://github.com/calabash/calabash-ios/wiki/Best-Practice:--Never-install-gems-with-sudo) for alternatives and the dangers of `sudo gem install`.
 
 #### 2. Download the calabash.framework.
 
@@ -152,6 +157,7 @@ $ calabash.framework/Resources/version
     
 ##### 2. Remove your -cal.app from the simulator.
 
+* **UPDATE** This step can be skipped as of Calabash 0.16.3.
 * Reset the simulator with `$ calabash-ios sim reset`.
 * Remove the calabash targets manually through the simulator UI.
 
@@ -161,5 +167,4 @@ This must be done manually or with third-party tools.
 
 ##### 4. Rebuild and run your calabash target on a simulator.
 
-Use the methods describe above to verify the new version of the calabash server is embedded in your app.
-
+Use the methods described above to verify the new version of the calabash server is embedded in your app.
