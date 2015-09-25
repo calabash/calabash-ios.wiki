@@ -27,4 +27,4 @@ $ gem install run_loop
 
 #### Still installing gems with sudo?
 
-If you are installing gems with `sudo`, you should stop.  See [Best Practice: Never install gems with sudo](https://github.com/calabash/calabash-ios/wiki/Best-Practice:--Never-install-gems-with-sudo) for alternative and the dangers of `sudo gem install`.
+If you are installing gems with `sudo`, you should stop.  See [Best Practice: Never install gems with sudo](https://github.com/calabash/calabash-ios/wiki/Best-Practice:--Never-install-gems-with-sudo) for alternatives and the dangers of `sudo gem install`.
