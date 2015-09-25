@@ -2,7 +2,9 @@
 
 We do and you should too.
 
-What is bundler?
+If you are installing gems with `sudo`, you should stop.  See [Best Practice: Never install gems with sudo](https://github.com/calabash/calabash-ios/wiki/Best-Practice:--Never-install-gems-with-sudo) for alternative and the dangers of `sudo gem install`.
+
+#### What is bundler?
 
 > Bundler provides a consistent environment for Ruby projects by tracking and installing the exact gems and versions that are needed. [\[1\]](http://bundler.io/)
 
