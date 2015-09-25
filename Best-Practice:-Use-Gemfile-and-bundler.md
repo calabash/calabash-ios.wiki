@@ -14,13 +14,14 @@ gem 'run_loop', '>= 1.5.5', '< 2.0'
 gem 'calabash-cucumber', '>= 0.16.3'
 ```
 
-#### Update the Gemfile.lock to get the most recent versions of the gems.
+#### Update the Gemfile.lock
 
 ```
+# Install any new gems that are compatible with your Gemfile
 $ bundle update
 ```
 
-#### Execute all ruby command in the context of 'bundle exec'
+#### Use `bundle exec`
 
 ```
 $ bundle exec calabash-ios console
@@ -38,10 +39,12 @@ alias be='bundle exec'
 Then use:
 
 ```
+# load the alias (all new shells will have the alias)
+$ source ~/.bash_profile
 $ be cucumber
 ```
 
-#### Add your Gemfile and Gemfile.lock to version control
+#### Add Gemfile and Gemfile.lock to VCS 
 
 All members of your team will be working with the same gem environment.
 
