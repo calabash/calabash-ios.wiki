@@ -8,6 +8,8 @@ The Calabash iOS and Android devs use rbenv, rvm, and the method described in th
 
 The Calabash iOS toolchain is tested with rvm in Travis CI and with rbenv in Jenkins.
 
+You can find more information on this wiki page: [Ruby on MacOS](https://github.com/calabash/calabash-ios/wiki/Ruby-on-MacOS).
+
 - [1] http://bundler.io/
 - [2] http://developer.xamarin.com/guides/testcloud/calabash/osx-installation/
 - [3] https://github.com/sstephenson/rbenv
