@@ -1,10 +1,10 @@
 ## Use bundler
 
-We do.
+We do and you should too.
 
 What is bundler?
 
-> Bundler provides a consistent environment for Ruby projects by tracking and installing the exact gems and versions that are needed. [1](http://bundler.io/)
+> Bundler provides a consistent environment for Ruby projects by tracking and installing the exact gems and versions that are needed. [\[1\]](http://bundler.io/)
 
 #### Example Gemfile
 
