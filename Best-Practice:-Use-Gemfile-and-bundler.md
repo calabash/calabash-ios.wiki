@@ -21,9 +21,10 @@ gem 'calabash-cucumber', '>= 0.16.3'
 $ bundle update
 ```
 
-#### Use `bundle exec`
+#### Use *bundle exec*
 
 ```
+# Examples
 $ bundle exec calabash-ios console
 $ bundle exec calabash-ios download
 $ bundle exec calabash-ios sim reset
