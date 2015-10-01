@@ -5,6 +5,7 @@
 * [[Best Practice: Never install gems with sudo!|Best-Practice:--Never-install-gems-with-sudo]]
 * [[Updating Calabash|Updating-your-Calabash-iOS-version]]
 * [[Updating run-loop|Updating-your-run-loop-version]]
+* [[Testing on Physical Devices][Testing-on-Physical-Devices]]
 * [[WebView API|06-WebView-Support]]
 * [[Ruby on MacOS|Ruby-on-MacOS]]
 * [[Cucumber|Cucumber]]
