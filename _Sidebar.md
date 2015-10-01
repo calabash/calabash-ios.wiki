@@ -9,6 +9,7 @@
 * [[Testing on Physical Devices|Testing-on-Physical-Devices]]
 * [[Xamarin Studio|Custom-Controls-with-Xamarin-Studio,-and-Accessibility-for-Calabash-iOS]]
 * [[Calabash iOS Ruby API|Calabash iOS Ruby API]]
+* [[Query Language|Query-Language]]
 * [[WebView API|06-WebView-Support]]
 * [[Cucumber|Cucumber]]
 * [[Managing Privacy Alerts|Managing-Privacy-Alerts:--Location-Services,-APNS,-Contacts]]
