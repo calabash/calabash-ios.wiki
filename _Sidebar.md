@@ -1,5 +1,5 @@
 * [[Getting Help|Home]]
-* [[Reporting Problems](https://github.com/calabash/calabash-ios/wiki#reporting-problems)
+* [Reporting Problems](https://github.com/calabash/calabash-ios/wiki#reporting-problems)
 * [[Hot Topics|Hot Topics]]
 * [[Getting Started|Getting-Started]]
 * [[Testing on Physical Devices|Testing-on-Physical-Devices]]
