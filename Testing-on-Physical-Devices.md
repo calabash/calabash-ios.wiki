@@ -1,5 +1,12 @@
 Calabash iOS supports running tests on physical devices.
 
+We recommend that you always use a Gemfile and bundler.
+
+* [Best Practice: Use Gemfile and bundler](https://github.com/calabash/calabash-ios/wiki/Best-Practice%3A-Use-Gemfile-and-bundler)
+* [Best Practice: Never install gems with sudo](https://github.com/calabash/calabash-ios/wiki/Best-Practice:--Never-install-gems-with-sudo)
+
+These instructions assume you are following this advice.  If not, omit any `bundle exec` from the commands you find below.
+
 ### 1. Pre-flight check
 
 1. You must be using Mac with at least Yosemite installed.
