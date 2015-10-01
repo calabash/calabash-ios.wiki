@@ -6,10 +6,10 @@
 * [[Updating Calabash|Updating-your-Calabash-iOS-version]]
 * [[Updating run-loop|Updating-your-run-loop-version]]
 * [[Testing on Physical Devices|Testing-on-Physical-Devices]]
+* [[Xamarin Studio|Custom-Controls-with-Xamarin-Studio,-and-Accessibility-for-Calabash-iOS]]
 * [[WebView API|06-WebView-Support]]
 * [[Ruby on MacOS|Ruby-on-MacOS]]
 * [[Cucumber|Cucumber]]
 * [[Managing Privacy Alerts|Managing-Privacy-Alerts:--Location-Services,-APNS,-Contacts]]
 * [[Instrumenting Your App|Instrumenting your Application for Calabash iOS]]
 * [[Deprecated API|Deprecated]]
-
