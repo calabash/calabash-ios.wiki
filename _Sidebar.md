@@ -1,4 +1,5 @@
-* [[Home|Home]]
+* [[Getting Help|Home]]
+* [[Reporting Problems](https://github.com/calabash/calabash-ios/wiki#reporting-problems)
 * [[Hot Topics|Hot Topics]]
 * [[Getting Started|Getting-Started]]
 * [[Testing on Physical Devices|Testing-on-Physical-Devices]]
@@ -16,7 +17,7 @@
 * [[Calabash iOS Ruby API|Calabash iOS Ruby API]]
 * [[Query Language|Query-Language]]
 * [[WebView API|06-WebView-Support]]
-* [[Cucumber|Cucumber]]
+* [[Deprecated API|Deprecated]]
 
 #### Guides
 
@@ -24,4 +25,4 @@
 * [[Managing Privacy Alerts|Managing-Privacy-Alerts:--Location-Services,-APNS,-Contacts]]
 * [[Instrumenting Your App|Instrumenting your Application for Calabash iOS]]
 * [[Improving-Network-Stability|Improving Network Stability]]
-* [[Deprecated API|Deprecated]]
+* [[Cucumber|Cucumber]]
