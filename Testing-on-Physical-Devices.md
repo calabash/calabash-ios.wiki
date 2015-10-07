@@ -32,7 +32,7 @@ Unlike Calabash Android, Calabash iOS cannot install apps on physical devices.  
 1. Drag and drop the ipa onto the device in the Xcode Device Manager window (Command + Shift + 2).
 2. Use a third-party command-line tool like ideviceinstaller (available with homebrew).
 
-The problem most users have is that the .ipa must be signed correctly to run on your device.  Resigning is a complicated issue.  This [repo and the briar gem](https://github.com/jmoody/briar-resigning-example) might help you.  Websites that resign your app may work, but often they resign with AdHoc Distribution profiles which prohibit interaction with Xcode's instruments for security reasons.
+The problem most users have is that the .ipa must be signed correctly to run on your device.  Resigning is a complicated issue.  This [repo and the briar gem](https://github.com/jmoody/briar-resigning-example) might help you.  Websites that resign your app may work, but often they resign with an _ad hoc_ distribution profiles which prohibit interaction with Xcode's instruments for security reasons.
 
 If you are interested in fully automating your Calabash iOS on-device testing, we recommend looking at the Makefile and scripts in these repositories:
 
