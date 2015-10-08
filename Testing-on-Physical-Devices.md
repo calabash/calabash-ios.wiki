@@ -16,7 +16,8 @@ These instructions assume you are following this advice.  If not, omit any `bund
   * installed a new version of Xcode, 
   * changed the location of Xcode on your hard drive (including renaming Xcode.app),
   * installed an iOS Simulator
-  _you must restart your computer_.  That is the official word from Apple in their release notes.
+  
+_you must restart your computer_.  That is the official word from Apple in their release notes.
 
 ### 2. Configuring your device
 
