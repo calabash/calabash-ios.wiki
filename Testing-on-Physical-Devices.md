@@ -21,7 +21,7 @@ These instructions assume you are following this advice.  If not, omit any `bund
 ### 2. Configuring your device
 
 1. Make sure your computer and device are on the same WiFi network.  You can improve your network stability by [creating a WiFi network on your Mac](https://github.com/calabash/calabash-ios/wiki/Improving-Network-Stability).
-2. You device must be connected by USB.
+2. Your device must be connected by USB.
 3. Your device must enabled for development.  The fastest check is visually inspect the output of `xcrun instruments -s devices`.  If you devices appears there, it is enabled for development.  If it does not appear, then you should carefully follow [steps 3, 4, and 5 in this Hot Topic](https://github.com/calabash/calabash-ios/wiki/Hot-Topics#7-errnoeintr-interrupted-system-call).
 4. You must enable UIAutomation on your device using the switch in Settings.app > Developer > Enable UIAutomation.
 
