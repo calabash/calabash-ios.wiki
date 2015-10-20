@@ -2,14 +2,10 @@
 
 ```
 recommended => ruby 2.2   # or the most recent version
-    minimum => ruby 1.9
+    minimum => ruby 2.0
 ```
 
-_We plan on dropping ruby 1.9 support in the near future (as of Q2 of 2015)._
-
-### MacOS 10.9 and 10.10
-
-Both Yosemite and Mavericks ship with ruby 2.0 pre-installed.  We recommend you install and use a ruby manager on MacOS because Apple's version is always several steps behind the most recent version.  More importantly, by default, Apple's version requires `sudo` to install gems.
+Both Yosemite (10.10) and El Capitan (10.11) ship with ruby 2.0 pre-installed.  We recommend you install and use a _ruby manager_ on MacOS because Apple's version is always several steps behind the most recent version.  More importantly, by default, Apple's version requires `sudo` to install gems.
 
 **You should never install a gem with sudo.**
 
@@ -30,7 +26,7 @@ If you must use Calabash with Apple's system ruby, please follow these excellent
 
 ## Ruby managers on MacOS
 
-The Calabash team at Xamarin uses both .rbenv and .rvm.  We prefer .rbenv because rvm users have reported issues installing the Calabash toolchain.
+The Calabash team at Xamarin uses both rbenv and rvm.  We prefer rbenv because rvm users have reported issues installing the Calabash toolchain.
 
 ### rbenv
 
