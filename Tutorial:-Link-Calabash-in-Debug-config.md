@@ -9,7 +9,7 @@ The Calabash server contains symbols and methods that will cause any application
 
 | Starting Point | Completed | Video |
 |----------------|-----------|-------|
-| [master](https://github.com/calabash/ios-setup-examples/tree/master) | [demo/debug-config](https://github.com/calabash/ios-setup-examples/tree/demo/debug-config) | pending |
+| [master](https://github.com/calabash/ios-setup-examples/tree/master) | [demo/debug-config](https://github.com/calabash/ios-setup-examples/tree/demo/debug-config) | [screencast.com ~3 minutes](http://www.screencast.com/t/BMAZ4wJRRlTy) |
 
 
 ### Step 1. Link CFNetwork
