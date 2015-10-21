@@ -22,6 +22,7 @@
 #### Tutorials
 
 * [[Creating a -cal Target|Tutorial:--Creating-a-cal-Target]]
+* [[Calabash in Debug Config|Tutorial:-Link-Calabash-in-Debug-config]]
 
 #### Guides
 
