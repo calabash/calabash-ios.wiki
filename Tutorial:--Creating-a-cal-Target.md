@@ -108,9 +108,9 @@ Be sure to select the _-cal target_ scheme.  You can target a simulator or physi
 In your Xcode console you should see the following output - the exact content will differ by Calabash version:
 
 ```
-2015-10-21 15:44:59.627 DEBUG CalabashServer:222 | Creating the server: <LPHTTPServer: 0x7f80b3d066e0>
-2015-10-21 15:44:59.627 DEBUG CalabashServer:223 | Calabash iOS server version: CALABASH VERSION: 0.16.4
-2015-10-21 15:44:59.627 DEBUG CalabashServer:226 | App Base SDK: iphonesimulator9.0
+DEBUG CalabashServer:222 | Creating the server: <LPHTTPServer: 0x7f80b3d066e0>
+DEBUG CalabashServer:223 | Calabash iOS server version: CALABASH VERSION: 0.16.4
+DEBUG CalabashServer:226 | App Base SDK: iphonesimulator9.0
 ```
 
 
