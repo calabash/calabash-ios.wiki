@@ -21,7 +21,7 @@
 
 #### Tutorials
 
-* [[Creating -cal Target|Tutorial: Creating a cal Target]]
+* [[Creating a -cal Target|Tutorial:--Creating-a-cal-Target]]
 
 #### Guides
 
