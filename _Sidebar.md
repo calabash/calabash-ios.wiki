@@ -19,6 +19,10 @@
 * [[WebView API|06-WebView-Support]]
 * [[Deprecated API|Deprecated]]
 
+#### Tutorials
+
+* [[Creating -cal Target|Tutorial: Creating a cal Target]]
+
 #### Guides
 
 * [[Xamarin Studio|Custom-Controls-with-Xamarin-Studio,-and-Accessibility-for-Calabash-iOS]]
