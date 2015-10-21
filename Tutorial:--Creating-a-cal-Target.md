@@ -8,7 +8,7 @@ Some users like to have a physical and mental separation between their productio
 
 | Starting Point | Completed | Video |
 |----------------|-----------|-------|
-| [ios-setup-example/master](https://github.com/calabash/ios-setup-examples/tree/master) | [demo/setup-cal-target-with-framework](https://github.com/calabash/ios-setup-examples/tree/demo/setup-cal-target-with-framework) | [screencast.com ~7 minutes](http://www.screencast.com/t/jxAA9eBNbu) |
+| [master](https://github.com/calabash/ios-setup-examples/tree/master) | [demo/cal-target](https://github.com/calabash/ios-setup-examples/tree/demo/cal-target) | [screencast.com ~7 minutes](http://www.screencast.com/t/jxAA9eBNbu) |
 
 
 ### Step 1. Create the -cal Target
