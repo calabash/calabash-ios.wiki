@@ -6,8 +6,8 @@ We have written three tutorials that demonstrate how to integrate Calabash into 
 
 |Tutorial|Description|
 |--------|-----------|
-|[[Calabash Config|Tutorial:-Calabash-config]] | The calabash.framework is linked in a new Calabash Xcode Build Configuration |
 |[[Debug Config|Tutorial:-Link-Calabash-in-Debug-config]] | The linker flags of the existing Xcode Debug Build Configuration are updated to link the calabash.framework |
+|[[Calabash Config|Tutorial:-Calabash-config]] | The calabash.framework is linked in a new Calabash Xcode Build Configuration |
 |[[-cal Target|Tutorial:--Creating-a-cal-Target]] | A new application target (_-cal target) is created from your production target and the calabash.framework is linked to this new target.|
 
 The _Calabash in Debug Configuration_ is the easiest to understand, set up, and maintain.  It is not as flexible as the other two options, but if you are just starting with Calabash you probably don't need and won't miss the flexibility.
