@@ -1,5 +1,3 @@
-## Calabash Plugin for Frank
-
 As of 0.10.0, Calabash can be used a plug-in for Frank.  This is an alpha-level feature, which is our way of saying, "We haven't worked out all the kinks yet."
 
 Feedback is welcomed and encouraged!  We need your feedback to make this plug-in better.
