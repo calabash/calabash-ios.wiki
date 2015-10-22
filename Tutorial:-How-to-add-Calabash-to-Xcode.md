@@ -20,7 +20,7 @@ Don't worry about making the best choice for your app - you can also switch to a
 
 ### CocoaPods
 
-If you are not already using CocoaPods in your project, _we do not recommend that use CocoaPods to integrate Calabash into your project._  We have nothing against CocoaPods, but it is, itself, a dependency that must be managed.  As you can see from the tutorials, it is fast and easy to integrate Calabash into your Xcode project.  CocoaPods adds a layer of complexity that is not warranted in this case in our opinion.
+If you are not already using CocoaPods in your project, _we do not recommend that use CocoaPods to integrate Calabash into your project._  We have nothing against CocoaPods, but it is, itself, a dependency that must be managed.  As you can see from the tutorials, it is fast and easy to integrate Calabash into your Xcode project.  CocoaPods adds a layer of complexity that is not warranted (in our opinion).
 
 If you are already using CocoaPods in your project, you might find it easier to set up and maintain your Calabash integrate manually rather than relying on the Pod.  We don't maintain the podspec and it is often slow to be updated.  From our own experience and from user feedback we know that integrating Calabash with Xcode using CocoaPods can be painful - especially if you are trying maintain a separate _-cal target_.
 
