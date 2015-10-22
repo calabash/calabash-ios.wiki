@@ -5,7 +5,7 @@ Calabash iOS is a client/server architecture.  The client is the calabash-cucumb
 We have written three tutorials that demonstrate how to integrate Calabash into your Xcode project.
 
 |Tutorial|Description|
-|--------|-----------|
+|:--------:|-----------|
 |[[Debug Config|Tutorial:-Link-Calabash-in-Debug-config]] | Use linker flags in the Xcode Debug Build Configuration to load the calabash.framework |
 |[[Calabash Config|Tutorial:-Calabash-config]] | The calabash.framework is linked in a new Calabash Xcode Build Configuration |
 |[[-cal Target|Tutorial:--Creating-a-cal-Target]] | A new application target (_-cal target) is created from your production target and the calabash.framework is linked to this new target.|
