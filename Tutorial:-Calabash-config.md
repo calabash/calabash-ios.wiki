@@ -11,7 +11,7 @@ The Calabash server contains symbols and methods that will cause any application
 
 | Starting Point | Completed | Video |
 |----------------|-----------|-------|
-| [master](https://github.com/calabash/ios-setup-examples/tree/master) | [demo/calabash-config](https://github.com/calabash/ios-setup-examples/tree/demo/calabash-config) | pending |
+| [master](https://github.com/calabash/ios-setup-examples/tree/master) | [demo/calabash-config](https://github.com/calabash/ios-setup-examples/tree/demo/calabash-config) | [screencast.com ~5 minutes](http://www.screencast.com/t/kYszMwkF3SR) |
 
 
 ### Step 1. Create Calabash configuration
