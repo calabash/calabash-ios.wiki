@@ -1,6 +1,6 @@
 Calabash iOS is a client/server architecture.  The client is the calabash-cucumber gem.  The server is an Objective-C framework that is linked to your app.  When your app is launched, the HTTP server starts automatically.
 
-In our experience, one of the biggest hurdles to adopting and using Calabash is integrating the calabash.framework into your Xcode project.  The calabash-cucumber gem ships with a command line tool: `calabash setup`.  Unfortunately, this tool has been broken since Xcode 6.  As you can imagine, any tool that tries to edit an Xcode project file is difficult to maintain.  The `setup` tools creates the _-cal target_ mentioned below.  We've included the original `setup` instructions on this [wiki page].  However, we encourage you to take a look at the tutorials below rather than run the `setup` tool.
+In our experience, one of the biggest hurdles to adopting and using Calabash is integrating the calabash.framework into your Xcode project.  The calabash-cucumber gem ships with a command line tool: `calabash setup`.  Unfortunately, this tool has been broken since Xcode 6.  As you can imagine, any tool that tries to edit an Xcode project file is difficult to maintain.  The `setup` tools creates the _-cal target_ mentioned below.  We've included the original `setup` instructions on this [wiki page](calabash-ios-setup).  However, we encourage you to take a look at the tutorials below rather than run the `setup` tool.
 
 ### Tutorials
 
