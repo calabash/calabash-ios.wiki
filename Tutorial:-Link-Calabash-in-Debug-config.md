@@ -25,7 +25,7 @@ Create a Gemfile in the same directory as your .xcodeproj:
 ```
 source "https://rubygems.org"
 
-gem "calabash-cucubmer", ">= 0.16", "< 2.0"
+gem "calabash-cucumber", ">= 0.16", "< 2.0"
 ```
 
 Then execute the following commands in that directory:
