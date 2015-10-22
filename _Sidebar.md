@@ -21,9 +21,10 @@
 
 #### Tutorials
 
-* [[Creating a -cal Target|Tutorial:--Creating-a-cal-Target]]
-* [[Calabash in Debug Config|Tutorial:-Link-Calabash-in-Debug-config]]
-* [[Calabash Build Config|Tutorial:-Calabash-config]]
+* [[Add Calabash to Xcode|Tutorial: How to add Calabash to Xcode]] 
+** [[Calabash Config|Tutorial:-Calabash-config]]
+** [[Debug Config|Tutorial:-Link-Calabash-in-Debug-config]]
+** [[Creating a -cal Target|Tutorial:--Creating-a-cal-Target]]
 
 #### Guides
 
