@@ -47,6 +47,8 @@ caution: excluded filename not matched:  calabash.framework/.DS_Store
 
 ### 3. Link calabash.framework
 
+If your Debug configuration already links CFNetwork.framework, you can skip the "-framework" and "CFNetwork" linker flags.
+
 ![02-calabash-link](https://cloud.githubusercontent.com/assets/466104/10657848/420be6b2-7891-11e5-823a-d227e8c3054f.png "Set Other Linker Flags")
 
 ### 4. Create Calabash Scheme
