@@ -33,3 +33,4 @@
 * [[Instrumenting Your App|Instrumenting your Application for Calabash iOS]]
 * [[Improving-Network-Stability|Improving Network Stability]]
 * [[Cucumber|Cucumber]]
+* [[Calabash Plug-in for Frank|Calabash-Plug-In-for-Frank]]
