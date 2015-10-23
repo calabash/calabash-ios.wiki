@@ -7,7 +7,7 @@ Please refer to the [PUBLIC API DOCUMENTATION](http://calabashapi.xamarin.com/io
 ### `query(uiquery, *args)`
 Query returns an [array](http://www.ruby-doc.org/core-1.9.3/Array.html) of its results. The query function gives powerful query capability from your test code. You can find views and other application objects, and make assertions about them or extract data from them.
 
-The syntax for queries is really important, and described in a separate document: [Query Language](Query-syntax). 
+The syntax for queries is really important, and described in a separate document: [Query Syntax](Query-language). 
 
 Calabash iOS tries to return results that carry useable information by default. For UIView objects this includes frame, class and description:
 
