@@ -51,11 +51,13 @@ If your Debug configuration already links CFNetwork.framework, you can skip the 
 
 ![02-calabash-link](https://cloud.githubusercontent.com/assets/466104/10657848/420be6b2-7891-11e5-823a-d227e8c3054f.png "Set Other Linker Flags")
 
-These are the linker flags (exclude the "-framework CFNetwork" if your app already links CFNetwork).
+These are the linker flags:
 
 ```
 -ObjC -force_load "$(SOURCE_ROOT)/calabash.framework/calabash" -framework CFNetwork
 ```
+
+If your app already links the CFNetwork.framework, don't add "-framework CFNetwork".
 
 ### 4. Create Calabash Scheme
 
