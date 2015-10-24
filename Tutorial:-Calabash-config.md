@@ -86,6 +86,5 @@ In your Xcode console you should see the following output - the exact content wi
 ```
 DEBUG CalabashServer:222 | Creating the server: <LPHTTPServer: 0x7f80b3d066e0>
 DEBUG CalabashServer:223 | Calabash iOS server version: CALABASH VERSION: 0.16.4
-DEBUG CalabashServer:226 | App Base SDK: iphonesimulator9.0
 ```
 
