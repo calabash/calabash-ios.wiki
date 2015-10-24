@@ -22,7 +22,6 @@ The Calabash server contains symbols and methods that will cause any application
 ===
 
 ![01-calabash-config](https://cloud.githubusercontent.com/assets/466104/10657845/41fc153e-7891-11e5-805f-32516daf117c.png "Rename to Calabash")
-![02-calabash-link]
 
 ### Step 2. Download calabash.framework
 
