@@ -44,6 +44,14 @@ caution: excluded filename not matched:  calabash.framework/.DS_Store
 
 ![01-link-calabash](https://cloud.githubusercontent.com/assets/466104/10648173/3ad117d6-783d-11e5-9de0-68966c65858b.png "Step 3: Link calabash.framework")
 
+The linker flags are:
+
+```
+-ObjC -force_load "$(SOURCE_ROOT)/calabash.framework/calabash" -framework CFNetwork
+```
+
+If your app already links CFNetwork.framework, don't add "-framework CFNetwork".
+
 ### 4. Build and Run
 
 Be sure that your Scheme runs the Debug configuration.  You can target a simulator or physical device.
@@ -55,7 +63,6 @@ In your Xcode console you should see the following output - the exact content wi
 ```
 DEBUG CalabashServer:222 | Creating the server: <LPHTTPServer: 0x7f80b3d066e0>
 DEBUG CalabashServer:223 | Calabash iOS server version: CALABASH VERSION: 0.16.4
-DEBUG CalabashServer:226 | App Base SDK: iphonesimulator9.0
 ```
 
 
