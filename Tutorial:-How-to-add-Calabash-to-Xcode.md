@@ -16,7 +16,7 @@ The _Calabash Configuration_ is easy to set up and maintain.  It has the advanta
 
 The _-cal target_ setup is more difficult to set up and maintain.  This setup creates a physical and logical separation of your production app and the app that is linked with Calabash.  You might want to choose this setup if you organization has strict rules about maintaining a pristine production app.  This is setup is very flexible and offers some advantages that the other setups do not.
 
-Don't worry about making the best choice for your app - you can also switch to a different setup.  If you are just starting out or want to evaluate Calabash, use the _Calabash in Debug Configuration_.
+Don't worry about making the best choice for your app - you can always switch to a different setup.  If you are just starting out or want to evaluate Calabash, use the _Calabash in Debug Configuration_.
 
 ### CocoaPods
 
