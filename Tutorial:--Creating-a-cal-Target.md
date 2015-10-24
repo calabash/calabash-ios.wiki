@@ -68,7 +68,6 @@ If your production app does not already link the CFNetwork.framework, you must a
 
 Create a Gemfile in the same directory as your .xcodeproj:
 
-
 ```
 source "https://rubygems.org"
 
@@ -87,7 +86,6 @@ caution: excluded filename not matched:  calabash.framework/.DS_Store
 ---------------------------
 ```
 
-
 #### 4.2 Add the calabash.framework
 
 Be sure to add the calabash.framework to _no targets_.
@@ -100,6 +98,12 @@ Be sure to add the calabash.framework to _no targets_.
 
 ![13-add-calabash framework-linker-flags](https://cloud.githubusercontent.com/assets/466104/10642096/79d8bc3e-781c-11e5-915f-6ed59eab6d53.png
  "Link the calabash.framework")
+
+The linker flags are:
+
+```
+-ObjC -force_load "$(SOURCE_ROOT)/calabash.framework/calabash"
+```
 
 ### 5. Build and Run
 
