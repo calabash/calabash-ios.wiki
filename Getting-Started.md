@@ -1,3 +1,5 @@
+**UPDATE** The contents of this page are out of date.  Wed Oct 28 2015
+
 This guide gives an introduction to writing and running tests with Calabash iOS.
 
 You should have already have followed the steps in the [installation guide](https://github.com/calabash/calabash-ios) to update your Xcode project to include a -cal (calabash) scheme and application target.
