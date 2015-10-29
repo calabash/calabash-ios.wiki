@@ -4,7 +4,7 @@ This is approach as the advantage that it is easy to setup and maintain.  It als
 
 Using a Calabash Build Configuration is a happy medium between a separate -cal target and simply linking Calabash in the Debug Build Configuration.
 
-This configuration was initially suggested by Jian Fang and David Siegel in his [Do you love Calabash iOS but hat that cal target?](http://fangmobile.com/2014/05/08/do-you-love-calabash-ios-but-hate-that-cal-second-target/) blog post.  Thanks!
+This configuration was initially suggested by Jian Fang and David Siegel in his [Do you love Calabash iOS but hate that cal target?](http://fangmobile.com/2014/05/08/do-you-love-calabash-ios-but-hate-that-cal-second-target/) blog post.  Thanks!
 
 **Why load calabash.framework only in the Calabash config?**
 
