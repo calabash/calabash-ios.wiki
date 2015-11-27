@@ -28,6 +28,7 @@
 
 #### Guides
 
+* [[Changing Locale and Language|Changing-Locale-and-Language]]
 * [[Xamarin Studio|Custom-Controls-with-Xamarin-Studio,-and-Accessibility-for-Calabash-iOS]]
 * [[Managing Privacy Alerts|Managing-Privacy-Alerts:--Location-Services,-APNS,-Contacts]]
 * [[Instrumenting Your App|Instrumenting your Application for Calabash iOS]]
