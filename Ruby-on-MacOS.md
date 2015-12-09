@@ -5,28 +5,34 @@ recommended => ruby 2.2   # or the most recent version
     minimum => ruby 2.0
 ```
 
-Both Yosemite (10.10) and El Capitan (10.11) ship with ruby 2.0 pre-installed.  We recommend you install and use a _ruby manager_ on MacOS because Apple's version is always several steps behind the most recent version.  More importantly, by default, Apple's version requires `sudo` to install gems.
+Both Yosemite (10.10) and El Capitan (10.11) ship with ruby 2.0 pre-installed.  We recommend you install and use a _ruby manager_ on MacOS for several reasons:
+
+* Apple's version is always several steps behind the most recent version,
+* by default, Apple's version requires `sudo` to install gems,
+* the ruby version on your local machine should match the ruby version in CI, including the ruby version on the Xamarin Test Cloud,
+* everyone on your team should be using the same ruby version.
 
 **You should never install a gem with sudo.**
 
-During installation, a gem can execute arbitrary commands.  This means a gem installed with `sudo` could wipe your entire hard drive, upload private data to a server, or install malware on your machine.
-
-Here are some examples of malicious gems.  **Don't try these!**
+Using `sudo` is inherently dangerous.  Executing a `gem install` with `sudo` is even more dangerous because gems can execute code at install time.  This means they could erase parts of your hard drive or publish sensitive information to the internet.  Installing gems with `sudo` on MacOS can overwrite the pre-installed system gems which could cause internal MacOS and Xcode tools to fail.
 
 * https://github.com/wmorgan/killergem
 * https://twitter.com/timcharper/status/26202857990
 
-Still not convinced that MacOS system ruby is a bad idea? 
+Still not convinced?  See what others have to say:
 
 * https://robots.thoughtbot.com/psa-do-not-use-system-ruby
+* http://stackoverflow.com/questions/2119064/sudo-gem-install-or-gem-install-and-gem-locations
 
-If you must use Calabash with Apple's system ruby, please follow these excellent instructions to configure your ruby environment.
+## calabash-sandbox
 
-* http://developer.xamarin.com/guides/testcloud/calabash/configuring/osx/
+If you are getting started with ruby and Calabash, we recommend the `calabash-sandbox`; it will get you up and running with Calabash in minutes.
+
+* [calabash/install/README.md](https://github.com/calabash/install)
 
 ## Ruby managers on MacOS
 
-The Calabash team at Xamarin uses both rbenv and rvm.  We prefer rbenv because rvm users have reported issues installing the Calabash toolchain.
+The Calabash team at Xamarin uses both rbenv and rvm.
 
 ### rbenv
 
