@@ -14,6 +14,6 @@ Still not convinced?  See what others have to say:
 
 For users just getting started with ruby and Calabash, we recommend the `calabash-sandbox`:
 
-* [README.md](https://github.com/calabash/install/blob/master/README.md)
+* [calabash/install/README.md](https://github.com/calabash/install)
 
 For experienced users, we recommend a [managed ruby environment](https://github.com/calabash/calabash-ios/wiki/Ruby-on-MacOS).
