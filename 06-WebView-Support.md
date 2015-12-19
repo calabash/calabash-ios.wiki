@@ -119,8 +119,8 @@ XPath is incredibly powerful, but difficult to understand until you get the hang
 
 ```ruby
 > query("webView xpath:'//body'")
-> touch("webView xpath:'//a[contains(@id,\"internal\")]')
-> touch("webView xpath:'//span/a[contains(@id,\"faq\")]')
+> touch("webView xpath:'//a[contains(@id,\"internal\")]'")
+> touch("webView xpath:'//span/a[contains(@id,\"faq\")]'")
 ```
 
 ## JavaScript API
