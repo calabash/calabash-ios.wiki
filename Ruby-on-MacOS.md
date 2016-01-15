@@ -5,7 +5,7 @@ recommended => ruby 2.2   # or the most recent version
     minimum => ruby 2.0
 ```
 
-Both Yosemite (10.10) and El Capitan (10.11) ship with ruby 2.0 pre-installed.  We recommend you install and use a _ruby manager_ on MacOS for several reasons:
+We recommend you install and use a _ruby manager_ on MacOS for several reasons:
 
 * Apple's version is always several steps behind the most recent version,
 * by default, Apple's version requires `sudo` to install gems,
