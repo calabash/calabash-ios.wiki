@@ -2,8 +2,12 @@
 
 This guide gives an introduction to writing and running tests with Calabash iOS.
 
-This guide expects that you are using a managed ruby like (e.g. rbenv, rvm) or the [Calabash Ruby Sandbox](https://github.com/calabash/install).
+This guide expects that you are using a managed Ruby (_e.g._ rbenv, rvm) or the Calabash Sandbox.
 
+* [Ruby on MacOS](https://github.com/calabash/calabash-ios/wiki/Ruby-on-MacOS)
+* [Calabash Sandbox](https://github.com/calabash/install)
+
+Calabash iOS requires Ruby >= 2.0 and Xcode >= 6.0.1.  The latest release of both are preferred.
 
 ## Exploring the app (or the sample project).
 
