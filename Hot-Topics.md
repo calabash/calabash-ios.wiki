@@ -206,6 +206,7 @@ You can see this error if:
 ***
 
 To work around issue 2, either rebuild the app using a developer provisioning profile via Xcode, or resign the app using a developer certificate / provisioning profile. See [Apple Developer](https://developer.apple.com) for more information. 
+
 To work-around 4, 5, and 6, you can try plugging the problem device into another Mac that is running Yosemite and the latest (non-beta) version of Xcode.
 
 ##### Requesting Feedback
