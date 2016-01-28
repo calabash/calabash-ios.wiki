@@ -197,14 +197,16 @@ See the discussion here:  https://github.com/calabash/run_loop/issues/35
 You can see this error if:
 
 1. The bundle identifier is incorrect.
-2. The device is not enabled for UIAutomation.  Starting in iOS 8, you must enable UIAutomation on the device using the switch in Settings.app > Developer > Enable UIAutomation.
-3. The device is not enabled for development.  We have observed that devices can change from enabled to disabled for development when migrating from iOS 7 to iOS 8 and between iOS 8 betas. The best practice is to restart the device after migrating. See instructions below for verifying that your device is enabled using the Instruments.app.
-4. The device should appear in Xcode's Devices window (Shift + Command + 2) without a yellow warning.
-5. The device must appear in Xcode's Scheme > Target device list as eligible.   See below for a screenshot.
+2. The app was not signed with a developer certificate. 
+3. The device is not enabled for UIAutomation.  Starting in iOS 8, you must enable UIAutomation on the device using the switch in Settings.app > Developer > Enable UIAutomation.
+4. The device is not enabled for development.  We have observed that devices can change from enabled to disabled for development when migrating from iOS 7 to iOS 8 and between iOS 8 betas. The best practice is to restart the device after migrating. See instructions below for verifying that your device is enabled using the Instruments.app.
+5. The device should appear in Xcode's Devices window (Shift + Command + 2) without a yellow warning.
+6. The device must appear in Xcode's Scheme > Target device list as eligible.   See below for a screenshot.
 
 ***
 
-To work-around 3, 4, and 5, you can try plugging the problem device into another Mac that is running Yosemite and the latest (non-beta) version of Xcode.
+To work around issue 2, either rebuild the app using a developer provisioning profile via Xcode, or resign the app using a developer certificate / provisioning profile. See [Apple Developer](https://developer.apple.com) for more information. 
+To work-around 4, 5, and 6, you can try plugging the problem device into another Mac that is running Yosemite and the latest (non-beta) version of Xcode.
 
 ##### Requesting Feedback
 
