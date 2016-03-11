@@ -7,7 +7,7 @@
 |  [Calabash iOS API](http://calabashapi.xamarin.com/ios) | Browse the Calabash iOS public API.  | 
 | [Google Group](https://groups.google.com/forum/?fromgroups#!forum/calabash-ios) and [Stack Overflow](http://stackoverflow.com/questions/tagged/calabash) | Ask questions and get answers on the Google Group or Stack Overflow. |
 | [Calabash iOS GitHub Issues](https://github.com/calabash/calabash-ios/issues) | Request features and report bugs on GitHub.|
-| [IRC #calabash-ios](http://webchat.freenode.net/?channels=calabash-ios) | Discuss Calabash topics with other Calabash users. |
+| [Gitter #calabash0x](https://gitter.im/calabash/calabash0x?utm_source=share-link&utm_medium=link&utm_campaign=share-link) | Discuss Calabash topics with other Calabash users. |
 
 ***
 
