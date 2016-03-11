@@ -2,8 +2,6 @@ These functions, methods, constants, and cucumber steps have been deprecated and
 
 Deprecated `ENV` variables are usually supported for a couple of versions for backward compatibility, but once they appear in this list, their days are numbered.
 
-To suppress deprecated warnings set `ENV['CALABASH_NO_DEPRECATION']=1`.  This is _not_ recommended.
-
 * since 0.9.131 `query_all` - use `query("view all")` - see [Query Syntax](https://github.com/calabash/calabash-ios/wiki/05-Query-syntax)
 * since 0.9.145 `set_text`  - use `keyboard_enter_text` or (sparingly) `clear_text`
 * since 0.9.151 `When I clear "some text field"` - no replacement
@@ -27,3 +25,11 @@ To suppress deprecated warnings set `ENV['CALABASH_NO_DEPRECATION']=1`.  This is
 * since 0.10.0 `xcode_bin_dir` - not replaced.
 * since 0.11.1 `Calabash::Device#screen_size` - Use `#screen_dimensions` instead.
 * since 0.13.1 `Calabash::Device iphone_4in attribute` - Call `iphone_4in?` instead.
+* since 0.18.2 `Calabash::Cucumber::Launcher`
+  - TCC.db methods
+  - detect_device_from_args
+  - detect_app_bundle_from_args
+  - info_plist_from_bundle_path
+  - info_plist_as_hash
+  - detect_bundle_id
+  - device_env
