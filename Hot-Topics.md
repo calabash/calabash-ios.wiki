@@ -5,12 +5,8 @@
 ## Contents
 
 1. [**iOS 7.1 Simulators not supported**](#1-instruments-and-instrumentsapp-cannot-launch-apps-on-ios-71-simulators-on-yosemite-with-xcode-6)
-2. [**Xcode 6.3 - instruments cannot launch my app on iOS 8.3 Simulators [RESOLVED]**](#2-xcode-63-cannot-launch-my-app-on-ios-83-simulators-resolved)
-3. [**NSLog output can cause apps to become unresponsive during testing.**](#3-nslog-output-can-cause-apps-to-become-unresponsive-during-testing)
-4. [**cucumber is not compatible with ruby 2.2.***](#4-cucumber-is-not-compatible-with-ruby-22)
-5. [**The app launches, then quits several times in rapid succession. (RunLoop::IncompatibleArchitecture)**](#5-does-not-contain-a-compatible-architecture-for-target-device-runloopincompatiblearchitecture)
-6. [**Enable Development After Upgrading Devices to 8.***](#6-enable-development-after-upgrading-devices-to-8)
-7. [**Errno::EINTR: Interrupted system call AKA RunLoop::Fifo::NoReaderConfiguredError**](#7-errnoeintr-interrupted-system-call)
+2. [**NSLog output can cause apps to become unresponsive during testing.**](#2-nslog-output-can-cause-apps-to-become-unresponsive-during-testing)
+3. [**Errno::EINTR: Interrupted system call AKA RunLoop::Fifo::NoReaderConfiguredError**](#3-errnoeintr-interrupted-system-call)
 
 ### 1. instruments and Instruments.app cannot launch apps on iOS 7.1 Simulators on Yosemite with Xcode 6
 
@@ -19,23 +15,9 @@
 
 iOS 7.0.3 Simulators have never been supported on Yosemite.  At some point, iOS 7.1 Simulators stopped working as well.  From the stack trace, it looks like Apple has broken support for launching apps on iOS Simulators.
 
-### 2. Xcode 6.3 cannot launch my app on iOS 8.3 Simulators [RESOLVED]
+iOS 7 Simulators are not supported on El Cap.
 
-Starting in Xcode 6.3 instruments has been unable to launch apps that are already installed on the iOS 8.3 Simulator.
-
-```
-Waiting for device to boot...
-Instruments Trace Error : Target failed to run: The operation couldn’t be completed. 
-(FBSOpenApplicationErrorDomain error 8.) : Failed to launch process with bundle identifier
-'com.lesspainful.example.LPSimpleExample-cal'
-```
-
-This issue has been resolved with run-loop 1.3.1.
-
-* **Xcode 6.3 instruments cannot launch an app that is already installed on iOS 8.3 Simulators** [#744](https://github.com/calabash/calabash-ios/issues/744)
-* [**Updating your run-loop version**](https://github.com/calabash/calabash-ios/wiki/B2-Updating-your-run-loop-version)
-
-### 3. NSLog output can cause apps to become unresponsive during testing.
+### 2. NSLog output can cause apps to become unresponsive during testing.
 
 If your app becomes unresponsive during testing, check your device or simulator logs for an unusual or a high volume of NSLog output.
 
@@ -84,111 +66,7 @@ $ Shell B
 $ be DEVICE_TARGET=https://denis.local:37265 DEVICE_TARGET="19xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx0d" cucumber
 ```
 
-### 4. cucumber is not compatible with ruby 2.2.*
-
-```
-$ be cucumber --version
-1.3.18
-$ be cucumber -p ios
-Using the ios, ios_common, common, ios_tags and ios_requires profiles...
-@test @wip
-Feature: My Awesome Feature
-
-  Background: I am logged in and looking at the home page # features/awesome.feature:5
-undefined method `extend_world' for nil:NilClass (NoMethodError)
-```
-
-You can downgrade to ruby <= 2.1.* or include 'minitest' in your Gemfile.
-
-```
-### Sample Gemfile
-source 'https://rubygems.org'
-
-gem 'minitest'
-gem 'calabash-cucumber', '0.12.3'
-```
-
-The progress of ruby 2.2.0 support and cucumber is being tracked in this issue: [**ruby 2.2.0 + cucumber 1.3.18 raises undefined method `extend_world' for nil:NilClass**](https://github.com/cucumber/cucumber/issues/798)
-
-### 5. Does not contain a compatible architecture for target device (RunLoop::IncompatibleArchitecture)
-
-#### Before Calabash 0.12.0.
-
-**When targeting a Simulator, the app launches, then quits several times in rapid succession.**
-
-The problem is that the binary in incompatible with the simulator version.
-
-For example, if you build an app iPhone 6 Simulator it will contain an x86_64 instruction slice.  You can install this binary on an iPhone 4s simulator, but it will not launch because the iPhone 4s Simulator because that simulator requires an i386 instruction set.   Simply put, you must build an app that is compatible for the simulator you are targeting.
-
-Here are some steps you can take to solve this problem.
-
-Make sure you have the latest version of calabash and the latest version of the framework. [1]  If you are not using bundler already, now would be a good time to start. [2]
-
-**UPDATE** Calabash 0.12.0 will raise an error if the .app is incompatible for the target simulator.
-
-##### Clear the Simulator Content & Settings.
-
-```
-# Resets _all_ the simulators
-$ bundle exec calabash-ios sim reset
-```
-
-##### Building Compatible Binaries:  xcodebuild
-
-Here is an example of a `xcodebuild` command that will build an .app that is compatible for all simulators.[3][4]
-
-```
-xcrun xcodebuild \
-    -SYMROOT=build \
-    -derivedDataPath build \
-    ARCHS="i386 x86_64" \
-    VALID_ARCHS="i386 x86_64" \
-    ONLY_ACTIVE_ARCH=NO \
-    -project ./path/to/your/.xcproject directory \
-    -scheme "The Name of your Calabash Scheme" \
-    -sdk iphonesimulator \
-    -configuration DEBUG \
-    clean build
-```
-
-The .app can be found in this directory: "./build/Build/Products/Debug-iphonesimulator/YourApp.app"  Use this path as your APP path. [5]
-
-```
-$ export APP="./build/Build/Products/Debug-iphonesimulator/YourApp.app"
-$ bundle exec cucumber 
-```
-
-##### Building Compatible Binaries:  Xcode
-
-Adjust the build settings of your Calabash target to always build a compatible binary.
-
-*** 
-![2014-12-12_12-52-47](https://cloud.githubusercontent.com/assets/466104/5411185/08d64084-81fe-11e4-8f51-64aa2bd92391.png)
-***
-
-
-##### Links
-
-- [1] [Updating Calabash](https://github.com/calabash/calabash-ios/wiki/B1-Updating-your-Calabash-iOS-version)
-- [2] [Why use bundler?](https://github.com/calabash/calabash-ios/wiki/B2-Updating-your-run-loop-version)
-- [3] [Animated Happiness Build Script](https://github.com/jmoody/animated-happiness/blob/master/chou/build-sim-cal.sh)
-- [4] [Briar iOS Example Build Script](https://github.com/jmoody/briar-ios-example/blob/master/Briar/sim-prepare.sh)
-- [5] [APP and APP_BUNDLE_PATH API docs](http://calabashapi.xamarin.com/ios/file.ENVIRONMENT_VARIABLES.html#APP_and_APP_BUNDLE_PATH)
-- Link to Gist - https://gist.github.com/jmoody/7543629290b7e192a261
-
-***
-
-See also these two issues:
-
-* When targeting a Simulator, the app launches every second in a loop [https://github.com/calabash/calabash-ios/issues/645](#645)
-* Launch screen appears and disappears again and again when targeting a simulator [https://github.com/calabash/calabash-ios/issues/649](#649)
-
-
-### 6. Enable Development After Upgrading Devices to 8.*
-
-The `Settings.app > Developer` table view row disappears after updating to iOS 8.1.1 or higher.  The device will not be ready for Calabash testing until it has been _re-enabled_ for Development.  Open Xcode and navigate to the Devices window (Shift + Command + 2).  Wait for Xcode to finish copying symbols and then check the device's Settings.app for the Developer settings.
-
-### 7. Errno::EINTR: Interrupted system call
+### 3. Errno::EINTR: Interrupted system call
 
 See the discussion here:  https://github.com/calabash/run_loop/issues/35
 
