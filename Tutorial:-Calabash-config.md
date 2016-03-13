@@ -8,7 +8,7 @@ This configuration was initially suggested by Jian Fang and David Siegel in his 
 
 **Why load calabash.framework only in the Calabash config?**
 
-The Calabash server contains symbols and methods that will cause any application that links to it to _be rejected from the AppStore_.  By default, applications are archived for the App Store (and for distribution to beta testers) using a Release configuration.  By only linking the calabash.framework in the Debug configuration will ensure that you never accidently submit an application that has the Calabash server linked.
+The Calabash server contains symbols and methods that will cause any application that links to it to _be rejected from the App Store_.  By default, applications are archived for the App Store (and for distribution to beta testers) using a Release configuration.  By only linking the calabash.framework in the Debug configuration will ensure that you never accidently submit an application that has the Calabash server linked.
 
 | Starting Point | Completed | Video |
 |----------------|-----------|-------|
