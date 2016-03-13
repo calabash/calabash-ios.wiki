@@ -1,6 +1,6 @@
-This tutorial demonstrates how add the calabash.framework to your existing production app by creating a new Calabash Xcode Build Configuration.  Linking the calabash.framework will start the Calabash iOS server when the Calabash version your app is launched.
+This tutorial demonstrates how to add the calabash.framework to your existing production app by creating a new Calabash Xcode Build Configuration.  Linking the calabash.framework will start the Calabash iOS server when the Calabash version of your app is launched.
 
-This is approach as the advantage that it is easy to setup and maintain.  It also has the advantage of allowing you to set up Preprocessor Compiler Macros _for the Calabash builds only_.  Preprocessor macros allow you to add `#ifdef` statements to conditionally include or exclude blocks of code.
+This approach has the advantage that it is easy to setup and maintain.  It also has the advantage of allowing you to set up Preprocessor Compiler Macros _for the Calabash builds only_.  Preprocessor macros allow you to add `#ifdef` statements to conditionally include or exclude blocks of code.
 
 Using a Calabash Build Configuration is a happy medium between a separate -cal target and simply linking Calabash in the Debug Build Configuration.
 
