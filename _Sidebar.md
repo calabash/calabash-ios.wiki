@@ -35,4 +35,4 @@
 * [[Instrumenting Your App|Instrumenting your Application for Calabash iOS]]
 * [[Improving-Network-Stability|Improving Network Stability]]
 * [[Cucumber|Cucumber]]
-* [[Calabash Plug-in for Frank|Calabash-Plug-In-for-Frank]]
+* [Xcode 7 Code Coverage](http://teresap.github.io/2016/03/17/code-coverage-with-calabash)
