@@ -1,3 +1,7 @@
+***FRANK SUPPORT WILL BE DROPPED IN 0.19.0***
+
+The content on this page is out of date.
+
 As of 0.10.0, Calabash can be used a plug-in for Frank.  This is an alpha-level feature, which is our way of saying, "We haven't worked out all the kinks yet."
 
 Feedback is welcomed and encouraged!  We need your feedback to make this plug-in better.
