@@ -5,7 +5,6 @@ There are four APIs for interacting with and inspecting web views.
 * [CSS](#css-api)
 * [XPATH](#xpath-api)
 * [JavaScript](#javascript-api)
-* [marked (free text matching)](#marked-api)
 
 We have a nice sample project that highlights each of these APIs with cucumbers.
 
@@ -157,7 +156,11 @@ Unlike the css, path, and marked APIs - JavaScript can be evaluated on elements 
 => ["Latest Heart Transplant Techniques"]
 ```
 
-## Marked API
+## Deprecated APIs
+
+Starting in 0.19.0, this API has been removed.
+
+### Marked API
 
 This is a free text matcher.  
 
