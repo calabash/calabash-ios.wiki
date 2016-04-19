@@ -158,7 +158,7 @@ Unlike the css, path, and marked APIs - JavaScript can be evaluated on elements 
 
 ## Deprecated APIs
 
-Starting in 0.19.0, this API has been removed.
+Starting in 0.19.0, these API have been removed.
 
 ### Marked API
 
