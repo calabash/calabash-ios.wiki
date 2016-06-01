@@ -1,5 +1,3 @@
-**UPDATE** The contents of this page are out of date.  **Wed Oct 28 2015**
-
 This guide gives an introduction to writing and running tests with Calabash iOS.
 
 This guide expects that you are using a managed Ruby (_e.g._ rbenv, rvm) or the Calabash Sandbox.
@@ -15,12 +13,16 @@ From Xcode, start your app with the -cal scheme in iOS simulator.
 
 ### Run it
 
-In Xcode, select the -cal scheme and do CMD-R to run. 
+In Xcode, select the -cal scheme (or similar) and do CMD-R to run. 
 Look at the log output and verify that you see:
 
-    LPSimpleExample[11298:13703] HTTPServer: Started HTTP server on port 37265
+    DEBUG CalabashServer:242 | Creating the server: <LPHTTPServer: 0xdeadbeef5480>
+    DEBUG CalabashServer:243 | Calabash iOS server version: CALABASH VERSION: 0.19.1
+    DEBUG CalabashServer:246 | App Base SDK: iphonesimulator9.3
+    DEBUG CalabashServer:278 | IPHONE_SIMULATOR_ROOT: /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator.sdk
+    DEBUG CalabashServer:264 | Calabash iOS server is listening on: 10.0.0.13 port 37265
 
-If that message is there, you're good to go.
+If those messages are there, you're good to go.
 
 ### Setup testing.
 
