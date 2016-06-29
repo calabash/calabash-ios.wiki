@@ -1,6 +1,6 @@
 This tutorial demonstrates how add the calabash.framework to your existing production app, but only when building the Debug configuration.  Linking the calabash.framework will start the Calabash iOS server when the Debug version of your app is launched.
 
-This is approach as the advantage that it is extremely easy to setup and maintain.  There are a few things that make this approach unattractive.  The Calabash iOS server requires the CFNetwork.framework.  If your production app does not already link the CFNetwork.framework, this approach might not be for you.  Linking the calabash.framework to the Debug mode means that the Calabash iOS server will start every time you launch the app.  This might interfere with the normal behavior of your app.  In practice, we haven't seen any interference, but we think it is worth mentioning.
+This is approach has the advantage that it is extremely easy to setup and maintain.  There are a few things that make this approach unattractive.  The Calabash iOS server requires the CFNetwork.framework.  If your production app does not already link the CFNetwork.framework, this approach might not be for you.  Linking the calabash.framework to the Debug mode means that the Calabash iOS server will start every time you launch the app.  This might interfere with the normal behavior of your app.  In practice, we haven't seen any interference, but we think it is worth mentioning.
 
 
 **Why load calabash.framework only in the Debug config?**
