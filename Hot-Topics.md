@@ -4,69 +4,12 @@
 
 ## Contents
 
-1. [**iOS 7.1 Simulators not supported**](#1-instruments-and-instrumentsapp-cannot-launch-apps-on-ios-71-simulators-on-yosemite-with-xcode-6)
-2. [**NSLog output can cause apps to become unresponsive during testing.**](#2-nslog-output-can-cause-apps-to-become-unresponsive-during-testing)
-3. [**Errno::EINTR: Interrupted system call AKA RunLoop::Fifo::NoReaderConfiguredError**](#3-errnoeintr-interrupted-system-call)
+* [DeviceAgent Topics](https://github.com/calabash/calabash-ios/wiki/DeviceAgent)
+* **Errno::EINTR: Interrupted system call AKA RunLoop::Fifo::NoReaderConfiguredError** (Xcode < 8 only)
 
-### 1. instruments and Instruments.app cannot launch apps on iOS 7.1 Simulators on Yosemite with Xcode 6
+### Errno::EINTR: Interrupted system call
 
-* Reported here: [Bill L @ Stack Overflow](http://stackoverflow.com/questions/32313999/calabash-ios-not-working-with-ios-7-1-simulators)
-* Tracking this issue here: [#81](https://github.com/calabash/calabash-ios/issues/819).
-
-iOS 7.0.3 Simulators have never been supported on Yosemite.  At some point, iOS 7.1 Simulators stopped working as well.  From the stack trace, it looks like Apple has broken support for launching apps on iOS Simulators.
-
-iOS 7 Simulators are not supported on El Cap.
-
-### 2. NSLog output can cause apps to become unresponsive during testing.
-
-If your app becomes unresponsive during testing, check your device or simulator logs for an unusual or a high volume of NSLog output.
-
-It has been demonstrated that a spike in NSLog output can cause the UIAutomation API to become unresponsive.  This has been reproduced using the Instruments.app _with applications that are not linked with the calabash.framework_.  This is an Apple bug.
-
-#### Viewing Simulator Logs
-
-```
-# Shell A
-$ xcrun instruments -s devices
-<snip>
-iPhone 5s (8.1 Simulator) [08B232DB-82B9-43F0-85EA-D769D5697306]
-<snip>
-$ tail -f ~/Library/Logs/CoreSimulator/08B232DB-82B9-43F0-85EA-D769D5697306/system.log
-
-# Shell B
-$ be DEVICE_TARGET="iPhone 5s (8.1 Simulator)" cucumber
-```
-
-#### Viewing Device Logs
-
-You can view device logs from Xcode.
-
-1. Open Xcode and use Command + Shift + 2 to show the Devices window.
-
-====
-
-![2015-02-04_20-43-56](https://cloud.githubusercontent.com/assets/466104/6049416/7846e304-acb7-11e4-93a9-a6b35fc8c3c2.png)
-
-====
-
-You can also tail device logs with `idevicesyslog`.  **NOTE:** We do not maintain the ideviceinstaller, libimobiledevice, or homebrew tools.  This is third-party software.  If you have issues with these tools, you are on your own.  **Please do not report problems with these tools on the Calabash channels.**
-
-```
-# Install with homebrew.
-$ brew install ideviceinstaller
-$ xcrun instruments -s devices
-<snip>
-denis (8.1) [19xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx0d]
-<snip>
-
-# Shell A
-$ idevicesyslog -u 19xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx0d
-
-$ Shell B
-$ be DEVICE_TARGET=https://denis.local:37265 DEVICE_TARGET="19xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx0d" cucumber
-```
-
-### 3. Errno::EINTR: Interrupted system call
+The problem appears on Xcode < 8.
 
 See the discussion here:  https://github.com/calabash/run_loop/issues/35
 
