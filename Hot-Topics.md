@@ -5,7 +5,7 @@
 ## Contents
 
 * [DeviceAgent Topics](https://github.com/calabash/calabash-ios/wiki/DeviceAgent)
-* **Errno::EINTR: Interrupted system call AKA RunLoop::Fifo::NoReaderConfiguredError** (Xcode < 8 only)
+* **Errno::EINTR: Interrupted system call AKA RunLoop::Fifo::NoReaderConfiguredError**
 
 ### Errno::EINTR: Interrupted system call
 
