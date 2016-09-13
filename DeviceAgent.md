@@ -1,37 +1,33 @@
 ## DeviceAgent
 
-Apple has removed UIAutomation from Xcode 8. Our replacement for UIAutomation
-is DeviceAgent. DeviceAgent is based on Apple's XCUITest framework.
+Apple has removed UIAutomation from Xcode 8. Our replacement for UIAutomation is DeviceAgent. DeviceAgent is based on Apple's XCUITest framework.
 
-Our goal for this transition is 100% backward compatibility with
-UIAutomation.  We think we are close, but we need your help to discover
-what is missing.  Since UIAutomation is not available, all `uia_*` calls
-now raise an error when tests are run with DeviceAgent.  The text of the
-error will have workarounds and examples to help you transition your
-tests.  When you find something you cannot do with DeviceAgent, please
-create a GitHub issue.
+Our goal for this transition is 100% backward compatibility with UIAutomation.  We think we are close, but we need your help to discover what is missing.  Since UIAutomation is not available, all `uia_*` calls now raise an error when tests are run with DeviceAgent.  The text of the error will have workarounds and examples to help you transition your tests.  Please read the error message and try the suggested replacements.  When you find something you cannot do with DeviceAgent, please create a GitHub issue.
 
-### CODE\_SIGN\_IDENTITY
+### Physical Device Testing
 
-Testing on physical devices now has an additional requirement:
-code signing.
+Testing on physical devices now has an additional requirement: code signing.
+
+You must provide a valid code signing identity.
 
 ```
 # Find the valid code signing identities
 $ xcrun security find-identity -v -p codesigning
   1) 18<snip>84 "iPhone Developer: Your Name (ABCDEF1234)"
   2) 23<snip>33 "iPhone Distribution: Your Company Name (A1B2C3D4EF)"
-  3) 38<snip>11 "iPhone Developer: Your Colleage (1234ABCDEF)"
+  3) 38<snip>11 "iPhone Developer: Your Colleague (1234ABCDEF)"
 
 # Chose an "iPhone Developer" certificate.
-
 $ CODE_SIGN_IDENTITY="iPhone Developer: Your Name (ABCDEF1234)" \
    DEVICE_TARGET=< udid | name> \
    DEVICE_ENDPOINT=http://< ip >:37265 \
    bundle exec cucumber
 ```
 
-## UIA replacements
+We have plans to relax this requirement soon.
+
+
+## Replacements for UIA Methods
 
 If you cannot find an equivalent DeviceAgent workaround, please create an issue and include:
 
