@@ -75,6 +75,27 @@ If you want swipes and flicks that work for both UIAutomation and DeviceAgent, w
 | [pan_coordinates](http://calabashapi.xamarin.com/ios/Calabash/Cucumber/Core.html#pan_coordinates-instance_method) | [pan.feature](https://github.com/calabash/calabash-ios/blob/develop/calabash-cucumber/test/cucumber/features/pan.feature) | [pan.rb](https://github.com/calabash/calabash-ios/blob/develop/calabash-cucumber/test/cucumber/features/steps/pan.rb) | See also [pan](http://calabashapi.xamarin.com/ios/Calabash/Cucumber/Core.html#pan-instance_method) |
 
 
+## When should I use the new DeviceAgent methods?
+
+`DeviceAgent#query` is _not_ a substitute for `Core#query`.
+
+You should use the new DeviceAgent _only_ when a regular `Core#query` or `Core` gesture does not work.
+
+In many apps, the view hierarchy is completely opaque (invisible) to DeviceAgent.  
+
+The obvious exceptions are views that are presented _for your application_ by the operating system or views that are presented by SpringBoard.  Some examples are Mail Compose View, Photo Roll, and Health Kit views.  These views are _not_ visible to the Calabash Server, but are visible to DeviceAgent.
+
+## Why does DeviceAgent#query return no views?
+
+DeviceAgent is based on XCUITest.  In our testing, we found that XCUITest itself could not automate many apps because it could not identify individual views - the whole app appears to XCUITest as a single view.  The other reason DeviceAgent#query might not return any views is that XCUITest does not return the correct _visibility_ information about an element.  You can try to use `DeviceAgent#query` with the `all: true` option.
+
+## What should I do if Core#query and DeviceAgent#query fail?
+
+You should create a GitHub issue.
+
+1. At a high level, what you are trying to do.
+2. Provide a screenshot of the view.   
+
 ## Replacements for UIA Methods
 
 If you cannot find an equivalent DeviceAgent workaround, please create an issue and include:
