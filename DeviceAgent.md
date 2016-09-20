@@ -26,6 +26,54 @@ $ CODE_SIGN_IDENTITY="iPhone Developer: Your Name (ABCDEF1234)" \
 
 We have plans to relax this requirement soon.
 
+## Swipe and Flick
+
+The behavior of the swipe and flick gestures will be different.
+
+#### Flick
+
+```
+Scenario: Flick to Go Back in UINavigationController
+And I am looking at the Scrollplications page
+When I full-screen flick to go back, I see the Pan menu
+But flick to go back does not work with DeviceAgent
+```
+
+The example above demonstrates that flick gesture has different behaviors with the same arguments depending on whether the gesture is performed with UIAutomation or with DeviceAgent.  The reverse is also true:  a flick-to-go-back that works with DeviceAgent will not work with UIAutomation.
+
+```
+# Flick to go back
+if uia_available?
+  flick( < arguments that work for UIA > )
+else
+  flick( < arguments that work for DeviceAgent > )
+end
+```
+
+#### Swipe
+
+The behavior of swipe is fairly uniform.
+
+```
+Scenario: Full Screen Pan
+And I am looking at the Pan Palette page
+Then I can swipe to go back to the Pan menu
+```
+
+There is probably a set of arguments for swipe that has the same behavior under UIAutomation and DeviceAgent - you will have to experiment to find the right arguments.
+
+#### Pan
+
+If you want swipes and flicks that work for both UIAutomation and DeviceAgent, we recommend trying `pan` and `pan_coordinates`.
+
+#### Examples and Documentation
+
+| API Doc | Feature | Steps | Comments |
+| ------------ |---------------|---------------|---------------|
+| [flick](http://calabashapi.xamarin.com/ios/Calabash/Cucumber/Core.html#flick-instance_method) | [flick.feature](https://github.com/calabash/calabash-ios/blob/develop/calabash-cucumber/test/cucumber/features/flick.feature) | [flick.rb](https://github.com/calabash/calabash-ios/blob/develop/calabash-cucumber/test/cucumber/features/steps/flick.rb) | Use swipe or pan whenever possible.|
+| [swipe](http://calabashapi.xamarin.com/ios/Calabash/Cucumber/Core.html#swipe-instance_method) | [swipe.feature](https://github.com/calabash/calabash-ios/blob/develop/calabash-cucumber/test/cucumber/features/swipe.feature) | [swipe.rb](https://github.com/calabash/calabash-ios/blob/develop/calabash-cucumber/test/cucumber/features/steps/swipe.rb) | DeviceAgent ignores the "swipe-delta" option|
+| [pan_coordinates](http://calabashapi.xamarin.com/ios/Calabash/Cucumber/Core.html#pan_coordinates-instance_method) | [pan.feature](https://github.com/calabash/calabash-ios/blob/develop/calabash-cucumber/test/cucumber/features/pan.feature) | [pan.rb](https://github.com/calabash/calabash-ios/blob/develop/calabash-cucumber/test/cucumber/features/steps/pan.rb) | See also [pan](http://calabashapi.xamarin.com/ios/Calabash/Cucumber/Core.html#pan-instance_method) |
+
 
 ## Replacements for UIA Methods
 
