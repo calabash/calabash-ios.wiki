@@ -20,7 +20,7 @@ $ xcrun security find-identity -v -p codesigning
 # Chose an "iPhone Developer" certificate.
 $ CODE_SIGN_IDENTITY="iPhone Developer: Your Name (ABCDEF1234)" \
    DEVICE_TARGET=< device udid > \
-   DEVICE_ENDPOINT=http://< ip >:37265 \
+   DEVICE_ENDPOINT=http://< device ip >:37265 \
    bundle exec cucumber
 ```
 
