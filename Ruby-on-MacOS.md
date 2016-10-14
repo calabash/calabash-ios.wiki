@@ -1,15 +1,15 @@
 ## Ruby Versions
 
 ```
-recommended => ruby 2.2   # or the most recent version
-    minimum => ruby 2.0
+recommended => ruby 2.3.1   # or the most recent stable version
+    minimum => ruby 2.2
 ```
 
-We recommend you install and use a _ruby manager_ on MacOS for several reasons:
+**We no longer support running with Apple's system ruby.**
 
-* Apple's version is always several steps behind the most recent version,
+* Apple's ruby and `gem` binary is always several versions behind the most recent version,
 * by default, Apple's version requires `sudo` to install gems,
-* the ruby version on your local machine should match the ruby version in CI, including the ruby version on the Xamarin Test Cloud,
+* the ruby version on your local machine should match the ruby version in CI, including the ruby version on the Xamarin Test Cloud, and
 * everyone on your team should be using the same ruby version.
 
 **You should never install a gem with sudo.**
@@ -26,28 +26,31 @@ Still not convinced?  See what others have to say:
 
 ## calabash-sandbox
 
+**UPDATE** The calabash-sandbox is becoming hard for us to maintain and is currently out of date.
+
 If you are getting started with ruby and Calabash, we recommend the `calabash-sandbox`; it will get you up and running with Calabash in minutes.
 
 * [calabash/install/README.md](https://github.com/calabash/install)
 
 ## Ruby managers on MacOS
 
-The Calabash team at Xamarin uses both rbenv and rvm.
-
 ### rbenv
 
 rbenv is a system for managing ruby versions.
 
-* [github project](https://github.com/sstephenson/rbenv)
-* [installing with ruby-build](https://github.com/sstephenson/ruby-build)
+* [GitHub project](https://github.com/sstephenson/rbenv)
+* [Installing with Homebrew](https://github.com/sstephenson/rbenv#homebrew-on-mac-os-x). **RECOMMENDED** 
+* [Installing with ruby-build](https://github.com/sstephenson/ruby-build)
 
-You can also install rbenv with [homebrew](https://github.com/sstephenson/rbenv#homebrew-on-mac-os-x).
+We *strongly* recommend you use rbenv over rvm.
 
 ### rvm
 
 [rvm](https://rvm.io/) is another ruby management system.
 
 _There are many users who use rvm with success, but we have had some users report problems using rvm + Calabash iOS._
+
+We *urge* you to use rbenv.
 
 ## Tip - gems installing slowly?
 
