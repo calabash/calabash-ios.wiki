@@ -11,7 +11,7 @@
 * [[Best Practice: Use bundler|Best-Practice:-Use-Gemfile-and-bundler]]
 * [[Best Practice: Never install gems with sudo!|Best-Practice:--Never-install-gems-with-sudo]]
 * [[Ruby on MacOS|Ruby-on-MacOS]]
-    * [rbenv guide|rbenv-guide]]
+    * [[rbenv guide|rbenv-guide]]
 * [[Updating Calabash|Updating-your-Calabash-iOS-version]]
 * [[Updating run-loop|Updating-your-run-loop-version]]
 
