@@ -5,14 +5,14 @@ recommended => ruby 2.3.1   # or the most recent stable version
     minimum => ruby 2.2
 ```
 
-**We no longer support running with Apple's system ruby.**
+### We no longer support running with Apple's system ruby.
 
 * Apple's ruby and `gem` binary is always several versions behind the most recent version,
 * by default, Apple's version requires `sudo` to install gems,
 * the ruby version on your local machine should match the ruby version in CI, including the ruby version on the Xamarin Test Cloud, and
 * everyone on your team should be using the same ruby version.
 
-**You should never install a gem with sudo.**
+### You should never install a gem with sudo.
 
 Using `sudo` is inherently dangerous.  Executing a `gem install` with `sudo` is even more dangerous because gems can execute code at install time.  This means they could erase parts of your hard drive or publish sensitive information to the internet.  Installing gems with `sudo` on MacOS can overwrite the pre-installed system gems which could cause internal MacOS and Xcode tools to fail.
 
