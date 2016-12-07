@@ -4,6 +4,14 @@ Apple has removed UIAutomation from Xcode 8. Our replacement for UIAutomation is
 
 Our goal for this transition is 100% backward compatibility with UIAutomation.  We think we are close, but we need your help to discover what is missing.  Since UIAutomation is not available, all `uia_*` calls now raise an error when tests are run with DeviceAgent.  The text of the error will have workarounds and examples to help you transition your tests.  Please read the error message and try the suggested replacements.  When you find something you cannot do with DeviceAgent, please create a GitHub issue.
 
+## When should I use DeviceAgent methods?
+
+The short answer is almost never.  
+
+The query engine in the Calabash iOS Server (LPServer) is faster and can find more views that DeviceAgent.
+
+In general, you should use DeviceAgent for views are _outside of your application_ or for views _that are presented by the OS_.  The classic examples are Safari WebView Controllers and Email Compose Controllers.  Because these views are outside of your application, the LPServer that is embedded in your application cannot detect them.  The DeviceAgent can, for the most part, detect these kinds of views.
+
 ### Physical Device Testing
 
 #### run-loop 2.2.3
