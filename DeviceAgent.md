@@ -6,6 +6,12 @@ Our goal for this transition is 100% backward compatibility with UIAutomation.  
 
 ### Physical Device Testing
 
+#### run-loop 2.2.3
+
+Setting the `CODE_SIGN_IDENTITY` is no longer necessary.  The `CODE_SIGN_IDENTITY` environment variable is still respected if, for some reason, you want to force a particular signing identity.
+
+#### run-loop < 2.2.3
+
 Testing on physical devices now has an additional requirement: code signing.
 
 You must provide a valid code signing identity.
@@ -23,8 +29,6 @@ $ CODE_SIGN_IDENTITY="iPhone Developer: Your Name (ABCDEF1234)" \
    DEVICE_ENDPOINT=http://< device ip >:37265 \
    bundle exec cucumber
 ```
-
-We have plans to relax this requirement soon.
 
 ## Swipe and Flick
 
