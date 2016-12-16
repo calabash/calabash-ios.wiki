@@ -372,20 +372,55 @@ Takes either a `:place => "Tower of London"` or a `:latitude => ..., :longitude 
 When using the `:place` form, the location will be translated to coordinates using a Google API (so network is needed).
 
 # Backdoor
+
 ### `backdoor(sel, arg)` 
 
 This is an escape hatch for when you need to perform a selector directly on your App Delegate. 
-You must create a method on you app delegate of the form:
 
-    - (NSString *) calabashBackdoor:(NSString *)aIgnorable;
+```
+# In your UIApplicationDelegate file:
+- (NSString *)calabashBackdoorExample:(NSString *)aString {
+   return aString;
+}
 
-You can change the name to what you want, but the signature must be this.
+# From the ruby client:
+> backdoor("calabashBackdoorExample:", "Hello")
+=> "Hello"
+```
 
-This method can be called using:
+Backdoor methods can have almost any return type, take arguments, or have no arguments.
 
-    irb(main):002:0> backdoor("calabashBackdoor:", "")
-    => "YES"
+* [Objective-C Examples](https://github.com/calabash/ios-smoke-test-app/blob/master/CalSmokeApp/CalSmokeApp/CalAppDelegate.m#L59) : [Cucumber Examples](https://github.com/calabash/ios-smoke-test-app/blob/master/CalSmokeApp/features/backdoor.feature)
 
+If your app is written in Swift, you can define backdoors like this:
+
+```
+
+# App Delegate
+@objc
+class AppDelegate: UIResponder, UIApplicationDelegate {
+
+    @objc
+    func calabashBackdoor(params:String) -> String {
+        return "success"
+    }
+...
+
+# Bridging Header
+@interface AppDelegate : UIResponder <UIApplicationDelegate>
+
+    - (NSString *)calabashBackdoor:(NSString*)params;
+...
+
+# Ruby client
+# Swift <= 2.2
+> backdoor("calabashBackdoor:", '')
+
+# Swift > 2.2
+backdoor("calabashBackdoorWithParams:", '')
+```
+
+Thanks @gredman and @PetarBel for the Swift details.
 # Screenshot
 ### `screenshot(options={:prefix=>nil, :name=>nil})`
 Takes a screenshot of the app.
