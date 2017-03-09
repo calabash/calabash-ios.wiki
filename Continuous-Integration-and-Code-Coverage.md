@@ -20,11 +20,6 @@ by Manuel Binna
 http://9elements.com/io/index.php/continuous-integration-of-ios-projects-using-jenkins-cocoapods-and-kiwi/
 
 
-### Running Calabash-iOS on Jenkins
-by Christopher Gretzki
-
-http://blog.watchlaterapp.com//blog/2013/03-Calabash-iOS-Jenkins.html
-
 ##### Password Prompt Elimination
 
 [Issues with 'Developer Tools needs access ...' prompt](http://stackoverflow.com/questions/9132826/stop-developer-tools-access-needs-to-take-control-of-another-process-for-debugg)
