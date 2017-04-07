@@ -1,9 +1,12 @@
 ## Ruby Versions
 
 ```
-recommended => ruby 2.3.1   # or the most recent stable version
+recommended => ruby 2.3.1
     minimum => ruby 2.2
 ```
+
+We know that ruby 2.4.0 is available.  We are having problems supporting ruby 2.3.1 and ruby 2.4.0 simultaneously.
+
 
 ### We no longer support running with Apple's system ruby.
 
