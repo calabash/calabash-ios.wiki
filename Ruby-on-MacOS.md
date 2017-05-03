@@ -29,9 +29,7 @@ Still not convinced?  See what others have to say:
 
 ## calabash-sandbox
 
-**UPDATE** The calabash-sandbox is becoming hard for us to maintain and is currently out of date.
-
-If you are getting started with ruby and Calabash, we recommend the `calabash-sandbox`; it will get you up and running with Calabash in minutes.
+**UPDATE** The `calabash-sandbox` tool is no longer maintained.
 
 * [calabash/install/README.md](https://github.com/calabash/install)
 
