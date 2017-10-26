@@ -27,12 +27,6 @@ Still not convinced?  See what others have to say:
 * https://robots.thoughtbot.com/psa-do-not-use-system-ruby
 * http://stackoverflow.com/questions/2119064/sudo-gem-install-or-gem-install-and-gem-locations
 
-## calabash-sandbox
-
-**UPDATE** The `calabash-sandbox` tool is no longer maintained.
-
-* [calabash/install/README.md](https://github.com/calabash/install)
-
 ## Ruby managers on MacOS
 
 ### rbenv
