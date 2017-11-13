@@ -4,7 +4,7 @@
 * [[Getting Started|Getting-Started]]
 * [[Testing on Physical Devices|Testing-on-Physical-Devices]]
 * [[Testing on iOS Simulators|Testing-on-iOS-Simulators]]
-* [[**NEW** DeviceAgent|DeviceAgent]]
+* [DeviceAgent](https://github.com/calabash/calabash-ios/wiki/DeviceAgent)
 
 ####  Dev Ops
 
