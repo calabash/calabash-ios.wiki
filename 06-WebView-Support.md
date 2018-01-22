@@ -112,7 +112,7 @@ Query for an element with id, class or tag name.
 
 ## XPATH API
 
-http://www.w3schools.com/xpath/
+https://www.w3schools.com/xml/xpath_intro.asp
 
 XPath is incredibly powerful, but difficult to understand until you get the hang of it.
 
