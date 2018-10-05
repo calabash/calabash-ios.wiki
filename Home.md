@@ -45,8 +45,7 @@ If at all possible, try to provide an example project to reproduce.  If you cann
 |[calabash/calabash-ios-example](https://github.com/calabash/calabash-ios-example) | A clean project; no calabash target. |
 | [jmoody/calabash-ios-example](https://github.com/jmoody/calabash-ios-example) | The Calabash iOS Example with a calabash target. |
 | [calabash/x-platform-example](https://github.com/calabash/x-platform-example) | An Android/iOS cross platform example. |
-| [jmoody/animated-happiness](https://github.com/jmoody/animated-happiness) | An extremely simple project with a calabash target. |
-| [jmoody/briar-ios-example](https://github.com/jmoody/briar-ios-example) | A test application for Calabash iOS. |
+
 
 ### Export a Crash Report
 
