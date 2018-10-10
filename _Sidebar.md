@@ -33,6 +33,7 @@
 #### Guides
 
 * [[Changing Locale and Language|Changing-Locale-and-Language]]
+* [[Enabling Autocorrection and Autocapitalization on Simulator|Enabling-autocorrection-caps-lock-and-autocapitalization-on-simulator]]
 * [[Xamarin Studio|Custom-Controls-with-Xamarin-Studio,-and-Accessibility-for-Calabash-iOS]]
 * [[Managing Privacy Alerts|Managing-Privacy-Alerts:--Location-Services,-APNS,-Contacts]]
 * [[Instrumenting Your App|Instrumenting your Application for Calabash iOS]]
