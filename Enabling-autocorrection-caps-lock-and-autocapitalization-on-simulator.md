@@ -1,4 +1,4 @@
-You can enable autocorrection caps-lock and autocapitalize on simulator by telling Calabash to launch the app with arguments.
+You can enable autocorrection caps-lock and autocapitalization on simulator by telling Calabash to launch the app with arguments.
 
 ```
 module Calabash::Launcher
