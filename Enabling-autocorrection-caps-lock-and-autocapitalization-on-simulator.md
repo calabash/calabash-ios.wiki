@@ -1,7 +1,6 @@
 You can enable autocorrection caps-lock and autocapitalize on simulator by telling Calabash to launch the app with arguments.
 
-You can set either the language or locale or both.
-
+```
 module Calabash::Launcher
   @@launcher = nil
 
@@ -25,3 +24,4 @@ Before do |scenario|
 
   launcher.relaunch(options)
 end
+```
